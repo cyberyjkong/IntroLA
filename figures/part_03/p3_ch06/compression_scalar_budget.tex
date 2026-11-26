@@ -1,0 +1,20 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% Scalar counts 262144, 51250, 20500; ratios 1, 51250/262144, 20500/262144.
+\draw[fill=gray!22,draw=gray!70] (0,-0.17) rectangle (5.6,0.17);
+\node[left] at (-0.15,0) {原数据};
+\node[right] at (5.7,0) {100.0\%};
+\draw[fill=blue!22,draw=blue!70] (0,-0.8300000000000001) rectangle (1.09482,-0.49);
+\node[left] at (-0.15,-0.66) {$k=50$};
+\node[right] at (1.19482,-0.66) {19.6\%};
+\draw[fill=purple!22,draw=purple!70] (0,-1.49) rectangle (0.437927,-1.15);
+\node[left] at (-0.15,-1.32) {$k=20$};
+\node[right] at (0.537927,-1.32) {7.8\%};
+
+\end{tikzpicture}
+\end{document}

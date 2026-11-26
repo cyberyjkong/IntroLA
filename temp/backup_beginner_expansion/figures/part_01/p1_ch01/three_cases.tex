@@ -1,0 +1,42 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=stealth,line width=0.7pt,font=\small]
+
+% ============ (a) 唯一解 ============
+\begin{scope}[shift={(0,0)}]
+  \draw[->] (-0.4,0) -- (4.4,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.2) node[below right] {$x_2$};
+  \node[below right] at (0.06,-0.06) {$O$};
+  \draw[blue] (-0.2,3.2) -- node[pos=0.72, above, sloped, font=\scriptsize] {$x_1+x_2=3$} (3.4,-0.4);
+  \draw[red] (-0.2,-0.4) -- node[pos=0.78, below, sloped, font=\scriptsize] {$2x_1-x_2=0$} (2.0,4.0);
+  \fill[black] (1,2) circle (2.2pt);
+  \node[above left,font=\scriptsize] at (0.95,2.1) {$(1,2)$};
+  \node[below,font=\small] at (2.0,-1.0) {(a) 唯一解};
+\end{scope}
+
+% ============ (b) 无解 ============
+\begin{scope}[shift={(6.6,0)}]
+  \draw[->] (-0.4,0) -- (4.4,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.2) node[below right] {$x_2$};
+  \node[below right] at (0.06,-0.06) {$O$};
+  \draw[blue] (-0.2,3.2) -- node[pos=0.62, above, sloped, font=\scriptsize] {$x_1+x_2=3$} (3.4,-0.4);
+  \draw[red] (-0.2,2.2) -- node[pos=0.58, below, sloped, font=\scriptsize] {$2x_1+2x_2=4$} (2.4,-0.4);
+  \node[below,font=\small] at (2.0,-1.0) {(b) 无解};
+\end{scope}
+
+% ============ (c) 无穷多解 ============
+\begin{scope}[shift={(13.2,0)}]
+  \draw[->] (-0.4,0) -- (4.4,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.2) node[below right] {$x_2$};
+  \node[below right] at (0.06,-0.06) {$O$};
+  \draw[blue,line width=1.3pt] (-0.2,3.2) -- (3.4,-0.4);
+  \node[right,font=\scriptsize,align=left] at (2.15,1.35)
+     {$\begin{aligned}x_1+x_2&=3\\ 2x_1+2x_2&=6\end{aligned}$};
+  \node[below,font=\small] at (2.0,-1.0) {(c) 无穷多解};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

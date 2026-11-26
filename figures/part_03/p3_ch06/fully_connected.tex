@@ -1,0 +1,55 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% X=[[1, 0, 2], [2, 1, 0], [-1, 2, 1], [0, 1, 1]]; W=[[1, 2], [0, -1], [2, 1]]; b=[1, -1]; Y=[[6, 3], [3, 2], [2, -4], [3, -1]]; sample 2 x^T W=[2, 3].
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\draw[draw=blue!65,fill=blue!7] (0,0) rectangle (2.1,1.96);
+\fill[orange!27] (0.017,0.99) rectangle (2.083,1.46);
+\node at (0.35,1.715) {$1$};
+\node at (1.05,1.715) {$0$};
+\node at (1.75,1.715) {$2$};
+\node at (0.35,1.225) {$2$};
+\node at (1.05,1.225) {$1$};
+\node at (1.75,1.225) {$0$};
+\node at (0.35,0.735) {$-1$};
+\node at (1.05,0.735) {$2$};
+\node at (1.75,0.735) {$1$};
+\node at (0.35,0.245) {$0$};
+\node at (1.05,0.245) {$1$};
+\node at (1.75,0.245) {$1$};
+\node at (1.05,2.35) {$X$};
+\node at (1.05,-0.31) {$4\times3$};
+\draw[draw=blue!65,fill=blue!7] (4.4,0) rectangle (5.8,1.47);
+\node at (4.75,1.225) {$1$};
+\node at (5.45,1.225) {$2$};
+\node at (4.75,0.735) {$0$};
+\node at (5.45,0.735) {$-1$};
+\node at (4.75,0.245) {$2$};
+\node at (5.45,0.245) {$1$};
+\node at (5.1,2.35) {$W$};
+\node at (5.1,-0.31) {$3\times2$};
+\draw[draw=blue!65,fill=blue!7] (10.3,0) rectangle (11.7,1.96);
+\fill[orange!27] (10.317,0.99) rectangle (11.683,1.46);
+\node at (10.65,1.715) {$6$};
+\node at (11.35,1.715) {$3$};
+\node at (10.65,1.225) {$3$};
+\node at (11.35,1.225) {$2$};
+\node at (10.65,0.735) {$2$};
+\node at (11.35,0.735) {$-4$};
+\node at (10.65,0.245) {$3$};
+\node at (11.35,0.245) {$-1$};
+\node at (11,2.35) {$Y$};
+\node at (11,-0.31) {$4\times2$};
+\node at (3.23,1.15) {$\times$};
+\node at (7.19,1.15) {$+\ \boldsymbol1\boldsymbol b^{\mathsf T}$};
+\node at (7.19,0.64) {$\boldsymbol b=(1,-1)^{\mathsf T}\in\mathbb R^2$};
+\draw[->,purple!85] (8.83,1.15) -- (10.08,1.15);
+\draw[->,orange!80!black] (1.05,-.61) -- (1.05,-1.09) -- (11,-1.09) -- (11,-.61);
+\node[tag,text=orange!75!black] at (6,-1.09) {第$2$行：$(2,1,0)W+\boldsymbol b^{\mathsf T}=(3,2)$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+\newcommand{\Col}{\operatorname{Col}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small]
+
+% 平面 W 的示意（平行四边形）
+\fill[cyan!14] (-2.2,-1.1) -- (1.6,-1.9) -- (3.4,0.5) -- (-0.4,1.5) -- cycle;
+\draw[cyan!60!black] (-2.2,-1.1) -- (1.6,-1.9) -- (3.4,0.5) -- (-0.4,1.5) -- cycle;
+\node[cyan!45!black,font=\scriptsize] at (-1.25,-0.15) {$W=\Col A$};
+
+% 原点与基向量
+\draw[->,gray!80,line width=0.9pt] (0,0) -- (-1.5,-0.6) node[below,font=\scriptsize] {$\vv{a}_1$};
+\draw[->,gray!80,line width=0.9pt] (0,0) -- (1.2,-0.3) node[below right,font=\scriptsize] {$\vv{a}_2$};
+
+% b 与投影
+\coordinate (B) at (0.55,2.35);
+\coordinate (P) at (0.6,0.12);
+\draw[->,red,line width=1.2pt] (0,0) -- (B) node[above,font=\scriptsize] {$\vv{b}$};
+\draw[->,blue,line width=1.2pt] (0,0) -- (P) node[right,font=\scriptsize] {$\hat{\vv{b}}$};
+\draw[->,orange!90,line width=1.1pt] (P) -- (B) node[midway,right,font=\scriptsize] {$\vv{e}=\vv{b}-\hat{\vv{b}}$};
+
+% 直角标记
+\draw[gray] (P) -- ++(-0.192,-0.135) -- ++(0.06,0.21);
+
+\node[font=\scriptsize,align=center] at (2.75,1.9)
+  {残差$\vv{e}$与$W$中每个向量正交};
+
+\end{tikzpicture}
+\end{document}

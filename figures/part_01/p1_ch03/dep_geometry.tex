@@ -1,0 +1,48 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.8pt,font=\small]
+
+% ================= (a) R^2 中共线的两个向量 =================
+\begin{scope}
+  \draw[->] (-0.4,0) -- (4.2,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,3.6) node[below right] {$x_2$};
+  \draw[->,blue,line width=1.1pt] (0,0) -- (1.5,0.75) node[below right,font=\scriptsize,fill=white,inner sep=1pt] {$\vv{v}_1$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (3,1.5) node[right,font=\scriptsize] {$\vv{v}_2$};
+  \node[below,font=\small] at (1.8,-0.95) {(a) 两个向量共线，线性相关};
+\end{scope}
+
+% ================= (b) R^3 中共面的三个向量 =================
+% 斜投影映射：(x,y,z) -> (x+0.7y, 0.75y+z)
+\begin{scope}[shift={(7.6,0)}]
+
+  % 平面 z=0（先画，压在坐标轴与向量之下）
+  \fill[blue!7] (-1.36,-0.6) -- (2.44,-0.6) -- (4.96,2.1) -- (1.16,2.1) -- cycle;
+  \draw[darkgray] (-1.36,-0.6) -- (2.44,-0.6) -- (4.96,2.1) -- (1.16,2.1) -- cycle;
+  \node[darkgray,font=\scriptsize] at (3.62,1.35) {$z=0$};
+
+  % 坐标轴
+  \draw[->] (-1.5,0) -- (4.3,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.9) -- (2.94,3.15) node[above right,font=\scriptsize] {$x_2$};
+  \draw[->] (0,-0.9) -- (0,3.4) node[below right,font=\scriptsize] {$x_3$};
+
+  % 平面内的三个向量
+  \draw[->,blue,line width=1.1pt] (0,0) -- (2,0) node[below,font=\scriptsize,fill=white,inner sep=1pt] {$\vv{u}$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (1.4,1.5) node[left,font=\scriptsize,fill=white,inner sep=1pt] {$\vv{v}$};
+  \draw[->,orange,line width=1.1pt] (0,0) -- (1.7,0.75) node[below right,font=\scriptsize,fill=white,inner sep=1pt] {$\vv{w}$};
+  \draw[densely dashed,darkgray] (2,0) -- (1.7,0.75);
+  \draw[densely dashed,darkgray] (1.4,1.5) -- (1.7,0.75);
+
+  % 平面外的向量
+  \draw[->,purple,line width=1.1pt,densely dashed] (0,0) -- (1,2.1);
+  \node[purple,right,font=\scriptsize] at (1.05,2.0) {$\vv{t}$};
+
+  \node[below,font=\small] at (1.6,-1.35) {(b) 三个向量共面，第四个离开平面};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

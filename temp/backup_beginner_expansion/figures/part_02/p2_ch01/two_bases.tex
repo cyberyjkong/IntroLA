@@ -1,0 +1,46 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.8pt,font=\small]
+
+% ============ (a) 标准基下的坐标 ============
+\begin{scope}
+  \draw[->] (-0.4,0) -- (4.0,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,3.0) node[below right,font=\scriptsize] {$x_2$};
+  \draw[gray!45,very thin] (2.8,0) -- (2.8,1.8) -- (0,1.8);
+  \draw[->,blue,line width=1.0pt] (0,0) -- (1,0) node[below,font=\scriptsize] {$\vv{e}_1$};
+  \draw[->,blue,line width=1.0pt] (0,0) -- (0,1) node[left,font=\scriptsize] {$\vv{e}_2$};
+  \draw[->,red,line width=1.2pt] (0,0) -- (2.8,1.8) node[above right,font=\scriptsize] {$\vv{w}$};
+  \node[font=\scriptsize] at (2.8,-0.3) {$2.8$};
+  \node[font=\scriptsize,left] at (-0.06,1.8) {$1.8$};
+  \node[font=\scriptsize] at (2.0,-1.1) {(a) 标准基：坐标$(2.8,\,1.8)$};
+\end{scope}
+
+% ============ (b) 另一组基下的坐标 ============
+\begin{scope}[shift={(6.4,0)}]
+  \draw[->] (-0.4,0) -- (4.0,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,3.0) node[below right,font=\scriptsize] {$x_2$};
+  % 平行于 b1 的网格线
+  \draw[gray!45,very thin] (0.5,1.5) -- (3.3,3.3);
+  \draw[gray!45,very thin] (-0.4,0.9) -- (2.4,2.7);
+  \draw[gray!45,very thin] (1.4,0.1) -- (4.2,1.9);
+  % 平行于 b2 的网格线
+  \draw[gray!45,very thin] (2.4,0.6) -- (2.9,2.1);
+  \draw[gray!45,very thin] (0.9,0.225) -- (1.4,1.725);
+  \draw[gray!45,very thin] (3.9,0.975) -- (4.4,2.475);
+  \draw[->,blue,line width=1.0pt] (0,0) -- (2,0.5) node[below right,font=\scriptsize] {$\vv{b}_1$};
+  \draw[->,blue,line width=1.0pt] (0,0) -- (0.5,1.5) node[above left,font=\scriptsize] {$\vv{b}_2$};
+  \draw[->,red,line width=1.2pt] (0,0) -- (2.8,1.8) node[above right,font=\scriptsize] {$\vv{w}$};
+  \draw[->,red!55,dashed,line width=0.7pt] (0,0) -- (2.4,0.6);
+  \draw[->,red!55,dashed,line width=0.7pt] (2.4,0.6) -- (2.8,1.8);
+  \node[red!75,font=\scriptsize,fill=white,inner sep=1pt] at (1.05,0.52) {$1.2\vv{b}_1$};
+  \node[red!75,font=\scriptsize,fill=white,inner sep=1pt] at (3.05,1.25) {$0.8\vv{b}_2$};
+  \node[font=\scriptsize] at (2.0,-1.1) {(b) 基$\{\vv{b}_1,\vv{b}_2\}$：坐标$(1.2,\,0.8)$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

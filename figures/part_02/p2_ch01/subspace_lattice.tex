@@ -1,0 +1,46 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% Oblique projection: [[1.0, 0.42, -0.44], [0.0, 0.62, 0.81]]; plane corners [[-1.4024, -0.44639999999999996], [0.7976000000000001, -0.44639999999999996], [1.4024, 0.44639999999999996], [-0.7976000000000001, 0.44639999999999996]]; dimensions 0,1,2,3.
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\begin{scope}[shift={(0,0)}]
+\fill[red!75!black] (0,0) circle (1.6pt);
+\node at (0,-1.02) {$\{\boldsymbol0\}$};
+\node at (0,-1.43) {维数$0$};
+\end{scope}
+\node at (2,-1.02) {$\subsetneq$};
+\begin{scope}[shift={(4,0)}]
+\draw[blue,line width=1.1pt] (-1.55,0) -- (1.55,0);
+\fill[red!75!black] (0,0) circle (1.6pt);
+\node at (0,-1.02) {$L=\operatorname{span}(\boldsymbol e_1)$};
+\node at (0,-1.43) {维数$1$};
+\end{scope}
+\node at (6,-1.02) {$\subsetneq$};
+\begin{scope}[shift={(8,0)}]
+\filldraw[purple!75,fill=purple!12] (-1.4024,-0.4464) -- (0.7976,-0.4464) -- (1.4024,0.4464) -- (-0.7976,0.4464) -- cycle;
+\draw[blue,line width=1.1pt] (-1.55,0) -- (1.55,0);
+\fill[red!75!black] (0,0) circle (1.6pt);
+\node at (0,-1.02) {$W=\operatorname{span}(\boldsymbol e_1,\boldsymbol e_2)$};
+\node at (0,-1.43) {维数$2$};
+\end{scope}
+\node at (10,-1.02) {$\subsetneq$};
+\begin{scope}[shift={(12,0)}]
+\filldraw[purple!75,fill=purple!12] (-1.4024,-0.4464) -- (0.7976,-0.4464) -- (1.4024,0.4464) -- (-0.7976,0.4464) -- cycle;
+\draw[blue,line width=1.1pt] (-1.55,0) -- (1.55,0);
+\draw[->,gray!80] (0,0) -- (1.85,0);
+\node at (2,0.12) {$x$};
+\draw[->,gray!80] (0,0) -- (0.651,0.961);
+\node at (0.801,1.081) {$y$};
+\draw[->,gray!80] (0,0) -- (-0.506,0.9315);
+\node at (-0.356,1.0515) {$z$};
+\fill[red!75!black] (0,0) circle (1.6pt);
+\node at (0,-1.02) {$\mathbb R^3$};
+\node at (0,-1.43) {维数$3$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% A=[[1,1],[1,2]], inverse=[[2,-1],[-1,1]], prices (4,3) for bill (7,10).
+\node[panel,fill=blue!8,draw=blue!65] at (0,0) {$\left(\begin{array}{cc|cc}1&1&1&0\\1&2&0&1\end{array}\right)$};
+\node[panel,fill=purple!8,draw=purple!65] at (4.15,0) {$\left(\begin{array}{cc|cc}1&1&1&0\\0&1&-1&1\end{array}\right)$};
+\node[panel,fill=orange!8,draw=orange!65] at (8.3,0) {$\left(\begin{array}{cc|cc}1&0&2&-1\\0&1&-1&1\end{array}\right)$};
+\draw[->,purple] (1.48,0) -- (2.67,0);
+\node[] at (2.07,0.68) {$R_2\gets R_2-R_1$};
+\draw[->,purple] (5.63,0) -- (6.82,0);
+\node[] at (6.22,0.68) {$R_1\gets R_1-R_2$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% a=[1, 0], b=[1, 1], -2a+b=[-1, 1]; displayed wedge is cropped.
+\draw[->,gray!68] (-1.65,0) -- (3,0);
+\draw[->,gray!68] (0,-0.4) -- (0,2.55);
+\fill[blue!13] (0,0)--(2.5,0)--(2.5,2.5)--cycle;
+\draw[->,blue] (0,0) -- (1,0);
+\draw[->,purple] (0,0) -- (1,1);
+\draw[->,orange!80!black] (1,1) -- (-1,1);
+\draw[->,red!80] (0,0) -- (-1,1);
+\node[tag] at (2.2,0.63) {只许非负系数};
+\node[tag] at (-0.94,1.28) {$(-1,1)$};
+\node[] at (0.8,1.24) {$\boldsymbol b$};
+\node[] at (0.84,-0.25) {$\boldsymbol a$};
+
+\end{tikzpicture}
+\end{document}

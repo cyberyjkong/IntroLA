@@ -1,0 +1,28 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% A=[[1, 0, 0, 1, 0], [0, 1, 0, 0, 1], [0, 0, 1, 1, 1], [1, 1, 1, 2, 2]]; rank=3; null basis [-1, 0, -1, 1, 0], [0, -1, -1, 0, 1]; left null basis [-1, -1, -1, 1]. Dot is common origin of both summands.
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+
+\node at (2,3.25) {$\mathbb R^5$};
+\node at (9,3.25) {$\mathbb R^4$};
+\draw[fill=blue!12] (0,1.75) rectangle (4,2.95);
+\draw[fill=orange!18] (0,.55) rectangle (4,1.75);
+\draw[fill=blue!12] (7,1.75) rectangle (11,2.95);
+\draw[fill=purple!14] (7,.55) rectangle (11,1.75);
+\node[align=center,blue!65!black] at (2,2.35) {行空间 $\operatorname{Row}A$\\维数$r=3$};
+\node[align=center,orange!65!black] at (2,1.15) {零空间 $\operatorname{Nul}A$\\维数$n-r=2$};
+\node[align=center,blue!65!black] at (9,2.35) {列空间 $\operatorname{Col}A$\\维数$r=3$};
+\node[align=center,purple!70!black] at (9,1.15) {左零空间 $\operatorname{Nul}(A^{\mathsf T})$\\维数$m-r=1$};
+\node[tag] at (2,1.75) {$\oplus$};
+\node[tag] at (9,1.75) {$\oplus$};
+\draw[->,blue!80] (4,2.35) -- (7,2.35) node[midway,above] {$A$：一一对应};
+\draw[->,orange!80!black] (4,1.15) -- (6.95,1.75) node[midway,below,sloped] {$A$：压到零};
+\fill[orange!75!black] (7,1.75) circle (1.6pt) node[above left,inner sep=2pt] {$\boldsymbol 0$};
+
+\end{tikzpicture}
+\end{document}

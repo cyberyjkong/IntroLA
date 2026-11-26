@@ -1,0 +1,243 @@
+% !TEX root = ../../main.tex
+
+\chapter{实对称矩阵与正交对角化}
+
+第10章把$A=PDP^{-1}$中的$P$取为特征向量基矩阵，这组基可能并不正交。第12章又反复用到标准正交基，因为正交基下的坐标、投影、长度都只需内积就能算出。
+
+两件事放在一起，自然会问：能不能选出两两正交的特征向量基？如果可以，再把每个向量单位化，所得$P$就是正交矩阵，$P^{-1}=P^{\mathsf{T}}$，求逆便化成转置。
+
+答案对一般矩阵是否定的。第10章的$A=\begin{pmatrix}3&1\\0&2\end{pmatrix}$，特征向量是$(1,0)^{\mathsf{T}}$与$(1,-1)^{\mathsf{T}}$，内积为$1$，并不正交。但对某一类矩阵，答案却是肯定的：实对称矩阵。这一章要证明这个结论，并说明它为什么重要。
+
+\section{一个对照}
+
+先看一个对称矩阵。
+$$
+S=\begin{pmatrix}2&1\\1&2\end{pmatrix}.
+$$
+它的特征多项式是
+$$
+\det(S-\lambda I)=(2-\lambda)^2-1=\lambda^2-4\lambda+3=(\lambda-3)(\lambda-1),
+$$
+特征值为$\lambda_1=3$、$\lambda_2=1$。
+
+求$\lambda_1=3$的特征向量：解$(S-3I)\vv{x}=\vv{0}$，即$-x_1+x_2=0$，得$\vv{v}_1=(1,1)^{\mathsf{T}}$。求$\lambda_2=1$的特征向量：解$x_1+x_2=0$，得$\vv{v}_2=(1,-1)^{\mathsf{T}}$。
+
+两者的内积是$\vv{v}_1\cdot\vv{v}_2=1-1=0$。它们正交。这并非巧合：$S$是对称矩阵，而第10章那个非对称矩阵的特征向量不正交。把$\vv{v}_1,\vv{v}_2$单位化，得
+$$
+\vv{q}_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+\qquad
+\vv{q}_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix},
+$$
+它们构成$\R^2$的一组标准正交基，并且
+$$
+S=QDQ^{\mathsf{T}},\qquad
+Q=\begin{pmatrix}1/\sqrt2&1/\sqrt2\\1/\sqrt2&-1/\sqrt2\end{pmatrix},\quad
+D=\begin{pmatrix}3&0\\0&1\end{pmatrix}.
+$$
+注意这里$Q^{-1}=Q^{\mathsf{T}}$，因为$Q$的列标准正交。
+
+从几何上看，$S$把单位圆变成一个椭圆，椭圆的两条主轴正是这两个特征方向，长度分别是$3$与$1$（\cref{fig:symmetric_axes}）。主轴互相垂直，是椭圆的固有性质；对称矩阵的特征向量正交，正是这件事的代数版本。
+
+\begin{figure}[H]
+    \boxedimage[width=0.56\textwidth]{figures/part_03/p3_ch03/symmetric_axes.pdf}
+    \caption{对称矩阵$S$把单位圆映成椭圆。椭圆的两条主轴互相垂直，方向就是$S$的特征向量，半轴长分别是两个特征值的绝对值。}
+    \label{fig:symmetric_axes}
+\end{figure}
+
+\section{特征值都是实数}
+
+对称矩阵的第一个好消息是它不会产生复特征值。第10章见过旋转矩阵$R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，特征值是$\pm i$，没有实特征向量。但它不是对称矩阵（$R^{\mathsf{T}}=-R$）。对称性能排除这种情形。
+
+\noindent\textbf{实对称矩阵的特征值。}实对称矩阵的特征值都是实数。
+
+证明要用一点复数的记号。设$A$实对称，若$A\vv{v}=\lambda\vv{v}$，其中$\vv{v}$可能是复向量、$\lambda$可能是复数。取共轭转置：$\overline{\vv{v}}^{\mathsf{T}}A=\overline{\lambda}\,\overline{\vv{v}}^{\mathsf{T}}$（用了$A$的元素为实数，故$A^{\mathsf{T}}=A$）。右乘$\vv{v}$，得
+$$
+\overline{\vv{v}}^{\mathsf{T}}A\vv{v}=\overline{\lambda}\,\overline{\vv{v}}^{\mathsf{T}}\vv{v}.
+$$
+另一方面，左端也等于$\overline{\vv{v}}^{\mathsf{T}}(\lambda\vv{v})=\lambda\overline{\vv{v}}^{\mathsf{T}}\vv{v}$。两式相减：
+$$
+(\lambda-\overline{\lambda})\,\overline{\vv{v}}^{\mathsf{T}}\vv{v}=0 .
+$$
+特征向量非零，故$\overline{\vv{v}}^{\mathsf{T}}\vv{v}=\sum|v_i|^2>0$，于是$\lambda=\overline{\lambda}$，$\lambda$是实数。
+
+这段论证只用了一条性质：$A=A^{\mathsf{T}}$使得$\overline{\vv{v}}^{\mathsf{T}}A\vv{v}$既等于$\lambda\|\vv{v}\|^2$又等于$\overline{\lambda}\|\vv{v}\|^2$。对非对称矩阵，第一次取转置时会多出一个$A^{\mathsf{T}}\neq A$，等式就断了。
+
+由于特征值都是实数，对称矩阵的特征向量也可以取成实向量（解实系数齐次方程组即可），不必进入复数域。
+
+\section{不同特征值的特征向量正交}
+
+第二个好消息是正交性。这条性质的证明比上一个短得多。
+
+\noindent\textbf{对称矩阵的特征向量正交。}设$A$实对称，$\lambda_1\neq\lambda_2$是它的两个特征值，$\vv{v}_1,\vv{v}_2$是对应的特征向量，则$\vv{v}_1\perp\vv{v}_2$。
+
+证明。考虑$\lambda_1\vv{v}_1\cdot\vv{v}_2$。由于$A\vv{v}_1=\lambda_1\vv{v}_1$，
+$$
+\lambda_1\vv{v}_1\cdot\vv{v}_2=(A\vv{v}_1)\cdot\vv{v}_2=\vv{v}_1^{\mathsf{T}}A^{\mathsf{T}}\vv{v}_2 .
+$$
+而$A^{\mathsf{T}}=A$，故右端等于$\vv{v}_1^{\mathsf{T}}A\vv{v}_2=\vv{v}_1\cdot(A\vv{v}_2)=\vv{v}_1\cdot(\lambda_2\vv{v}_2)=\lambda_2\vv{v}_1\cdot\vv{v}_2$。于是
+$$
+(\lambda_1-\lambda_2)(\vv{v}_1\cdot\vv{v}_2)=0 .
+$$
+两个特征值不同，括号中第一个因子不为零，只能是$\vv{v}_1\cdot\vv{v}_2=0$。
+
+这条证明的关键仍然是$A^{\mathsf{T}}=A$：它允许把$A$从内积的一边"搬到"另一边。对非对称矩阵，搬过去会变成$A^{\mathsf{T}}$，等式不再成立，正交性也就无从谈起。
+
+\section{正交对角化}
+
+两条性质合起来，就得到本章的主定理。
+
+\begin{purpleBox}{谱定理}
+设$A$是$n$阶实对称矩阵。则存在正交矩阵$Q$与对角矩阵$D$使
+$$
+A=QDQ^{\mathsf{T}},
+\qquad
+D=\diag(\lambda_1,\ldots,\lambda_n),
+$$
+其中$Q$的列是$A$的一组标准正交特征向量，$\lambda_i$是对应的特征值。
+\end{purpleBox}
+
+可沿第10章的特征向量基判据来证明，关键是利用对称性逐次在正交补中取向量。一阶情形直接成立。对$n>1$，取一个单位特征向量$\vv{q}$，其特征值为$\lambda$。若$\vv{v}\perp\vv{q}$，则$\vv{q}^{\mathsf T}A\vv{v}=(A\vv{q})^{\mathsf T}\vv{v}=\lambda\vv{q}^{\mathsf T}\vv{v}=0$，所以$A$把$\vv{q}$的正交补映回该正交补。
+
+在这个$(n-1)$维正交补中取一组标准正交基。限制后的矩阵仍对称，因为$\vv{u}^{\mathsf T}A\vv{v}=\vv{v}^{\mathsf T}A\vv{u}$；由归纳假设，正交补中已有一组标准正交特征向量。把$\vv{q}$加回去就得到整组基。若$\lambda$再次出现，新选出的向量仍与$\vv{q}$正交，所以重根也不会造成基向量不足。
+
+\begin{purpleBox}{可正交对角化的判据}
+$n$阶矩阵$A$可以正交对角化（即$A=QDQ^{\mathsf{T}}$，$Q$正交），当且仅当$A$是实对称矩阵。
+\end{purpleBox}
+
+必要性很容易看：若$A=QDQ^{\mathsf{T}}$，则
+$$
+A^{\mathsf{T}}=(QDQ^{\mathsf{T}})^{\mathsf{T}}=QD^{\mathsf{T}}Q^{\mathsf{T}}=QDQ^{\mathsf{T}}=A,
+$$
+所以$A$对称。充分性就是谱定理。于是"能正交对角化"与"是实对称矩阵"是同一件事，而不像一般的对角化那样只是一个附加条件。
+
+用第10章的例子对照：$A=\begin{pmatrix}3&1\\0&2\end{pmatrix}$可对角化，但$A\neq A^{\mathsf{T}}$，所以不存在正交的$P$。它的对角化是"相似"意义下的，不是"正交相似"意义下的。这个区别在实际计算中很重要：相似对角化要算$P^{-1}$，正交对角化只需转置。
+
+\section{谱分解}
+
+把$A=QDQ^{\mathsf{T}}$按列展开，会得到一个很有意思的表达式。设$Q=(\vv{q}_1\ \cdots\ \vv{q}_n)$，则
+$$
+A=QDQ^{\mathsf{T}}=\sum_{i=1}^{n}\lambda_i\vv{q}_i\vv{q}_i^{\mathsf{T}} .
+$$
+每一项$\vv{q}_i\vv{q}_i^{\mathsf{T}}$是一个秩为$1$的矩阵（第7章的意义下），它把任意向量投影到$\vv{q}_i$张成的直线上——因为$(\vv{q}_i\vv{q}_i^{\mathsf{T}})\vv{x}=(\vv{q}_i\cdot\vv{x})\vv{q}_i$，正是投影公式。所以上式说的是：
+$$
+A=\sum_i\lambda_i\,(\text{到}\vv{q}_i\text{方向的投影}).
+$$
+这就是\textbf{谱分解}。它把$A$的作用解释成一串互不干扰的操作：先把向量投影到各个正交方向，各自乘上对应的特征值，再相加。因为这些方向正交，投影之间互不影响，加法也不会产生交叉项。
+
+这个表达式解释了几件事。第一，$A$的秩等于非零特征值的个数，因为每个非零项贡献一个秩为$1$的方向，而正交方向彼此独立。第二，$A^k=\sum_i\lambda_i^k\vv{q}_i\vv{q}_i^{\mathsf{T}}$，算幂只需把特征值取幂。第三，若所有特征值为正，则$\vv{x}\ne\vv{0}$时有$\vv{x}^{\mathsf T}A\vv{x}=\sum_i\lambda_i(\vv{q}_i^{\mathsf T}\vv{x})^2>0$，这将在第14章用"正定"来刻画。
+
+用$S=\begin{pmatrix}2&1\\1&2\end{pmatrix}$验证。此时$\lambda_1=3$、$\vv{q}_1=\frac{1}{\sqrt2}(1,1)^{\mathsf{T}}$，$\lambda_2=1$、$\vv{q}_2=\frac{1}{\sqrt2}(1,-1)^{\mathsf{T}}$，于是
+$$
+\vv{q}_1\vv{q}_1^{\mathsf{T}}=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},
+\qquad
+\vv{q}_2\vv{q}_2^{\mathsf{T}}=\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+$$
+$$
+3\cdot\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}+1\cdot\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+=\frac12\begin{pmatrix}3+1&3-1\\3-1&3+1\end{pmatrix}
+=\begin{pmatrix}2&1\\1&2\end{pmatrix}=S .
+$$
+两个秩一矩阵相加，得到原来的$S$。这个过程与"把$S$分解成两个正交方向上的伸缩"是同一件事。
+
+再取$A=\begin{pmatrix}3&1\\1&3\end{pmatrix}$，它沿上述两个方向的特征值分别为$4$和$2$。对$\vv{x}=(1.5,0.5)^{\mathsf T}$，两个投影分别是$(1,1)^{\mathsf T}$和$(0.5,-0.5)^{\mathsf T}$。\cref{fig:spectral_decomposition}的前两格把它们各自伸缩为$(4,4)^{\mathsf T}$和$(1,-1)^{\mathsf T}$，第三格把两支箭头相加，得到矩阵乘积$A\vv{x}=(5,3)^{\mathsf T}$。
+
+\begin{figure}[H]
+    \boxedimage[width=.95\textwidth]{figures/part_03/p3_ch03/spectral_decomposition.pdf}
+    \caption{矩阵对同一向量的作用是两个正交方向上伸缩后的向量和}
+    \label{fig:spectral_decomposition}
+\end{figure}
+
+\section{一个含重特征值的例子}
+
+前面说过重特征值的情形需要在特征空间内部正交化。用一个三阶矩阵走一遍。
+$$
+A=\begin{pmatrix}2&-1&0\\-1&2&0\\0&0&3\end{pmatrix}.
+$$
+它的对应非对角元相等，因此是对称矩阵。左上角的二阶块$\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$与上一节的$S$结构相同而副对角元取负，它的特征值同样是$3$与$1$，对应向量是$(1,-1,0)^{\mathsf{T}}$与$(1,1,0)^{\mathsf{T}}$。右下角的$3$单独给出特征值$3$与向量$(0,0,1)^{\mathsf{T}}$。
+
+所以特征值是$\lambda=3$（二重）与$\lambda=1$（一重）。二重特征值$3$的特征空间是
+$$
+E_3=\Span\left\{\begin{pmatrix}1\\-1\\0\end{pmatrix},\begin{pmatrix}0\\0\\1\end{pmatrix}\right\},
+$$
+维数为$2$，与代数重数相同。这两个向量已经正交（内积为零），单位化即可。
+
+一重特征值$1$的特征空间是$E_1=\Span\{(1,1,0)^{\mathsf{T}}\}$。它与前两个向量都正交：$(1,1,0)\cdot(1,-1,0)=0$，$(1,1,0)\cdot(0,0,1)=0$。
+
+于是标准正交特征向量组为
+$$
+\vv{q}_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix},\quad
+\vv{q}_2=\begin{pmatrix}0\\0\\1\end{pmatrix},\quad
+\vv{q}_3=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},
+$$
+对应的特征值依次是$3,3,1$，故
+$$
+A=Q\begin{pmatrix}3&0&0\\0&3&0\\0&0&1\end{pmatrix}Q^{\mathsf{T}},
+\qquad
+Q=(\vv{q}_1\ \vv{q}_2\ \vv{q}_3).
+$$
+校验：$A\vv{q}_3=\frac{1}{\sqrt2}(1,1,0)^{\mathsf{T}}=\vv{q}_3$，特征值$1$；$A\vv{q}_1=\frac{1}{\sqrt2}(3,-3,0)^{\mathsf{T}}=3\vv{q}_1$，特征值$3$，都与预期一致。迹为$3+3+1=7$，与$A$的对角元之和$2+2+3=7$相符。
+
+注意这个例子里的重特征值没有造成任何麻烦：它的特征空间恰好有二重，取基之后正交化就完成了。麻烦只出现在"特征空间维数小于代数重数"的情形，而对称矩阵不会出现这种情形——这正是谱定理的实质内容。
+
+\section{重特征值内部也需要正交化}
+
+上一个例子里，二重特征值的两个特征向量恰好已经正交，因此只需单位化。这容易造成一种误解，以为"对称矩阵的特征向量自动正交"是逐字成立的。实际上，不同特征值之间的正交由定理保证，而同一个特征空间\emph{内部}的向量并不自动正交——它们只是都满足$(A-\lambda I)\vv{x}=\vv{0}$，彼此之间没有理由垂直。
+
+看一个会暴露这一点的矩阵。
+$$
+A=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+$$
+它对称，各行元素之和都是$2$，故$\vv{v}_1=(1,1,1)^{\mathsf{T}}$满足$A\vv{v}_1=2\vv{v}_1$，特征值$2$。
+
+再求其余特征值。注意$A=J-I$，其中$J$是全$1$矩阵。对与$\vv{v}_1$正交的向量$\vv{x}$（即$x_1+x_2+x_3=0$），有$J\vv{x}=\vv{0}$，于是
+$$
+A\vv{x}=(J-I)\vv{x}=-\vv{x}.
+$$
+这说明整个平面$\{x_1+x_2+x_3=0\}$都是特征值$-1$的特征空间，维数为$2$，与代数重数相同。特征多项式确实是$(2-\lambda)(-1-\lambda)^2$。
+
+这个特征空间的一组自然基是
+$$
+\vv{z}_1=\begin{pmatrix}1\\-1\\0\end{pmatrix},\qquad
+\vv{z}_2=\begin{pmatrix}1\\0\\-1\end{pmatrix},
+$$
+但它们的内积是$1$，并不正交。直接把它们当列拼成$Q$，得到的矩阵不是正交矩阵，$Q^{-1}$也不等于$Q^{\mathsf{T}}$，正交对角化就失败了。必须在这个特征空间内部再做一次Gram–Schmidt：
+$$
+\vv{u}_1=\vv{z}_1=\begin{pmatrix}1\\-1\\0\end{pmatrix},
+\qquad
+\vv{u}_2=\vv{z}_2-\frac{\vv{z}_2\cdot\vv{u}_1}{\vv{u}_1\cdot\vv{u}_1}\vv{u}_1
+=\begin{pmatrix}1\\0\\-1\end{pmatrix}-\frac12\begin{pmatrix}1\\-1\\0\end{pmatrix}
+=\begin{pmatrix}1/2\\1/2\\-1\end{pmatrix}.
+$$
+单位化后得
+$$
+\vv{q}_2=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\\0\end{pmatrix},
+\qquad
+\vv{q}_3=\frac{1}{\sqrt6}\begin{pmatrix}1\\1\\-2\end{pmatrix},
+$$
+再加上$\vv{q}_1=\frac{1}{\sqrt3}(1,1,1)^{\mathsf{T}}$，三者两两正交。于是
+$$
+A=Q\begin{pmatrix}2&0&0\\0&-1&0\\0&0&-1\end{pmatrix}Q^{\mathsf{T}},
+\qquad
+Q=(\vv{q}_1\ \vv{q}_2\ \vv{q}_3).
+$$
+校验：$A\vv{q}_2=\frac{1}{\sqrt2}(-1,1,0)^{\mathsf{T}}=-\vv{q}_2$，特征值$-1$，与预期一致。
+
+这个例子说明，谱定理的证明中"在特征空间内部正交化"这一步不能省略。实际计算时也应当按这个顺序做：先用特征方程定出所有特征值，再对每个特征空间分别求基，最后在每个特征空间内部正交化并单位化——不同特征空间之间不需要再处理，它们天然正交。
+
+\section{与一般对角化的区别}
+
+一般矩阵要满足第10章的特征向量基判据才可对角化。实对称矩阵的谱定理还保证这组基可以取成标准正交基。因而对实对称矩阵求换基的逆，只需把标准正交基矩阵转置。
+
+这种"无条件成立"的性质使对称矩阵在应用中格外受欢迎。数据分析中的协方差矩阵是对称的（第16章会用到），二次型的矩阵可以取成对称的（第14章），图论中的拉普拉斯矩阵是对称的。它们都可以放心地做正交对角化。
+
+还有一点值得强调：正交对角化的稳定性。相似对角化要算$P^{-1}$，若$P$接近奇异，误差会被放大；正交对角化只需转置，转置不引入任何误差放大。这也是数值计算中偏爱对称结构的原因。
+
+\section{尚未解决的问题}
+
+对称矩阵的谱分解把$A$写成了沿正交方向的伸缩之和。如果把这些伸缩倍数看作"权重"，那么$A$定义了一个二次函数
+$$
+f(\vv{x})=\vv{x}^{\mathsf{T}}A\vv{x}=\sum_i\lambda_i(\vv{q}_i\cdot\vv{x})^2 .
+$$
+这个函数的等值面是什么形状？当所有$\lambda_i$为正时，它像一个碗；当有正有负时，它像一个马鞍。判断这些形状，就是判断二次型的"定性"。第14章会用本章的谱定理给出完整判据，并说明为什么正定性在优化与机器学习中反复出现。
+
+另一个方向是把对称性推广到长方形矩阵。$m\times n$矩阵谈不上对称，但$A^{\mathsf{T}}A$总是对称的，而且总是半正定的。对$A^{\mathsf{T}}A$做正交对角化，就得到奇异值分解的雏形——这是第15章的内容，也是本章结论最重要的应用。

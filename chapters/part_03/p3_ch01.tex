@@ -1,0 +1,302 @@
+% !TEX root = ../../main.tex
+
+\chapter{内积、正交性与标准正交基}
+
+前面十章建立的工具只涉及加法与数乘：向量能相加，能伸缩，能张成子空间，能构成基。这些运算足以讨论"结构"，却不足以讨论"形状"。在只有加法与数乘的世界里，没有长度，没有距离，也没有角度，说两个向量"接近"是没有意义的。
+
+第三部分要给向量空间补上度量。补的方式是再加一个运算——内积。有了它，向量的长度、两点之间的距离、向量之间的夹角都可以算出来，"垂直"这个词也第一次有了定义。这些概念直接支撑着后续的投影、最小二乘、正交对角化与奇异值分解，也支撑着数据分析中最常见的几件事：判断两个样本是否相似、给一组观测拟合一条直线、把一个高维数据集压到低维。
+
+\section{长度与相似度}
+
+考虑一个具体的场景。两个用户对四部电影的评分分别是
+$$
+\vv{u}=(5,3,4,1)^{\mathsf{T}},\qquad \vv{v}=(4,4,5,2)^{\mathsf{T}}.
+$$
+如何判断他们的口味是否接近？最直接的办法是逐个分量比较，但"逐个比较"很难给出一个数。另一种办法是把每一对分量的乘积加起来：
+$$
+5\cdot4+3\cdot4+4\cdot5+1\cdot2=20+12+20+2=54 .
+$$
+这个数把评分在同一部电影上的乘积累加了起来。因为原始评分都为正，它也会受整体评分高低的影响；若想比较两人对各部电影偏好升降是否一致，还可以先减去各自的平均分。无论是否先处理数据，“对应分量相乘再相加”的运算相同。它称为$\vv{u}$与$\vv{v}$的\textbf{内积}，也记作点积：
+$$
+\vv{u}\cdot\vv{v}=u_1v_1+u_2v_2+\cdots+u_nv_n .
+$$
+
+内积把两个向量变成一个数，这个数具有三条基本性质。
+
+\textbf{对称性：}$\vv{u}\cdot\vv{v}=\vv{v}\cdot\vv{u}$。乘法可交换，逐项求和自然对称。
+
+\textbf{对每个变量线性：}
+$$
+(\vv{u}+\vv{w})\cdot\vv{v}=\vv{u}\cdot\vv{v}+\vv{w}\cdot\vv{v},
+\qquad
+(c\vv{u})\cdot\vv{v}=c(\vv{u}\cdot\vv{v}).
+$$
+把求和拆开即可看出。
+
+\textbf{正定性：}$\vv{v}\cdot\vv{v}\ge0$，且等号只在$\vv{v}=\vv{0}$时成立。因为$\vv{v}\cdot\vv{v}=\sum v_i^2$是平方和。
+
+由第三条可以定义长度。称
+$$
+\|\vv{v}\|=\sqrt{\vv{v}\cdot\vv{v}}=\sqrt{v_1^2+\cdots+v_n^2}
+$$
+为$\vv{v}$的\textbf{长度}（或范数）。两点之间的距离就是差的长度$\|\vv{u}-\vv{v}\|$。任何非零向量都可以\textbf{单位化}：$\frac{1}{\|\vv{v}\|}\vv{v}$的长度是$1$，方向不变。
+
+回到用户的例子。两人评分向量的长度分别是
+$$
+\|\vv{u}\|=\sqrt{25+9+16+1}=\sqrt{51},\qquad
+\|\vv{v}\|=\sqrt{16+16+25+4}=\sqrt{61}.
+$$
+内积是$54$，接近两个长度的乘积$\sqrt{51\cdot61}\approx55.8$，说明方向几乎一致。用内积除以两个长度，得到一个介于$-1$与$1$之间的数
+$$
+\frac{\vv{u}\cdot\vv{v}}{\|\vv{u}\|\|\vv{v}\|}=\frac{54}{\sqrt{3111}}\approx0.968,
+$$
+它称为\textbf{余弦相似度}，在推荐系统与文本检索中极为常用。除以长度后，把一个向量整体乘正数不会改变结果。例如把$\vv u$乘$2$，分子与分母都加倍；若不归一化，内积会从$54$变成$108$。
+
+以两部电影说明原始分数和评分起伏的差别。两人分别打$(5,3)$与$(3,5)$，原始内积是$5\cdot3+3\cdot5=30$，为正。两人的平均分都是$4$，减去各自的平均分后，得到$(1,-1)$和$(-1,1)$。内积变为$-1-1=-2$，除以两个长度$\sqrt2$后为$-1$。这时负号对应两人的偏好完全反过来：第一位偏爱前一部，第二位偏爱后一部。一个人若给每部电影相同的分，中心化后得到零向量，此时分母为零，无法用余弦比较评分起伏。
+
+\section{柯西—施瓦茨不等式}
+
+上面的余弦相似度落在$[-1,1]$内不是巧合，它依赖一条不等式。
+
+\begin{orangeBox}{柯西—施瓦茨不等式}
+对任意$\vv{u},\vv{v}\in\R^n$，
+$$
+|\vv{u}\cdot\vv{v}|\le\|\vv{u}\|\,\|\vv{v}\|,
+$$
+等号成立当且仅当其中一个向量是另一个的倍数。
+\end{orangeBox}
+
+若$\vv v=\vv0$，两边都为零，且$\vv v$是$\vv u$的零倍。其余情形有$\|\vv v\|^2>0$，可以考虑$\vv{u}-t\vv{v}$的长度。对任意实数$t$，
+$$
+0\le\|\vv{u}-t\vv{v}\|^2=(\vv{u}-t\vv{v})\cdot(\vv{u}-t\vv{v})
+=\|\vv{u}\|^2-2t(\vv{u}\cdot\vv{v})+t^2\|\vv{v}\|^2 .
+$$
+右端是关于$t$的二次函数，开口向上（因为$\|\vv{v}\|^2>0$），且恒不为负，所以判别式不大于零：
+$$
+4(\vv{u}\cdot\vv{v})^2-4\|\vv{u}\|^2\|\vv{v}\|^2\le0 .
+$$
+两边除以$4$再开方即得所需不等式。等号成立时判别式为零，二次函数在$t=\frac{\vv{u}\cdot\vv{v}}{\|\vv{v}\|^2}$处取零值，即$\|\vv{u}-t\vv{v}\|=0$，$\vv{u}=t\vv{v}$。
+
+这条不等式保证了余弦相似度的定义是合法的：分母不为零时，比值的绝对值不超过$1$，因此可以解释为某个角的余弦。
+
+\noindent\textbf{夹角。}对非零向量$\vv{u},\vv{v}$，定义它们的\textbf{夹角}$\theta\in[0,\pi]$为
+$$
+\cos\theta=\frac{\vv{u}\cdot\vv{v}}{\|\vv{u}\|\,\|\vv{v}\|}.
+$$
+
+由柯西—施瓦茨不等式，右端的值落在$[-1,1]$内，所以这样的$\theta$总存在且唯一。$\theta=0$表示同向，$\theta=\pi/2$表示垂直，$\theta=\pi$表示反向。
+
+\section{正交}
+
+当夹角为$\pi/2$时，余弦为零，内积也为零。这个情形值得单独命名。
+
+\noindent\textbf{正交。}若$\vv{u}\cdot\vv{v}=0$，则称$\vv{u}$与$\vv{v}$\textbf{正交}，记作$\vv{u}\perp\vv{v}$。零向量与任何向量都正交。
+
+正交是"垂直"在任意维数下的推广。它有一个与勾股定理完全一致的表达：
+$$
+\|\vv{u}+\vv{v}\|^2=\|\vv{u}\|^2+2\vv{u}\cdot\vv{v}+\|\vv{v}\|^2=\|\vv{u}\|^2+\|\vv{v}\|^2,
+$$
+最后一步用了$\vv{u}\cdot\vv{v}=0$。这个式子对$n$维向量同样成立，不需要借助任何图形。
+
+正交向量组有一个关键性质。
+
+\noindent\textbf{正交组线性无关。}若非零向量$\vv{v}_1,\ldots,\vv{v}_k$两两正交，则它们线性无关。
+
+证明。设$\sum c_i\vv{v}_i=\vv{0}$。两边与$\vv{v}_j$作内积，由于$\vv{v}_i\cdot\vv{v}_j=0$（$i\neq j$），左端只剩$c_j(\vv{v}_j\cdot\vv{v}_j)=c_j\|\vv{v}_j\|^2$，右端为零。而$\|\vv{v}_j\|^2>0$，故$c_j=0$。对每个$j$都成立，所以线性无关。
+
+这条性质比"个数不超过维数"之类的判据强得多：它不需要做任何消元，只要确认两两正交且非零，就能断定无关。这也是正交基特别有用的原因。
+
+正交的概念可以推广到子空间。设$W$是$\R^n$的子空间，称所有与$W$中每个向量都正交的向量构成的集合为$W$的\textbf{正交补}：
+$$
+W^{\perp}=\{\vv{x}\in\R^n: \vv{x}\cdot\vv{w}=0\ \text{对一切}\ \vv{w}\in W\}.
+$$
+$W^{\perp}$是子空间（两条封闭性都可由内积的线性直接验证）。它与$W$的关系非常干净：
+$$
+W\cap W^{\perp}=\{\vv{0}\},
+\qquad
+\dim W+\dim W^{\perp}=n .
+$$
+第一式成立是因为只有零向量与自己正交。第二式的证明要用到下一节的标准正交基：取$W$的一组标准正交基，把它扩充为整个空间的标准正交基，多出来的那些向量恰好张成$W^{\perp}$。
+
+由维数公式，$W+W^{\perp}$的维数是$n$，而它是$\R^n$的子空间，所以$W+W^{\perp}=\R^n$。结合$W\cap W^{\perp}=\{\vv{0}\}$，得
+$$
+\R^n=W\oplus W^{\perp}.
+$$
+每个向量都能唯一地拆成一个$W$中的分量与一个$W^{\perp}$中的分量。这个分解是第12章正交投影的基础。
+
+\section{标准正交基}
+
+在一般基下，求坐标要解方程组。如果基向量两两正交且长度都为$1$，事情会变得极其简单。
+
+\begin{orangeBox}{标准正交基}
+若基$\{\vv{q}_1,\ldots,\vv{q}_n\}$满足$\vv{q}_i\cdot\vv{q}_j=0$（$i\neq j$）与$\|\vv{q}_i\|=1$，则称它为一组\textbf{标准正交基}。
+\end{orangeBox}
+
+设$\vv{x}$在标准正交基下的坐标是$c_1,\ldots,c_n$，即$\vv{x}=\sum c_i\vv{q}_i$。两边与$\vv{q}_j$作内积：
+$$
+\vv{x}\cdot\vv{q}_j=\sum_i c_i(\vv{q}_i\cdot\vv{q}_j)=c_j .
+$$
+不需要解方程，坐标就是内积：
+$$
+\vv{x}=\sum_{j=1}^{n}(\vv{x}\cdot\vv{q}_j)\vv{q}_j .
+$$
+这个公式值得与第6章的坐标公式对照。那里要解一个方程组；这里只需做$n$次内积，每次内积都是独立的，可以并行计算。这就是正交性带来的简化。
+
+长度的计算也随之简化。由$\vv{x}\cdot\vv{x}=\sum_i c_i^2$得
+$$
+\|\vv{x}\|^2=c_1^2+c_2^2+\cdots+c_n^2 .
+$$
+在一般基下，长度公式含有交叉项，要算$n^2$个内积；在标准正交基下，对角线之外全为零，只剩$n$个平方。
+
+把标准正交基的向量按列排成矩阵$Q$，则"列两两正交、长度为$1$"这句话可以写成一个矩阵等式：
+$$
+Q^{\mathsf{T}}Q=I .
+$$
+这里$Q$的列构成整个$\R^n$的一组标准正交基，所以$Q$是方阵，称为\textbf{正交矩阵}。由$Q^{\mathsf{T}}Q=I$可得$Q^{-1}=Q^{\mathsf{T}}$，从而$QQ^{\mathsf{T}}=I$。若只取其中$p<n$列，所得$n\times p$矩阵仍满足$Q^{\mathsf{T}}Q=I_p$，但$QQ^{\mathsf{T}}$只把向量投影到这$p$列张成的子空间。
+
+正交矩阵保持内积，从而保持长度与角度。对任意$\vv{x},\vv{y}$，
+$$
+(Q\vv{x})\cdot(Q\vv{y})=(Q\vv{x})^{\mathsf{T}}(Q\vv{y})=\vv{x}^{\mathsf{T}}Q^{\mathsf{T}}Q\vv{y}=\vv{x}^{\mathsf{T}}\vv{y}=\vv{x}\cdot\vv{y}.
+$$
+取$\vv{y}=\vv{x}$得$\|Q\vv{x}\|=\|\vv{x}\|$。几何上，正交矩阵表示的是旋转或反射：它们不改变图形的形状，只改变摆放的位置。
+
+由第9章，$\det(Q^{\mathsf{T}}Q)=\det I=1$，而$\det Q^{\mathsf{T}}=\det Q$，所以$(\det Q)^2=1$，$\det Q=\pm1$。旋转的行列式为$1$，反射的行列式为$-1$，这与"是否翻转方向"对应。二维旋转矩阵
+$$
+Q_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}
+$$
+的列是$(\cos\theta,\sin\theta)^{\mathsf{T}}$与$(-\sin\theta,\cos\theta)^{\mathsf{T}}$，两者正交且长度为$1$，确实是一组标准正交基。
+
+把一段直路的方向取为$(1,0)^{\mathsf T}$，小车的速度在这套坐标下为$(3,4)^{\mathsf T}$，单位是米每秒。与道路单位向量取内积得到$3$，所以沿道路的速度向量是$(3,0)^{\mathsf T}$。\cref{fig:road_velocity_components}中原速度减去这个向量，留下侧向$(0,4)^{\mathsf T}$，它与道路方向的内积为零。若同一个速度还有另一种这样的分解，两种沿道路分量的差会同时平行和垂直于道路，只能是零。
+
+\begin{figure}[H]
+    \boxedimage[width=.62\textwidth]{figures/part_03/p3_ch01/road_velocity_components.pdf}
+    \caption{沿道路的速度分量与侧向速度分量彼此正交}
+    \label{fig:road_velocity_components}
+\end{figure}
+
+若道路不与坐标轴平行，沿路分量也要靠内积计算。取路的正向为$\vv d=(1,2)^{\mathsf T}$，小车速度为$\vv v=(4,3)^{\mathsf T}$，单位为米每秒。方向向量$\vv d$的长度是$\sqrt5$，单位方向为$\vv q=\vv d/\sqrt5$。沿路的有符号速率是
+$$
+\vv q^{\mathsf T}\vv v=\frac{4+2\cdot3}{\sqrt5}=2\sqrt5 .
+$$
+它是一个数。乘回单位方向才得到沿路速度向量$\vv p=2\sqrt5\,\vv q=(2,4)^{\mathsf T}$。侧向速度是$\vv v-\vv p=(2,-1)^{\mathsf T}$。它与道路方向的内积为$2-2=0$，所以这两个向量确实分别沿路和垂直于路。
+
+还能用长度核算。原速度长度平方是$4^2+3^2=25$，沿路部分是$2^2+4^2=20$，侧向部分是$2^2+(-1)^2=5$，恰好有$25=20+5$。若沿路速率算成负数，只表示速度在该方向上的分量指向反向。把道路方向$\vv d$换成$-\vv d$会使有符号速率反号，但单位方向也反号，乘回去得到的向量$\vv p$保持原样。
+
+若沿路的方向换成一个平面，仍可逐个分量计算。取相互垂直的单位方向
+$$
+\vv q_1=(1,0,1)^{\mathsf T}/\sqrt2,\qquad
+\vv q_2=(0,1,0)^{\mathsf T}.
+$$
+它们张成平面$x_1=x_3$。给定$\vv b=(3,2,1)^{\mathsf T}$，两个内积是$4/\sqrt2$和$2$。乘回相应方向后相加，得到
+$$
+\vv p=(2,0,2)^{\mathsf T}+(0,2,0)^{\mathsf T}
+=(2,2,2)^{\mathsf T}.
+$$
+$\vv p$的第一、第三分量相等，确实在平面上。差$\vv b-\vv p=(1,0,-1)^{\mathsf T}$与两个方向的内积分别为$(1-1)/\sqrt2=0$和$0$。因此这个差与平面上任意方向都正交，因为对方向的任意线性组合取内积仍为零。
+
+用另一个平面上的点作比较，比如$\vv w=(3,2,3)^{\mathsf T}$，则$\vv b-\vv w=(0,0,-2)^{\mathsf T}$，长度平方为$4$。而$\vv b-\vv p$的长度平方是$2$。几何上，从$\vv p$沿平面改走一步，只会添加与原余量垂直的分量。下一章会把这个比较推广到任意候选点，从而证明正交投影为什么最近。
+
+\section{Gram–Schmidt 正交化}
+
+标准正交基这么好用，那么任意一组基能否改造成标准正交基？可以，而且改造过程有明确的几何意义：每次把一个新向量中"已有的方向"减掉。
+
+先看最简单的情形：把一个向量$\vv{v}$减去它在另一个向量$\vv{u}$上的分量。设$\vv{u}\neq\vv{0}$，称
+$$
+\proj_{\vv{u}}\vv{v}=\frac{\vv{v}\cdot\vv{u}}{\vv{u}\cdot\vv{u}}\vv{u}
+$$
+为$\vv{v}$在$\vv{u}$上的\textbf{投影}。系数$\frac{\vv{v}\cdot\vv{u}}{\vv{u}\cdot\vv{u}}$的选择是有来由的：投影必须落在$\vv{u}$张成的直线上，即形如$c\vv{u}$；残差$\vv{v}-c\vv{u}$必须与$\vv{u}$正交，即
+$$
+(\vv{v}-c\vv{u})\cdot\vv{u}=0
+\ \Longrightarrow\
+\vv{v}\cdot\vv{u}=c\|\vv{u}\|^2
+\ \Longrightarrow\
+c=\frac{\vv{v}\cdot\vv{u}}{\|\vv{u}\|^2}.
+$$
+这个条件唯一确定了$c$。\cref{fig:ortho_projection}画出了这个分解：$\vv{v}$被拆成沿$\vv{u}$的分量与垂直于$\vv{u}$的分量，两者构成一个直角三角形。
+
+\begin{figure}[H]
+    \boxedimage[width=0.66\textwidth]{figures/part_03/p3_ch01/ortho_projection.pdf}
+    \caption{向量在一条直线上的投影。$\hat{\vv{v}}$是$\vv{v}$沿$\vv{u}$方向的分量，残差$\vv{e}=\vv{v}-\hat{\vv{v}}$与$\vv{u}$正交。这条正交条件是确定投影系数的唯一依据。}
+    \label{fig:ortho_projection}
+\end{figure}
+
+现在把这个想法用到一组基上。设$\{\vv{v}_1,\ldots,\vv{v}_p\}$线性无关，要构造一组正交的非零向量$\{\vv{u}_1,\ldots,\vv{u}_p\}$，使它们张成同一个子空间。
+
+第一步，取$\vv{u}_1=\vv{v}_1$。
+
+第二步，从$\vv{v}_2$中减去它在$\vv{u}_1$上的分量：
+$$
+\vv{u}_2=\vv{v}_2-\frac{\vv{v}_2\cdot\vv{u}_1}{\vv{u}_1\cdot\vv{u}_1}\vv{u}_1 .
+$$
+由构造，$\vv{u}_2\cdot\vv{u}_1=0$。又因为$\vv{v}_2$不在$\Span\{\vv{v}_1\}$中（否则与线性无关矛盾），$\vv{u}_2\neq\vv{0}$。
+
+第三步，从$\vv{v}_3$中减去它在$\vv{u}_1$与$\vv{u}_2$上的分量：
+$$
+\vv{u}_3=\vv{v}_3-\frac{\vv{v}_3\cdot\vv{u}_1}{\vv{u}_1\cdot\vv{u}_1}\vv{u}_1
+-\frac{\vv{v}_3\cdot\vv{u}_2}{\vv{u}_2\cdot\vv{u}_2}\vv{u}_2 .
+$$
+两个减项分别与另一个正交向量正交，所以$\vv{u}_3$同时与$\vv{u}_1,\vv{u}_2$正交。
+
+一般地，第$k$步是
+$$
+\vv{u}_k=\vv{v}_k-\sum_{j=1}^{k-1}\frac{\vv{v}_k\cdot\vv{u}_j}{\vv{u}_j\cdot\vv{u}_j}\vv{u}_j .
+$$
+看看第一次相减为何一定垂直。设第一个方向为非零的$\vv u_1$，把第二个输入写作$\vv v_2$。若从$\vv v_2$减去$c\vv u_1$，所得余量要与$\vv u_1$正交，就必须有
+$$
+0=\vv u_1^{\mathsf T}(\vv v_2-c\vv u_1)
+=\vv u_1^{\mathsf T}\vv v_2-c\|\vv u_1\|^2 .
+$$
+由于$\|\vv u_1\|^2>0$，这个条件唯一确定$c$。例如$\vv u_1=(1,1)^{\mathsf T}$，$\vv v_2=(2,0)^{\mathsf T}$，分子和分母都是$2$，所以$c=1$。去掉$(1,1)^{\mathsf T}$后剩$(1,-1)^{\mathsf T}$，与$\vv u_1$点积为$0$。原来的两个向量可以由新的两个向量反求，所以这里改变了方向的选法，却保留了它们张成的平面。
+
+每一步都保证了新向量与前面所有向量正交，并且非零；同时$\{\vv{u}_1,\ldots,\vv{u}_k\}$与$\{\vv{v}_1,\ldots,\vv{v}_k\}$张成同一个子空间（因为每步只是把$\vv{v}_k$减去已有向量的组合，可逆）。这个过程称为\textbf{Gram–Schmidt正交化}。最后把每个$\vv{u}_i$单位化，就得到标准正交基。\cref{fig:gram_schmidt}把第二步拆成投影和相减，剩下的分量与第一个方向正交。
+
+\begin{figure}[H]
+    \boxedimage[width=0.62\textwidth]{figures/part_03/p3_ch01/gram_schmidt.pdf}
+    \caption{Gram–Schmidt正交化的一步。$\vv{p}$是$\vv{v}_2$在$\vv{v}_1$上的投影，从$\vv{v}_2$中减掉它，剩下的$\vv{z}_2$与$\vv{v}_1$正交。整个过程就是不断"减掉已有方向的分量"。}
+    \label{fig:gram_schmidt}
+\end{figure}
+
+用一个三维的例子走一遍。取
+$$
+\vv{v}_1=\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad
+\vv{v}_2=\begin{pmatrix}1\\0\\1\end{pmatrix},\qquad
+\vv{v}_3=\begin{pmatrix}0\\1\\1\end{pmatrix}.
+$$
+第一步$\vv{u}_1=\vv{v}_1=(1,1,0)^{\mathsf{T}}$。
+
+第二步，$\vv{v}_2\cdot\vv{u}_1=1$，$\|\vv{u}_1\|^2=2$，故
+$$
+\vv{u}_2=\begin{pmatrix}1\\0\\1\end{pmatrix}-\frac12\begin{pmatrix}1\\1\\0\end{pmatrix}
+=\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix}.
+$$
+
+第三步，$\vv{v}_3\cdot\vv{u}_1=1$，$\vv{v}_3\cdot\vv{u}_2=-\frac12+1=\frac12$，$\|\vv{u}_2\|^2=\frac14+\frac14+1=\frac32$，故
+$$
+\vv{u}_3=\begin{pmatrix}0\\1\\1\end{pmatrix}-\frac12\begin{pmatrix}1\\1\\0\end{pmatrix}
+-\frac{1/2}{3/2}\begin{pmatrix}1/2\\-1/2\\1\end{pmatrix}
+=\begin{pmatrix}-2/3\\2/3\\2/3\end{pmatrix}.
+$$
+检验：$\vv{u}_3\cdot\vv{u}_1=-\frac23+\frac23=0$，$\vv{u}_3\cdot\vv{u}_2=-\frac13-\frac13+\frac23=0$，确实正交。
+
+单位化后得到
+$$
+\vv{q}_1=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},\qquad
+\vv{q}_2=\frac{1}{\sqrt6}\begin{pmatrix}1\\-1\\2\end{pmatrix},\qquad
+\vv{q}_3=\frac{1}{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}.
+$$
+这组向量是$\R^3$的标准正交基。任取一个向量，比如$\vv{x}=(1,2,3)^{\mathsf{T}}$，它的坐标可以直接用内积算：
+$$
+\vv{x}\cdot\vv{q}_1=\frac{3}{\sqrt2},\qquad
+\vv{x}\cdot\vv{q}_2=\frac{5}{\sqrt6},\qquad
+\vv{x}\cdot\vv{q}_3=\frac{4}{\sqrt3}.
+$$
+验证：$\frac{3}{\sqrt2}\vv{q}_1=\frac32(1,1,0)^{\mathsf{T}}$，$\frac{5}{\sqrt6}\vv{q}_2=\frac56(1,-1,2)^{\mathsf{T}}$，$\frac{4}{\sqrt3}\vv{q}_3=\frac43(-1,1,1)^{\mathsf{T}}$，三者相加为
+$$
+\Big(\frac32+\frac56-\frac43,\ \frac32-\frac56+\frac43,\ \frac{10}{6}+\frac43\Big)
+=\Big(\frac{9+5-8}{6},\ \frac{9-5+8}{6},\ \frac{10+8}{6}\Big)=(1,2,3),
+$$
+与$\vv{x}$一致。
+
+\begin{quote}
+沿道路和侧向的分量可以把速度恰好拆开。若手里只有一个不能精确满足的方程组，也能否把误差留在合适的正交方向上？
+\end{quote}

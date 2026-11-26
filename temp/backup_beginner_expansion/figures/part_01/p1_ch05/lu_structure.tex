@@ -1,0 +1,58 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=0.7pt,font=\small]
+
+% ---------- A ----------
+\begin{scope}
+  \fill[gray!10] (0,0) rectangle (1.5,1.5);
+  \draw (0,0) rectangle (1.5,1.5);
+  \foreach \i in {0.5,1.0} {
+    \draw (\i,0) -- (\i,1.5);
+    \draw (0,\i) -- (1.5,\i);
+  }
+  \foreach \x/\y in {0.25/1.25,0.75/1.25,1.25/1.25,0.25/0.75,0.75/0.75,1.25/0.75,0.25/0.25,0.75/0.25,1.25/0.25}
+    \node[font=\scriptsize] at (\x,\y) {$\times$};
+  \node[below,font=\small] at (0.75,-0.15) {$A$};
+\end{scope}
+
+% ---------- 等号 ----------
+\node[font=\large] at (2.15,0.75) {$=$};
+
+% ---------- L ----------
+\begin{scope}[shift={(2.9,0)}]
+  \fill[blue!12] (0,1.5) -- (0,0) -- (1.5,0) -- cycle;
+  \draw (0,0) rectangle (1.5,1.5);
+  \foreach \i in {0.5,1.0} {
+    \draw (\i,0) -- (\i,1.5);
+    \draw (0,\i) -- (1.5,\i);
+  }
+  \foreach \x/\y in {0.75/1.25,1.25/1.25,1.25/0.75}
+    \node[font=\scriptsize,darkgray] at (\x,\y) {$0$};
+  \foreach \x/\y in {0.25/1.25,0.75/0.75,1.25/0.25}
+    \node[font=\scriptsize,blue] at (\x,\y) {$1$};
+  \node[below,font=\small] at (0.75,-0.15) {$L$（单位下三角）};
+\end{scope}
+
+% ---------- 乘号 ----------
+\node[font=\large] at (5.05,0.75) {$\times$};
+
+% ---------- U ----------
+\begin{scope}[shift={(5.7,0)}]
+  \fill[orange!14] (0,1.5) -- (1.5,1.5) -- (1.5,0) -- cycle;
+  \draw (0,0) rectangle (1.5,1.5);
+  \foreach \i in {0.5,1.0} {
+    \draw (\i,0) -- (\i,1.5);
+    \draw (0,\i) -- (1.5,\i);
+  }
+  \foreach \x/\y in {0.25/0.75,0.25/0.25,0.75/0.25}
+    \node[font=\scriptsize,darkgray] at (\x,\y) {$0$};
+  \node[below,font=\small] at (0.75,-0.15) {$U$（上三角）};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

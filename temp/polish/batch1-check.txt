@@ -1,0 +1,54 @@
+^! 0
+undefined 0
+Missing character 0
+Overfull 49
+Overfull \hbox (0.24997pt too wide) detected at line 105
+Overfull \hbox (0.24997pt too wide) detected at line 106
+Overfull \hbox (2.61247pt too wide) detected at line 107
+Overfull \hbox (0.24997pt too wide) detected at line 108
+Overfull \hbox (0.24997pt too wide) detected at line 109
+Overfull \hbox (0.24997pt too wide) detected at line 110
+Overfull \hbox (0.24997pt too wide) detected at line 111
+Overfull \hbox (0.24997pt too wide) detected at line 112
+Overfull \hbox (0.24997pt too wide) detected at line 113
+Overfull \hbox (0.24997pt too wide) detected at line 114
+Overfull \hbox (2.61247pt too wide) detected at line 115
+Overfull \hbox (0.24997pt too wide) detected at line 116
+Overfull \hbox (0.24997pt too wide) detected at line 117
+Overfull \hbox (0.24997pt too wide) detected at line 118
+Overfull \hbox (0.24997pt too wide) detected at line 119
+Overfull \hbox (0.24997pt too wide) detected at line 120
+Overfull \hbox (0.24997pt too wide) detected at line 121
+Overfull \hbox (0.24997pt too wide) detected at line 122
+Overfull \hbox (0.24997pt too wide) detected at line 123
+Overfull \hbox (0.24997pt too wide) detected at line 124
+Overfull \hbox (2.61247pt too wide) detected at line 125
+Overfull \hbox (0.24997pt too wide) detected at line 126
+Overfull \hbox (0.24997pt too wide) detected at line 127
+Overfull \hbox (0.24997pt too wide) detected at line 128
+Overfull \hbox (0.24997pt too wide) detected at line 129
+Overfull \hbox (0.24997pt too wide) detected at line 130
+Overfull \hbox (0.24997pt too wide) detected at line 131
+Overfull \hbox (0.24997pt too wide) detected at line 132
+Overfull \hbox (0.24997pt too wide) detected at line 133
+Overfull \hbox (0.24997pt too wide) detected at line 134
+Overfull \hbox (2.61247pt too wide) detected at line 135
+Overfull \hbox (0.24997pt too wide) detected at line 136
+Overfull \hbox (0.24997pt too wide) detected at line 137
+Overfull \hbox (0.24997pt too wide) detected at line 138
+Overfull \hbox (0.24997pt too wide) detected at line 139
+Overfull \hbox (0.24997pt too wide) detected at line 140
+Overfull \hbox (0.24997pt too wide) detected at line 141
+Overfull \hbox (0.24997pt too wide) detected at line 142
+Overfull \hbox (0.24997pt too wide) detected at line 143
+Overfull \hbox (0.24997pt too wide) detected at line 144
+Overfull \hbox (2.61247pt too wide) detected at line 145
+Overfull \hbox (0.24997pt too wide) detected at line 146
+Overfull \hbox (0.24997pt too wide) detected at line 147
+Overfull \hbox (0.24997pt too wide) detected at line 148
+Overfull \hbox (0.24997pt too wide) detected at line 149
+Overfull \hbox (0.24997pt too wide) detected at line 150
+Overfull \hbox (0.24997pt too wide) detected at line 151
+Overfull \hbox (0.24997pt too wide) detected at line 152
+Overfull \hbox (4.6285pt too wide) in paragraph at lines 12--14
+template.cls MD5 35c9dd03eb2f47fbc43f0bd354006243

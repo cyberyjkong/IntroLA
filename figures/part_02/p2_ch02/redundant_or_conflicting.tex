@@ -1,0 +1,25 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% A=[[2,1],[4,2]], RHS=(11,22) or (11,23), reduced bottom RHS 0 or 1. Lines schematic.
+\begin{scope}[shift={(0,0)}]
+\draw[->,gray!68] (-0.2,0) -- (2.7,0);
+\draw[->,gray!68] (0,-0.65) -- (0,2.15);
+\draw[blue,line width=1.2pt] (0.05,1.82) -- (2.28,0.07);
+\draw[red!80,dashed] (0.05,1.82) -- (2.28,0.07);
+\node[] at (1.33,-0.43) {一致：第二条约束重复};
+\end{scope}
+\begin{scope}[shift={(4.35,0)}]
+\draw[->,gray!68] (-0.2,0) -- (2.7,0);
+\draw[->,gray!68] (0,-0.65) -- (0,2.15);
+\draw[blue,line width=1.2pt] (0.05,1.82) -- (2.28,0.07);
+\draw[red!80,dashed] (0.05,2.32) -- (2.28,0.57);
+\node[] at (1.33,-0.43) {冲突：两条约束不能同时满足};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

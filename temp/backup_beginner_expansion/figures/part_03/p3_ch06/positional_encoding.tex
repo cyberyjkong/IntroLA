@@ -1,0 +1,292 @@
+\documentclass[border=12pt]{standalone}
+\usepackage{tikz,amsmath,amssymb,xcolor}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+
+% ========== 配色（全书统一规范）==========
+\definecolor{inFill}{RGB}{183,224,177}   % 浅豆绿（输入词元）
+\definecolor{inLine}{RGB}{32,102,32}     % 深墨绿
+\definecolor{orFill}{RGB}{250,224,180}   % 淡奶油橘（余弦 / 位置编码）
+\definecolor{orLine}{RGB}{190,110,20}    % 金棕色
+\definecolor{hidFill}{RGB}{199,203,243}  % 淡薰衣草紫（融合输入 Z / 状态）
+\definecolor{hidLine}{RGB}{52,58,143}    % 深靛蓝
+\definecolor{outFill}{RGB}{243,199,199}  % 淡粉红（词嵌入矩阵）
+\definecolor{outLine}{RGB}{143,52,52}    % 深砖红
+\definecolor{neuFill}{RGB}{244,244,244}  % 浅银灰
+\definecolor{neuLine}{RGB}{90,90,90}     % 中灰
+\definecolor{sineBlue}{RGB}{45,115,185}  % 正弦蓝
+\definecolor{cosOrange}{RGB}{220,105,30} % 余弦橙
+\definecolor{boxBg}{RGB}{253,253,254}    % 底白
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\small,
+    line join=round,
+    every node/.style={inner sep=0pt, outer sep=0pt, align=center},
+    arr/.style={-{Stealth[length=2.2mm, width=1.8mm]}, line width=.75pt, draw=neuLine},
+    arrBlue/.style={-{Stealth[length=2.2mm, width=1.8mm]}, line width=.85pt, draw=sineBlue},
+    arrOr/.style={-{Stealth[length=2.2mm, width=1.8mm]}, line width=.85pt, draw=cosOrange},
+    arrHid/.style={-{Stealth[length=2.2mm, width=1.8mm]}, line width=.85pt, draw=hidLine},
+    ln/.style={line width=.75pt, draw=neuLine},
+    box/.style={rounded corners=3pt, line width=.75pt},
+    dashbox/.style={rounded corners=7pt, dashed, line width=.8pt, draw=neuLine}
+]
+
+  % =========================================================================
+  % PART 1: VECTOR INTEGRATION (Left Column)
+  % =========================================================================
+  \begin{scope}[xshift=0cm]
+    \draw[dashbox, fill=boxBg] (-0.3, -0.2) rectangle (3.8, 11.2);
+    \node[font=\footnotesize\bfseries, text=neuLine, fill=white, inner sep=3pt, rounded corners=2pt] 
+      at (1.75, 11.2) {1. Vector Integration};
+
+    % Sequence Tokens
+    \node[font=\scriptsize\bfseries, text=neuLine] at (1.75, 10.5) {Sequence Tokens};
+    \foreach \p/\wrd in {0/x_0, 1/x_1, 2/x_2, 3/x_{L-1}}{
+      \draw[line width=.8pt, draw=inLine, fill=inFill] (0.4 + \p*0.9, 9.65) circle (0.33);
+      \node[font=\scriptsize\bfseries, text=inLine] at (0.4 + \p*0.9, 9.65) {$\wrd$};
+      \node[font=\tiny, text=neuLine] at (0.4 + \p*0.9, 9.15) {$pos=\p$};
+      \draw[arr] (0.4 + \p*0.85, 8.95) -- (0.4 + \p*0.85, 8.4);
+    }
+    \node[font=\scriptsize, text=neuLine] at (2.2, 9.65) {$\dots$};
+
+    % Token Embedding Matrix E
+    \draw[box, draw=outLine, fill=outFill] (0.2, 7.2) rectangle (3.3, 8.4);
+    \node[font=\footnotesize\bfseries, text=outLine] at (1.75, 7.95) {Token Embedding $\mathbf{E}$};
+    \node[font=\scriptsize, text=outLine] at (1.75, 7.5) {Matrix ($L \times d_{\text{model}}$)};
+
+    \draw[arr] (1.75, 7.2) -- (1.75, 6.2);
+
+    % Element-wise Addition Circle (+)
+    \draw[line width=.8pt, draw=orLine, fill=white] (1.75, 5.85) circle (0.3);
+    \node[font=\small\bfseries, text=orLine] at (1.75, 5.85) {$+$};
+
+    \draw[arr] (1.75, 5.55) -- (1.75, 4.55);
+
+    % Combined Input Z
+    \draw[box, draw=hidLine, fill=hidFill] (0.2, 3.35) rectangle (3.3, 4.55);
+    \node[font=\footnotesize\bfseries, text=hidLine] at (1.75, 4.1) {Model Input $\mathbf{Z}$};
+    \node[font=\scriptsize, text=hidLine] at (1.75, 3.65) {$\mathbf{Z} = \mathbf{E} + \mathbf{PE}$};
+
+    \draw[arr] (1.75, 3.35) -- (1.75, 2.45);
+    
+    % Transformer Layer Preview
+    \draw[box, draw=neuLine, fill=neuFill] (0.2, 1.4) rectangle (3.3, 2.45);
+    \node[font=\scriptsize\bfseries, text=neuLine] at (1.75, 2.05) {Transformer Layer};
+    \node[font=\tiny, text=neuLine] at (1.75, 1.65) {Multi-Head Attention \& FFN};
+
+    % Vector Shape Illustration
+    \draw[line width=.5pt, draw=outLine, fill=outFill!50] (0.35, 0.45) rectangle (1.15, 0.75);
+    \node[font=\tiny, text=outLine] at (0.75, 0.6) {$\mathbf{E}_{pos}$};
+    \node[font=\tiny\bfseries] at (1.4, 0.6) {$+$};
+    \draw[line width=.5pt, draw=orLine, fill=orFill!50] (1.65, 0.45) rectangle (2.45, 0.75);
+    \node[font=\tiny, text=orLine] at (2.05, 0.6) {$\mathbf{PE}_{pos}$};
+    \node[font=\tiny\bfseries] at (2.7, 0.6) {$=$};
+    \draw[line width=.5pt, draw=hidLine, fill=hidFill!50] (2.95, 0.45) rectangle (3.75, 0.75);
+    \node[font=\tiny, text=hidLine] at (3.35, 0.6) {$\mathbf{z}_{pos}$};
+    \node[font=\tiny, text=neuLine] at (2.05, 0.15) {Element-wise sum in $\mathbb{R}^{d_{\text{model}}}$};
+  \end{scope}
+
+  % =========================================================================
+  % PART 2: PE MATRIX & MULTI-FREQUENCY WAVES (Middle Column)
+  % =========================================================================
+  \begin{scope}[xshift=4.7cm]
+    \draw[dashbox, fill=boxBg] (-0.3, -0.2) rectangle (8.4, 11.2);
+    \node[font=\footnotesize\bfseries, text=neuLine, fill=white, inner sep=3pt, rounded corners=2pt] 
+      at (4.05, 11.2) {2. Positional Encoding Matrix \& Multi-Frequency Waves};
+
+    % Formula Header Boxes
+    \draw[box, draw=sineBlue!70, fill=sineBlue!8] (0.0, 9.9) rectangle (3.85, 10.7);
+    \node[font=\scriptsize\bfseries, text=sineBlue] at (1.925, 10.45) {Even Columns ($2i$)};
+    \node[font=\scriptsize, text=sineBlue] at (1.925, 10.1) {$PE_{(pos, 2i)} = \sin\left(\omega_i \cdot pos\right)$};
+
+    \draw[box, draw=cosOrange!70, fill=cosOrange!8] (4.25, 9.9) rectangle (8.1, 10.7);
+    \node[font=\scriptsize\bfseries, text=cosOrange] at (6.175, 10.45) {Odd Columns ($2i+1$)};
+    \node[font=\scriptsize, text=cosOrange] at (6.175, 10.1) {$PE_{(pos, 2i+1)} = \cos\left(\omega_i \cdot pos\right)$};
+
+    % Frequency & Wavelength Scale
+    \node[font=\tiny, text=neuLine] at (4.05, 9.55) 
+      {$\omega_i = 10000^{-2i/d_{\text{model}}}, \quad \lambda_i = 2\pi / \omega_i \in [2\pi,\; 20000\pi]$};
+
+    % Dimension Axis Line & Title
+    \draw[arr, line width=.6pt] (0.2, 8.95) -- (7.8, 8.95);
+    \node[font=\tiny\bfseries, text=neuLine, fill=boxBg, inner sep=1.5pt] at (4.05, 8.95) {Embedding Dimension Index $j \in [0, d_{\text{model}}-1]$};
+
+    % Dimension Indices
+    \node[font=\scriptsize\bfseries, text=sineBlue] at (0.55, 8.58) {$0$};
+    \node[font=\scriptsize\bfseries, text=cosOrange] at (1.50, 8.58) {$1$};
+    \node[font=\scriptsize, text=neuLine] at (2.45, 8.58) {$\dots$};
+    \node[font=\scriptsize\bfseries, text=sineBlue] at (3.50, 8.58) {$2i$};
+    \node[font=\scriptsize\bfseries, text=cosOrange] at (4.55, 8.58) {$2i+1$};
+    \node[font=\scriptsize, text=neuLine] at (5.55, 8.58) {$\dots$};
+    \node[font=\scriptsize\bfseries, text=sineBlue] at (6.65, 8.58) {$d-2$};
+    \node[font=\scriptsize\bfseries, text=cosOrange] at (7.60, 8.58) {$d-1$};
+
+    % Position Axis Line & Labels
+    \draw[arr, line width=.6pt] (-0.15, 8.05) -- (-0.15, 4.75);
+    \node[font=\tiny\bfseries, text=neuLine, rotate=90, anchor=south] at (-0.15, 6.4) {Position $pos$};
+
+    \foreach \pos/\lbl in {0/0, 1/1, 2/2, 3/3, 4/\dots, 5/L-1}{
+      \node[font=\tiny\bfseries, text=neuLine, anchor=east] at (-0.05, 7.92 - \pos*0.58) {$\lbl$};
+    }
+
+    % Matrix Heatmap Cells
+    \foreach \pos/\sval/\cval in {0/0.00/1.00, 1/0.84/0.54, 2/0.91/-0.42, 3/0.14/-0.99, 4/0/0, 5/-0.75/-0.66}{
+      \ifnum\pos=4
+        \node[font=\tiny, text=neuLine] at (0.55, 7.92 - \pos*0.58) {$\vdots$};
+        \node[font=\tiny, text=neuLine] at (1.50, 7.92 - \pos*0.58) {$\vdots$};
+      \else
+        \node[box, fill=sineBlue!25, draw=sineBlue!60, minimum width=0.86cm, minimum height=0.46cm, font=\tiny] 
+          at (0.55, 7.92 - \pos*0.58) {\sval};
+        \node[box, fill=cosOrange!25, draw=cosOrange!60, minimum width=0.86cm, minimum height=0.46cm, font=\tiny] 
+          at (1.50, 7.92 - \pos*0.58) {\cval};
+      \fi
+    }
+
+    \node at (2.45, 7.07) {$\dots$};
+
+    \foreach \pos/\sval/\cval in {0/0.00/1.00, 1/0.18/0.98, 2/0.35/0.94, 3/0.51/0.86, 4/0/0, 5/0.88/0.47}{
+      \ifnum\pos=4
+        \node[font=\tiny, text=neuLine] at (3.50, 7.92 - \pos*0.58) {$\vdots$};
+        \node[font=\tiny, text=neuLine] at (4.55, 7.92 - \pos*0.58) {$\vdots$};
+      \else
+        \node[box, fill=sineBlue!16, draw=sineBlue!45, minimum width=0.86cm, minimum height=0.46cm, font=\tiny] 
+          at (3.50, 7.92 - \pos*0.58) {\sval};
+        \node[box, fill=cosOrange!16, draw=cosOrange!45, minimum width=0.86cm, minimum height=0.46cm, font=\tiny] 
+          at (4.55, 7.92 - \pos*0.58) {\cval};
+      \fi
+    }
+
+    \node at (5.55, 7.07) {$\dots$};
+
+    \foreach \pos/\sval/\cval in {0/0.00/1.00, 1/0.00/1.00, 2/0.00/1.00, 3/0.00/1.00, 4/0/0, 5/0.01/1.00}{
+      \ifnum\pos=4
+        \node[font=\tiny, text=neuLine] at (6.65, 7.92 - \pos*0.58) {$\vdots$};
+        \node[font=\tiny, text=neuLine] at (7.60, 7.92 - \pos*0.58) {$\vdots$};
+      \else
+        \node[box, fill=sineBlue!8, draw=sineBlue!30, minimum width=0.80cm, minimum height=0.46cm, font=\tiny] 
+          at (6.65, 7.92 - \pos*0.58) {\sval};
+        \node[box, fill=cosOrange!8, draw=cosOrange!30, minimum width=0.80cm, minimum height=0.46cm, font=\tiny] 
+          at (7.60, 7.92 - \pos*0.58) {\cval};
+      \fi
+    }
+
+    % Highlight row pos=1
+    \draw[line width=1.1pt, draw=orLine, rounded corners=3pt, dashed] 
+      (0.05, 7.34 - 0.26) rectangle (8.08, 7.34 + 0.26);
+
+    % Continuous Sine Waveforms
+    \draw[line width=.6pt, draw=neuLine!35] (-0.1, 4.3) -- (8.2, 4.3);
+    \node[font=\scriptsize\bfseries, text=neuLine] at (4.05, 4.05) {Continuous Waveforms Across Position Dimension ($pos$)};
+
+    % Wave 1: Fast (Dim 0)
+    \begin{scope}[shift={(0.1, 2.3)}]
+      \draw[->, line width=.5pt, draw=neuLine] (0, 0) -- (2.3, 0) node[right, font=\tiny] {$pos$};
+      \draw[->, line width=.5pt, draw=neuLine] (0, -0.75) -- (0, 0.85) node[above, font=\tiny] {$\sin$};
+      \draw[line width=1.1pt, draw=sineBlue, smooth] plot[domain=0:2.1, samples=60] (\x, {0.62*sin(4*360*\x/2.1)});
+      \node[font=\tiny\bfseries, text=sineBlue] at (1.15, -1.0) {Dim $0$: $\lambda_0 = 2\pi$\\High Frequency};
+    \end{scope}
+
+    % Wave 2: Medium (Dim 2i)
+    \begin{scope}[shift={(2.95, 2.3)}]
+      \draw[->, line width=.5pt, draw=neuLine] (0, 0) -- (2.3, 0) node[right, font=\tiny] {$pos$};
+      \draw[->, line width=.5pt, draw=neuLine] (0, -0.75) -- (0, 0.85) node[above, font=\tiny] {$\sin$};
+      \draw[line width=1.1pt, draw=sineBlue, smooth] plot[domain=0:2.1, samples=60] (\x, {0.62*sin(1.25*360*\x/2.1)});
+      \node[font=\tiny\bfseries, text=sineBlue] at (1.15, -1.0) {Dim $2i$: $\lambda_i = \text{mid}$\\Medium Frequency};
+    \end{scope}
+
+    % Wave 3: Ultra Slow (Dim d-2)
+    \begin{scope}[shift={(5.8, 2.3)}]
+      \draw[->, line width=.5pt, draw=neuLine] (0, 0) -- (2.2, 0) node[right, font=\tiny] {$pos$};
+      \draw[->, line width=.5pt, draw=neuLine] (0, -0.75) -- (0, 0.85) node[above, font=\tiny] {$\sin$};
+      \draw[line width=1.1pt, draw=sineBlue, smooth] plot[domain=0:2.0, samples=60] (\x, {0.62*sin(0.18*360*\x/2.0)});
+      \node[font=\tiny\bfseries, text=sineBlue] at (1.1, -1.0) {Dim $d-2$: $\lambda_{\max} \approx 2\cdot 10^4\pi$\\Low Frequency};
+    \end{scope}
+
+    % Multi-frequency Hierarchy Metaphor Banner
+    \draw[box, draw=orLine!60, fill=orFill!25] (0.3, 0.15) rectangle (7.8, 0.9);
+    \node[font=\scriptsize\bfseries, text=orLine] at (4.05, 0.62) {Multiscale Wavelength Hierarchy $\approx$ Clock Metaphor};
+    \node[font=\tiny, text=neuLine] at (4.05, 0.35) {Low Dim: High Frequency (Fast) $\;\longrightarrow\;$ High Dim: Low Frequency (Slow)};
+  \end{scope}
+
+  % =========================================================================
+  % Dynamic connection: Matrix Row pos=1 to Vector Addition (+)
+  % =========================================================================
+  \draw[arrOr, line width=1.0pt, rounded corners=6pt] 
+    (4.75, 7.34) -- (4.25, 7.34) -- (4.25, 5.85) -- (2.08, 5.85);
+  \node[font=\scriptsize\bfseries, text=cosOrange, anchor=south] at (3.15, 5.95) {$\mathbf{PE}_{pos=1}$};
+
+  % =========================================================================
+  % PART 3: GEOMETRIC PROPERTIES (Right Column)
+  % =========================================================================
+  \begin{scope}[xshift=13.6cm]
+    \draw[dashbox, fill=boxBg] (-0.3, -0.2) rectangle (4.6, 11.2);
+    \node[font=\footnotesize\bfseries, text=neuLine, fill=white, inner sep=3pt, rounded corners=2pt] 
+      at (2.15, 11.2) {3. Geometric Properties};
+
+    % Feature A: Unit Circle Rotation
+    \node[font=\scriptsize\bfseries, text=neuLine] at (2.15, 10.5) {A. Unit Circle Rotation in $\mathbb{R}^2$};
+    \node[font=\tiny, text=neuLine] at (2.15, 10.15) {Trajectory of coordinate pair $(\cos, \sin)$:};
+
+    \begin{scope}[shift={(2.15, 8.5)}]
+      % Unit circle
+      \draw[line width=.6pt, draw=neuLine!50, fill=white] (0, 0) circle (1.25);
+      \draw[->, line width=.5pt, draw=neuLine!50] (-1.4, 0) -- (1.5, 0) node[above, font=\tiny] {$\cos$};
+      \draw[->, line width=.5pt, draw=neuLine!50] (0, -1.4) -- (0, 1.45) node[above, font=\tiny] {$\sin$};
+
+      % Rotating vectors for pos = 0, 1, 2, 3
+      \draw[arrOr, line width=1.0pt] (0,0) -- (0: 1.25);
+      \fill[cosOrange] (0: 1.25) circle (1.6pt);
+      \node[font=\tiny\bfseries, text=cosOrange, anchor=north east] at (1.25, -0.05) {$pos=0$};
+
+      \draw[arrBlue, line width=1.0pt] (0,0) -- (48: 1.25);
+      \fill[sineBlue] (48: 1.25) circle (1.6pt) node[above right, font=\tiny\bfseries] {$pos=1$};
+
+      \draw[arrBlue, line width=1.0pt] (0,0) -- (96: 1.25);
+      \fill[sineBlue] (96: 1.25) circle (1.6pt) node[above, font=\tiny\bfseries] {$pos=2$};
+
+      \draw[arrBlue, line width=1.0pt] (0,0) -- (144: 1.25);
+      \fill[sineBlue] (144: 1.25) circle (1.6pt) node[above left, font=\tiny\bfseries] {$pos=3$};
+
+      % Rotation angle theta = omega * pos
+      \draw[line width=.6pt, draw=orLine, ->] (0.45, 0) arc (0:48:0.45);
+      \node[font=\tiny\bfseries, text=orLine] at (24: 0.68) {$\Delta\theta=\omega_i$};
+    \end{scope}
+
+    \node[font=\tiny, text=neuLine] at (2.15, 6.85) {Step angle $\Delta\theta_i = \omega_i = 10000^{-2i/d_{\text{model}}}$};
+
+    % Feature B: Linear Shift Invariance
+    \draw[line width=.5pt, draw=neuLine!35] (0.0, 6.5) -- (4.3, 6.5);
+    \node[font=\scriptsize\bfseries, text=neuLine] at (2.15, 6.15) {B. Linear Shift Invariance};
+    
+    \draw[box, draw=orLine!50, fill=white] (0.05, 4.8) rectangle (4.25, 5.85);
+    \node[font=\scriptsize] at (2.15, 5.5) {$\mathbf{PE}_{pos+k} = \mathbf{R}(\omega_i k) \cdot \mathbf{PE}_{pos}$};
+    \node[font=\tiny, text=neuLine] at (2.15, 5.05) {$\mathbf{R}(\omega_i k) = \begin{pmatrix} \cos(\omega_i k) & \sin(\omega_i k) \\ -\sin(\omega_i k) & \cos(\omega_i k) \end{pmatrix}$};
+
+    \node[font=\tiny, text=neuLine] at (2.15, 4.4) {Relative offset $k$ is an orthogonal\\rotation independent of absolute $pos$.};
+
+    % Feature C: Relative Distance Attention Prior (Inner product decay)
+    \draw[line width=.5pt, draw=neuLine!35] (0.0, 3.9) -- (4.3, 3.9);
+    \node[font=\scriptsize\bfseries, text=neuLine] at (2.15, 3.6) {C. Inner Product vs. Offset $|k|$};
+    \node[font=\tiny, text=neuLine] at (2.15, 3.25) {Similarity Kernel $\langle \mathbf{PE}_{pos}, \mathbf{PE}_{pos+k} \rangle$};
+
+    % Plot of dot product vs relative distance k
+    \begin{scope}[shift={(0.6, 1.45)}]
+      \draw[->, line width=.5pt, draw=neuLine] (0, 0) -- (3.3, 0) node[right, font=\tiny] {$|k|$};
+      \draw[->, line width=.5pt, draw=neuLine] (0, -0.3) -- (0, 1.35) node[above, font=\tiny] {$\text{Dot Prod}$};
+      
+      % Curve
+      \draw[line width=1.1pt, draw=hidLine, smooth] 
+        plot[domain=0:2.9, samples=60] (\x, {1.05/(1 + 2.4*\x*\x) + 0.15*cos(360*\x*1.5)*exp(-1.6*\x)});
+
+      % Peak at k=0
+      \fill[hidLine] (0, 1.2) circle (1.6pt);
+      \node[font=\tiny\bfseries, text=hidLine, anchor=south west] at (0.25, 1.15) {Peak ($k=0$)};
+      
+      % Distance decay note
+      \node[font=\tiny, text=neuLine] at (1.6, -0.65) {Natural decay with distance $|k| \implies$\\Positional inductive bias for attention};
+    \end{scope}
+
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

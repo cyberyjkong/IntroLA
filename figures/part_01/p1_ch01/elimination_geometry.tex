@@ -1,0 +1,33 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+\begin{document}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=stealth,line width=0.7pt,font=\small]
+
+  % 坐标轴
+  \draw[->] (-0.5,0) -- (4.8,0) node[below] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,4.4) node[right] {$x_2$};
+  \node[below right] at (0.05,-0.05) {$O$};
+
+  % 原方程组的两条直线
+  \draw[blue] (-0.25,3.25) -- (3.45,-0.45);
+  \node[blue,right,font=\scriptsize] at (3.35,0.3) {$x_1+x_2=3$};
+
+  \draw[red] (-0.2,-0.4) -- (2.1,4.2);
+  \node[red,above,font=\scriptsize] at (1.9,3.35) {$2x_1-x_2=0$};
+
+  % 消元后的第二条直线 x_2 = 2（水平线）
+  \draw[orange,dashed,line width=1.0pt] (-0.45,2) -- (4.5,2);
+  \node[orange,right,font=\scriptsize] at (3.55,2.25) {$x_2=2$};
+
+  % 交点
+  \fill[black] (1,2) circle (2.4pt);
+  \node[above right,font=\scriptsize] at (1.06,2.06) {$(1,2)$};
+
+  % 箭头标注：第二步行变换
+  \draw[->,darkgray,thick] (3.55,2.95) .. controls (3.1,3.55) and (2.9,4.15) .. (2.45,4.35);
+  \node[font=\scriptsize,align=center] at (3.25,3.95) {$R_2\leftarrow R_2-2R_1$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>=stealth,line width=0.8pt,font=\small]
+
+  \draw[->] (-2.2,0) -- (5.4,0) node[below left] {$x_1$};
+  \draw[->] (0,-1.2) -- (0,4.4) node[below right] {$x_2$};
+  \node[below right] at (0.06,-0.06) {$O$};
+
+  % u 与 v
+  \draw[->,blue,line width=1.1pt] (0,0) -- (3,1) node[below right,font=\small] {$\vv{u}$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (1,2) node[above left,font=\small] {$\vv{v}$};
+
+  % 平行四边形
+  \draw[dashed,darkgray] (3,1) -- (4,3);
+  \draw[dashed,darkgray] (1,2) -- (4,3);
+
+  % 和向量
+  \draw[->,purple,line width=1.3pt] (0,0) -- (4,3) node[above right,font=\small] {$\vv{u}+\vv{v}$};
+
+  % 数乘
+  \draw[->,blue!50,dashed,line width=0.8pt] (0,0) -- (1.5,0.5) node[below right,font=\scriptsize,fill=white,inner sep=1pt] {$\tfrac12\vv{u}$};
+  \draw[->,blue!50,dashed,line width=0.8pt] (0,0) -- (-1.5,-0.5) node[below left,font=\scriptsize] {$-\tfrac12\vv{u}$};
+
+  % 差值
+  \draw[->,orange,line width=0.8pt] (1,2) -- (3,1) node[midway,above,font=\scriptsize,fill=white,text=black,inner sep=1.5pt] {$\vv{u}-\vv{v}$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,5 @@
+(2, 3) rank 0: full reconstruction, zero columns and all tail norms checked
+(2, 3) rank 1: full reconstruction, zero columns and all tail norms checked
+(3, 2) rank 2: full reconstruction, zero columns and all tail norms checked
+PCA mean [1.5  2.25], covariance [[1.6666666666666667, 1.5], [1.5, 1.5833333333333333]], eigenvalues [3.12557859 0.12442141], slope 0.97260795, variance ratio 0.96171649
+Cover vertices [[0, 0], [1, 1], [0, 3], [-1, 2]], det 3

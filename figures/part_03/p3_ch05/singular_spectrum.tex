@@ -1,0 +1,21 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Seed 1729; A = qr(randn(8,3))[0] diag(8,3.5,1.25) qr(randn(6,3))[0]^T.
+% A=[[0.40438482641438883, -0.451327002555831, 0.00985077583601296, -0.748212504658738, 0.16403168687027633, 0.16294526544121712], [0.3730447360466077, 1.5137383293498878, -1.562024891157763, 1.835046273305942, -1.091368981272884, 0.2961457600565282], [0.5283173591032958, -2.957879892555882, 2.111228704901854, -3.10783723273474, 0.48914389018967724, 0.03615380743679003], [0.8828518787467573, -1.528229887785609, 0.6359966011740488, -1.3643628534910208, -0.5567869920594315, 0.31695226436449553], [0.9430557058376047, -0.48321386237420566, -0.29651952289676764, -0.1830819528072865, -1.0386653199256153, 0.4248748363081619], [0.8828542214393378, -2.4081824937819216, 1.2193278453287384, -3.270291030131127, 0.983976898380255, 0.24875051040937537], [-1.732648348298908, 1.9852930502621047, -0.3214441658708094, 1.9263737277659367, 1.0027861512223155, -0.6973371639275877], [-1.2845501353993183, 0.12588356907424286, 0.9973879766429444, 0.46209600390901906, 0.5837759124030099, -0.6168778950262421]]
+% singular values=[8.0, 3.500000000000001, 1.25, 8.59979790039339e-16, 2.1599082018345065e-16, 9.361375604410548e-17]
+% Frobenius tail norms k=0..6: [8.821139382188676, 3.7165171868296274, 1.25, 8.916169631631684e-16, 2.3540511830502965e-16, 9.361375604410548e-17, 0.0]
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\begin{axis}[width=6.2cm,height=4.1cm,ymin=0,ymax=9.8,ytick={0,2,4,6,8},axis lines=left,tick label style={font=\scriptsize},label style={font=\scriptsize},grid=major,grid style={gray!25},xmin=.4,xmax=6.6,xtick={1,2,3,4,5,6},xlabel={奇异值序号$i$},ylabel={$\sigma_i$}]
+\addplot[ybar,fill=purple!33,draw=purple!80,bar width=9pt] coordinates {(1,8) (2,3.5) (3,1.25) (4,0) (5,0) (6,0)};
+\addplot[only marks,mark=*,mark size=1.1pt,purple!85] coordinates {(4,0) (5,0) (6,0)};\end{axis}
+\begin{axis}[at={(6.95cm,0)},anchor=south west,width=6.2cm,height=4.1cm,ymin=0,ymax=9.8,ytick={0,2,4,6,8},axis lines=left,tick label style={font=\scriptsize},label style={font=\scriptsize},grid=major,grid style={gray!25},xmin=0,xmax=6.2,xtick={0,1,2,3,4,5,6},xlabel={保留项数$k$},ylabel={$\lVert A-A_k\rVert_F$}]
+\addplot[purple!85,mark=*,mark size=1.5pt,line width=0.8pt] coordinates {(0,8.82114) (1,3.71652) (2,1.25) (3,0) (4,0) (5,0) (6,0)};\end{axis}
+
+\end{tikzpicture}
+\end{document}

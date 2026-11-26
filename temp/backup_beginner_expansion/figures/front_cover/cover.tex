@@ -1,0 +1,32 @@
+\documentclass[border=5pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.8pt,font=\scriptsize]
+% A = [[1, -1], [1, 2]]
+% Unit square vertices: [[0, 0], [1, 0], [1, 1], [0, 1]]; image: [[0, 0], [1, 1], [0, 3], [-1, 2]]
+% Basis images: [1, 1], [-1, 2]; oriented area: 3
+
+\begin{scope}[shift={(0,.95)}]
+  \draw[gray!17,step=.5] (0,0) grid (1.5,1.5);
+  \draw[fill=blue!7,draw=blue!52] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[->,gray!63] (-.3,0) -- (1.67,0);
+  \draw[->,gray!63] (0,-.3) -- (0,1.67);
+  \draw[->,blue!60!black,line width=1.0pt] (0,0) -- (1,0) node[below=2pt] {$\boldsymbol e_1$};
+  \draw[->,blue!60!black,line width=1.0pt] (0,0) -- (0,1) node[left=2pt] {$\boldsymbol e_2$};
+  \fill[blue!60!black] (0,0) circle (1.45pt);
+\end{scope}
+\draw[->,purple!80!black,line width=1.0pt] (2.05,1.48) -- (3.37,1.48)
+  node[midway,above=3pt,font=\normalsize] {$A$};
+\begin{scope}[shift={(5.35,0)}]
+  \draw[->,gray!63] (-1.38,0) -- (1.47,0);
+  \draw[->,gray!63] (0,-.28) -- (0,3.35);
+\draw[fill=purple!15,draw=purple!65!black] (0,0) -- (1,1) -- (0,3) -- (-1,2) -- cycle;
+
+  \draw[->,purple!85!black,line width=1.0pt] (0,0) -- (1,1) node[right=3pt] {$A\boldsymbol e_1$};
+  \draw[->,purple!85!black,line width=1.0pt] (0,0) -- (-1,2) node[above left=1pt] {$A\boldsymbol e_2$};
+  \fill[purple!85!black] (0,0) circle (1.45pt);
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

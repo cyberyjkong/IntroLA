@@ -1,0 +1,20 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% v=(3,4), u=(1,0), proj=(3,0), residual=(0,4), norm(v)=5.
+\draw[->,gray!68] (-0.25,0) -- (4.65,0);
+\draw[->,gray!68] (0,-0.25) -- (0,4.25);
+\draw[->,purple] (0,0) -- (3,4);
+\draw[->,blue,line width=1.25pt] (0,0) -- (3,0);
+\draw[->,orange!80!black] (3,0) -- (3,4);
+\draw[gray] (2.79,0) -- (2.79,0.21) -- (3,0.21);
+\node[tag] at (1.38,0.23) {沿道路$3$};
+\node[tag] at (3.63,2.08) {侧向$4$};
+\node[tag] at (3.4,3.94) {$(3,4)$};
+
+\end{tikzpicture}
+\end{document}

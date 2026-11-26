@@ -1,0 +1,37 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[x=1.25cm,y=1.25cm,>=stealth,line width=.8pt,font=\small,
+  axes/.style={->,gray!70},
+  note/.style={fill=white,inner sep=1.5pt,font=\scriptsize}]
+% A=[[1,1],[0,0]], b=(2,1). A+ b=(1,1), p=A(A+ b)=(2,0),
+% residual b-p=(0,1); (1,1) dot (1,-1)=0, and x_1+x_2=2.
+\begin{scope}
+  \draw[axes] (-.30,0) -- (2.92,0) node[right] {$y_1$};
+  \draw[axes] (0,-.28) -- (0,2.42) node[above] {$y_2$};
+  \node[below left] at (0,0) {$O$};
+  \node[note,text=blue!60!black] at (1,.22) {$\operatorname{Col} A$};
+  \draw[->,blue!72!black] (0,0) -- (2,0);
+  \draw[->,orange!85!black,densely dashed] (2,0) -- (2,1);
+  \draw[orange!85!black,thin] (1.87,0) -- (1.87,.13) -- (2,.13);
+  \fill[blue!72!black] (2,0) circle (1.6pt) node[note,below] {$p=(2,0)$};
+  \fill[purple!75!black] (2,1) circle (1.6pt) node[note,above] {$b=(2,1)$};
+  \node[note,text=orange!75!black,right] at (2,.53) {残差};
+  \node[font=\small] at (1.28,-.62) {输出平面};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+  \draw[axes] (-.30,0) -- (2.92,0) node[right] {$x_1$};
+  \draw[axes] (0,-.28) -- (0,2.42) node[above] {$x_2$};
+  \node[below left] at (0,0) {$O$};
+  \draw[purple!75!black] (-.22,2.22) -- (2.25,-.25);
+  \node[note,text=purple!75!black,above right] at (.25,1.75) {$x_1+x_2=2$};
+  \draw[->,blue!72!black] (0,0) -- (1,1);
+  \draw[blue!72!black,thin] (.9,.9) -- (1,.8) -- (1.1,.9);
+  \fill[blue!72!black] (1,1) circle (1.6pt)
+    node[note,above right] {$\hat{x}=(1,1)$};
+  \node[font=\small] at (1.28,-.62) {系数平面};
+\end{scope}
+\end{tikzpicture}
+\end{document}
+

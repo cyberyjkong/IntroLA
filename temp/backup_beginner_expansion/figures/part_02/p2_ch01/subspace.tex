@@ -1,0 +1,41 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.8pt,font=\small]
+
+% ============ (a) 过原点的直线：是子空间 ============
+\begin{scope}
+  \draw[->] (-1.4,0) -- (2.4,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,2.6) node[below right,font=\scriptsize] {$x_2$};
+  \draw[blue,line width=2.6pt,opacity=0.5] (-1.1,-0.55) -- (2.2,1.1);
+  \node[below,font=\scriptsize] at (0.5,-0.95) {(a) 过原点的直线};
+\end{scope}
+
+% ============ (b) 不过原点的直线：不是子空间 ============
+\begin{scope}[shift={(5.2,0)}]
+  \draw[->] (-1.4,0) -- (2.4,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,2.6) node[below right,font=\scriptsize] {$x_2$};
+  \draw[blue,line width=2.6pt,opacity=0.5] (-1.1,0.55) -- (2.2,2.2);
+  \draw[red,densely dashed] (0,0) -- (-0.44,0.88);
+  \draw[red,fill=white] (0,0) circle (1.6pt);
+  \node[red,font=\scriptsize] at (1.25,0.35) {不含原点};
+  \node[below,font=\scriptsize] at (0.5,-0.95) {(b) 不过原点的直线};
+\end{scope}
+
+% ============ (c) 过原点的平面：是子空间 ============
+% 斜投影 (x,y,z) -> (x+0.55y, 0.45y+z)
+\begin{scope}[shift={(9.4,0)}]
+  \fill[blue!8] (-1.4,0) -- (1.6,0) -- (2.975,1.125) -- (-0.025,1.125) -- cycle;
+  \draw[darkgray] (-1.4,0) -- (1.6,0) -- (2.975,1.125) -- (-0.025,1.125) -- cycle;
+  \draw[->] (-1.6,0) -- (2.8,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.5) -- (1.65,1.35) node[right,font=\scriptsize] {$x_2$};
+  \draw[->] (0,-0.5) -- (0,2.6) node[below right,font=\scriptsize] {$x_3$};
+  \node[below,font=\scriptsize] at (0.6,-1.15) {(c) 过原点的平面};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,42 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=stealth,line width=0.8pt,font=\small]
+
+% ================= (a) 旋转 90 度 =================
+\begin{scope}
+  \draw[->] (-1.6,0) -- (2.2,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,2.4) node[below right] {$x_2$};
+  \draw[dashed,darkgray] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \fill[blue!15] (0,0) -- (0,1) -- (-1,1) -- (-1,0) -- cycle;
+  \draw[blue,line width=1.0pt] (0,0) -- (0,1) -- (-1,1) -- (-1,0) -- cycle;
+  \node[below,font=\small] at (0.2,-1.0) {(a) 旋转$90^\circ$};
+\end{scope}
+
+% ================= (b) 剪切 =================
+\begin{scope}[shift={(6.6,0)}]
+  \draw[->] (-0.5,0) -- (3.4,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,2.4) node[below right] {$x_2$};
+  \draw[dashed,darkgray] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \fill[blue!15] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \draw[blue,line width=1.0pt] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \draw[->,red,line width=0.7pt] (1,0.5) -- (2,0.5);
+  \node[below,font=\small] at (1.2,-1.0) {(b) 剪切};
+\end{scope}
+
+% ================= (c) 投影 =================
+\begin{scope}[shift={(12.4,0)}]
+  \draw[->] (-0.5,0) -- (3.0,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.5) -- (0,2.4) node[below right] {$x_2$};
+  \draw[dashed,darkgray] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[blue,line width=2.2pt] (0,0) -- (1,0);
+  \draw[->,red,densely dashed] (1,1) -- (1,0.06);
+  \node[below,font=\small] at (1.1,-1.0) {(c) 投影到$x_1$轴};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

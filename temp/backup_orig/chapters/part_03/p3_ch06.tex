@@ -1,0 +1,486 @@
+% !TEX root = ../../main.tex
+
+\chapter{Transformer Encoder}
+
+\begin{figure}[H]
+    \centering
+    \boxedimage[width=0.95\textwidth]{figures/part_03/p3_ch06/transformer.pdf}
+    \caption{Transformer架构图。模型由编码器和解码器组成，二者均由$N$个结构相同的网络层堆叠而成。编码器以多头自注意力和前馈网络提取输入上下文特征；解码器结合编码器输出，再逐步地生成目标序列。}
+    \label{fig:transformer}
+\end{figure}
+
+2017年，Ashish Vaswani、Noam Shazeer等八位作者在论文\href{https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf}{\textit{Attention Is All You Need}}中提出了Transformer架构。与RNN按时间步处理序列不同，Transformer以注意力机制为核心，能够并行处理序列并建立不同位置之间的联系。如\cref{fig:transformer}所示，Transformer由编码器（Encoder）和解码器（Decoder）组成，均由$N$个结构相同的网络层堆叠而成，分别负责提取输入序列的上下文信息和逐步生成目标序列。
+
+\begin{figure}[H]
+    \centering
+    \boxedimage[width=0.95\textwidth]{figures/part_03/p3_ch06/transformer_seq2seq.pdf}
+    \caption{Transformer序列计算展开图。$PE$为位置编码，$MHA$为多头注意力。左侧编码器通过自注意力与前馈网络提取输入特征；右侧解码器结合Masked MHA与Cross MHA，经线性层预测下一词。黄色虚线表示推理阶段的自回归生成，即逐步将生成词作为下一步输入直至结束。}
+    \label{fig:transformer_seq2seq}
+\end{figure}
+
+为了更直观地理解数据在序列维度上的流转，以及解码器的自回归生成过程，我们可以沿用前文Seq2Seq的思路，将Transformer的计算过程展开，如\cref{fig:transformer_seq2seq}所示。为便于展示，这里将编码器和解码器的层数均设为$N=1$。
+
+结合\cref{fig:transformer}和\cref{fig:transformer_seq2seq}，可以看到，输入与输出序列首先经过词嵌入（Embedding）和位置编码（Positional Encoding），再分别送入编码器和解码器。编码器的每一层由多头自注意力机制（Multi-Head Self-Attention）和前馈神经网络（Feed-Forward Network）组成；解码器则采用掩码多头自注意力机制（Masked Multi-Head Self-Attention），并额外引入交叉注意力机制（Cross-Attention），以利用编码器提取的输入信息。各个子层均采用残差连接与层归一化（Add \& Norm），解码器的最终输出再经过线性层（Linear）和Softmax函数，得到目标词表上的预测概率分布。
+
+Transformer将前面介绍过的词向量、注意力机制、残差连接和前馈神经网络等模块整合起来，构建了一套完整的序列建模架构。接下来，我们先从编码器入手，看看它是如何利用这些模块处理输入序列，并提取上下文信息的。
+
+\section{位置编码}
+
+RNN按照时间步依次处理输入序列，每处理完一个词语，再接着处理下一个，并通过隐藏状态将前面位置的信息传递下去。而自注意力机制则不同，它可以直接计算输入序列中所有位置之间的注意力关系，一次性得到各个位置的输出，不需要按照时间步逐个处理。这种方式大大提高了序列计算的并行效率，但同时也带来了一个问题：自注意力机制在计算过程中并没有显式考虑词语在序列中的排列顺序。
+
+假设输入序列经过词嵌入后，得到一组向量，并将其按行排列构成输入矩阵：
+$$
+X=\begin{bmatrix}
+x_1\\
+x_2\\
+\vdots\\
+x_T
+\end{bmatrix} \in \mathbb{R}^{T\times d_{\text{model}}}
+$$
+其中，$x_i\in\mathbb{R}^{1\times d_{\text{model}}}$表示第$i$个位置的词向量。自注意力机制首先通过线性变换得到Query、Key和Value：
+$$
+q_i=x_iW_Q \quad
+k_j=x_jW_K \quad
+v_j=x_jW_V
+$$
+然后，对于位置$i$，计算它与所有位置之间的注意力分数，通过Softmax归一化得到注意力权重，再对Value进行加权求和：
+$$
+\text{output}_i=\sum_{j=1}^{T}\operatorname{Softmax}_j\left(\frac{q_i k_j^\top}{\sqrt{d_k}}\right)v_j
+$$
+其中，$\operatorname{Softmax}_j$表示对位置$i$与所有位置的注意力分数进行Softmax归一化后，取第$j$个位置对应的权重。可以看到，上述计算只使用了输入向量$x_i$和$x_j$的内容，并没有显式利用$i$和$j$所代表的位置信息。也就是说，模型能够计算不同词语之间的关联程度，却不知道哪个词语在前、哪个词语在后。
+
+为了更直观地理解这一点，我们来看下面两个句子：
+$$
+\begin{aligned}
+\text{\emph{John loves Susan, but Susan doesn't love John.}}\\
+\text{\emph{Susan loves John, but John doesn't love Susan.}}
+\end{aligned}
+$$
+这两个句子包含完全相同的词语，只是排列顺序不同，但表达的意思恰好相反。如果只考虑词语本身的向量，而不提供任何位置信息，那么自注意力机制就无法识别这种顺序变化带来的语义差异。假设两个句子经过自注意力计算后的输出分别为：
+$$
+\begin{aligned}
+Y^{(1)}&=[\mathbf{h}_{\text{John}}^{(1)},\ \mathbf{h}_{\text{loves}}^{(1)},\ \mathbf{h}_{\text{Susan}}^{(1)},\ \mathbf{h}_{\text{but}}^{(1)},\ \mathbf{h}_{\text{Susan}}^{(1)},\ \mathbf{h}_{\text{doesn't}}^{(1)},\ \mathbf{h}_{\text{love}}^{(1)},\ \mathbf{h}_{\text{John}}^{(1)}]\\
+Y^{(2)}&=[\mathbf{h}_{\text{Susan}}^{(2)},\ \mathbf{h}_{\text{loves}}^{(2)},\ \mathbf{h}_{\text{John}}^{(2)},\ \mathbf{h}_{\text{but}}^{(2)},\ \mathbf{h}_{\text{John}}^{(2)},\ \mathbf{h}_{\text{doesn't}}^{(2)},\ \mathbf{h}_{\text{love}}^{(2)},\ \mathbf{h}_{\text{Susan}}^{(2)}]
+\end{aligned}
+$$
+由于没有位置编码，同一个词在两个句子中的输出向量相同，即：
+$$
+\mathbf{h}_{w}^{(1)}=\mathbf{h}_{w}^{(2)} \qquad \forall w\in\{\text{John},\text{loves},\text{Susan},\text{but},\text{doesn't},\text{love}\}
+$$
+若把两个输出序列都按照相同的词序重新排列，例如都按以下顺序排列：
+$$
+[\text{John},\ \text{loves},\ \text{Susan},\ \text{but},\ \text{Susan},\ \text{doesn't},\ \text{love},\ \text{John}]
+$$
+则排列后的两个输出序列完全相同。这是因为，在不引入位置编码或其他位置相关信息的情况下，自注意力机制只根据输入向量之间的内容关系进行计算。当输入序列中的词语顺序发生变化时，输出向量也只会随之重新排列，而不会因为词语位置不同而改变。模型虽然能够建立词语之间的联系，却无法仅凭自注意力计算区分两个句子在语序上产生的语义差异。
+
+因此，我们需要在输入词向量中加入额外的位置信息，让模型既能够理解词语本身的含义，也能够识别词语在序列中的排列顺序。这种为输入序列提供位置信息的方法，就称为\textbf{位置编码（Positional Encoding）}。
+
+那么，怎么添加位置信息呢？一个直接的做法是，为序列中的每个位置生成一个额外的位置编码，并将其加到对应的词向量上。假设输入序列经过词嵌入后得到：
+$$
+X=\begin{bmatrix}
+x_1\\
+x_2\\
+\vdots\\
+x_T
+\end{bmatrix} \in \mathbb{R}^{T\times d_{\text{model}}}
+$$
+其中，$T$表示序列长度，$d_{\text{model}}$表示词向量的维度。我们可以为每个位置生成一个与词向量维度相同的位置编码$PE(pos)$，再将二者逐元素相加：
+$$
+z_i=x_i+PE(i) \qquad i=1,2,\dots,T
+$$
+这里，$x_i$表示第$i$个词语经过词嵌入后得到的向量，$PE(i)$表示第$i$个词语对应的位置编码\footnote{在代码实现中，通常写作$z_i=x_i+PE(i-1)$。这是因为这里约定词语位置从1开始计数（如$x_1$表示第一个词语的向量），而代码中的数组索引通常从0开始计数，因此第$i$个词语对应的位置编码索引为$i-1$。需要注意的是，这与正文中的$z_i=x_i+PE(i)$并不是两个不同的计算公式，而是$PE$的参数采用了不同的编号约定。两者指向相同的词语位置，不影响模型的计算结果。}，$z_i$则表示二者相加后得到的输入向量。
+
+假设词向量的维度为$d_{\text{model}}=4$，句子为\textit{John loves Susan}。第一个词语\emph{John}经过词嵌入后得到：
+$$
+x_1=[0.2,-0.1,0.4,0.7]
+$$
+假设其对应的位置编码为（仅用于演示）：
+$$
+PE(1)=[0,1,0,1]
+$$
+将词向量与位置编码逐元素相加，得到：
+$$
+\begin{aligned}
+z_1&=x_1+PE(1)\\
+&=[0.2,-0.1,0.4,0.7]+[0,1,0,1]\\
+&=[0.2,0.9,0.4,1.7]
+\end{aligned}
+$$
+可以看到，加入位置编码后，向量的维度仍然是4，但各个维度的数值发生了变化。也就是说，位置编码并不会增加向量的维度，而是通过与原始词向量逐元素相加，将位置信息融入原有的向量表示中。同一个词语出现在不同位置时，由于对应的位置编码不同，最终得到的输入向量也会有所不同。
+
+那么，位置编码具体应该如何计算呢？Transformer原始论文采用的是\textbf{正弦余弦位置编码（Sinusoidal Positional Encoding）}，其定义如下：
+$$
+\begin{aligned}
+PE(pos,2i)&=\sin\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)\\
+PE(pos,2i+1)&=\cos\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)
+\end{aligned}
+$$
+其中，$pos$表示词语在序列中的位置，与前面公式$z_i=x_i+PE(i)$中的$i$含义相同，从$1$开始计数；这里的$i$表示维度组索引，每组对应两个相邻的维度，分别使用正弦函数和余弦函数；$d_{\text{model}}$表示位置编码的总维度。假设词向量的维度为$d_{\text{model}}=4$，当词语位于第一个位置时，$pos=1$。此时，令$i$分别取$0$和$1$，就可以计算出位置编码的四个维度：
+$$
+\begin{aligned}
+PE(1,0)&=\sin(1)\approx0.8415\\
+PE(1,1)&=\cos(1)\approx0.5403\\
+PE(1,2)&=\sin\left(\frac{1}{100}\right)\approx0.0100\\
+PE(1,3)&=\cos\left(\frac{1}{100}\right)\approx0.99995
+\end{aligned}
+$$
+因此，第一个位置对应的位置编码向量为：
+$$
+\begin{aligned}
+PE(1)&=[PE(1,0),PE(1,1),PE(1,2),PE(1,3)]\\
+&\approx[0.8415,0.5403,0.0100,0.99995]
+\end{aligned}
+$$
+可以看到，$PE(pos,j)$表示位置$pos$在第$j$个维度上的编码值，而$PE(pos)$则是将该位置所有维度的编码值按照顺序组合起来得到的向量。
+
+同理，当词语位于第二个位置时，$pos=2$。令$i$分别取$0$和$1$，可以计算出位置编码的四个维度：
+\begin{align*}
+PE(2,0)&=\sin(2)\approx0.9093\\
+PE(2,1)&=\cos(2)\approx-0.4161\\
+PE(2,2)&=\sin\left(\frac{2}{100}\right)\approx0.0200\\
+PE(2,3)&=\cos\left(\frac{2}{100}\right)\approx0.99980
+\end{align*}
+
+因此，第二个位置对应的位置编码向量为：
+$$
+\begin{aligned}
+PE(2)
+&=[PE(2,0),PE(2,1),PE(2,2),PE(2,3)]\\
+&\approx[0.9093,-0.4161,0.0200,0.99980]
+\end{aligned}
+$$
+对比$PE(1)$和$PE(2)$可以发现，不同位置对应的位置编码向量不同，而且各个维度的数值变化速度也不相同：前两个维度变化较快，后两个维度变化较慢。这正是Transformer采用正弦和余弦函数构造位置编码的重要原因之一。通过在不同维度使用不同的变化频率，位置编码能够从多个尺度描述位置信息：变化较快的维度对较短距离内的位置变化更加敏感，而变化较慢的维度则能够反映更大范围的位置变化。将这些不同频率的正弦和余弦函数组合起来，就能为不同位置生成具有区分度的向量表示。
+
+除此之外，正弦余弦位置编码还具有两个优点。首先，它不需要引入额外的可学习参数，只要给定位置索引，就能直接计算对应的编码，因此也可以为训练过程中未出现过的位置生成编码。其次，正弦和余弦函数具有特殊的数学性质：对于任意固定的位置间隔$k$，位置$pos+k$的编码都可以通过对位置$pos$的编码进行线性变换得到，而且这一变换只与相对距离$k$有关，而不依赖具体位置。这为模型学习不同位置之间的相对关系提供了便利。
+
+那么，为什么要将位置编码与词向量相加，而不是直接拼接呢？如果采用拼接的方式，虽然同样能够保留词语内容和位置信息，但输入向量的维度会随之增加，进而影响后续注意力层的参数规模和计算开销。而逐元素相加能够在不改变向量维度的情况下，将两种信息融合到同一个表示空间中，使其共同参与后续计算。那么，这样做是否会影响词语原本的语义信息呢？为了理解这一点，假设同一个词语\emph{John}出现在序列的两个不同位置。由于词语相同，它们经过词嵌入后得到相同的向量，记为$e_{\text{John}}$。但由于对应的位置编码不同，最终的输入表示分别为：
+$$
+\begin{aligned}
+z_1&=e_{\text{John}}+PE(1)\\
+z_2&=e_{\text{John}}+PE(2)
+\end{aligned}
+$$
+由于$PE(1)\neq PE(2)$，因此$z_1$和$z_2$也不相同。这说明即使是同一个词语，只要出现在不同位置，加入位置编码后的输入表示就会有所区别，从而使模型能够区分词语所处的位置。
+
+那么，加入位置编码后，模型还能识别出这两个向量原本对应的是同一个词语吗？虽然相加后的向量不再与原始词向量相同，但这并不意味着词语的语义信息完全丢失。以Query的计算为例：
+$$
+\begin{aligned}
+q_1&=z_1W_Q=e_{\text{John}}W_Q+PE(1)W_Q\\
+q_2&=z_2W_Q=e_{\text{John}}W_Q+PE(2)W_Q
+\end{aligned}
+$$
+可以看到，两者都包含相同的词向量变换结果$e_{\text{John}}W_Q$，不同之处在于位置编码产生的贡献。Key和Value的计算也是如此。因此，词语内容和位置信息虽然通过相加融合在同一个向量中，但仍然能够共同参与后续的特征变换。模型可以通过训练学习如何利用这些信息，从而在建立词语之间的联系时，同时考虑词语的语义和所处位置。不过，这并不意味着模型一定能够从相加后的向量中完整还原原始词向量，而是说明位置编码的加入并不会必然阻止模型利用原有的语义信息。
+
+\section{多头注意力机制}
+
+在上一章中，我们已经介绍了缩放点积注意力的计算过程。通过Query、Key和Value之间的交互，模型能够计算序列中不同位置之间的注意力权重，并根据这些权重对Value进行加权求和，从而得到融合上下文信息的表示。
+
+不过，回顾整个计算过程可以发现，单个注意力头只使用一组Query、Key和Value进行计算。虽然这种方式已经能够建立不同位置之间的联系，但序列中的词语关系往往并不只有一种。例如，在理解一个句子时，模型可能需要关注相邻词语之间的关系，也可能需要关注相距较远的词语之间的语义联系。如果只使用一个注意力头，模型就需要通过同一组投影参数来学习这些不同类型的关系。
+
+那么，能否让模型同时使用多组不同的Query、Key和Value，从多个角度学习序列中的关联信息？
+
+Transformer给出的解决方案就是多头注意力机制（Multi-Head Attention）。
+
+它的核心思想非常简单：不再只计算一次注意力，而是将输入向量分别映射到多个不同的表示空间中，在每个空间内独立进行注意力计算，最后将所有注意力头的结果进行融合。
+
+具体来说，假设输入序列经过位置编码后，得到表示矩阵：
+$$
+X\in\mathbb{R}^{T\times d_{\text{model}}}
+$$
+
+对于第$i$个注意力头，模型分别通过三组可学习的线性变换矩阵，将输入映射为对应的Query、Key和Value：
+$$
+\begin{aligned}
+Q_i&=XW_i^Q\\
+K_i&=XW_i^K\\
+V_i&=XW_i^V
+\end{aligned}
+$$
+
+其中，$W_i^Q$、$W_i^K$和$W_i^V$分别表示第$i$个注意力头对应的线性变换矩阵。假设每个注意力头的Query和Key维度均为$d_k$，Value维度为$d_v$，那么：
+$$
+\begin{aligned}
+W_i^Q,W_i^K&\in\mathbb{R}^{d_{\text{model}}\times d_k}\\
+W_i^V&\in\mathbb{R}^{d_{\text{model}}\times d_v}
+\end{aligned}
+$$
+
+得到Query、Key和Value后，每个注意力头都独立进行缩放点积注意力计算：
+$$
+head_i=
+\operatorname{Attention}(Q_i,K_i,V_i)
+=
+\operatorname{Softmax}
+\left(
+\frac{Q_iK_i^T}{\sqrt{d_k}}
+\right)V_i
+$$
+
+这里的计算过程与上一章介绍的缩放点积注意力完全相同，区别在于每个注意力头拥有独立的线性变换参数，因此能够在不同的表示空间中学习输入序列的关联关系。
+
+当所有注意力头分别完成计算后，模型将它们的输出沿特征维度进行拼接（Concat），再经过一次线性变换，得到最终的多头注意力输出：
+$$
+\begin{aligned}
+\operatorname{MultiHead}(Q,K,V)
+&=\operatorname{Concat}(head_1,\ldots,head_h)W^O
+\end{aligned}
+$$
+
+其中，$h$表示注意力头的数量，$W^O$为输出投影矩阵，用于将拼接后的特征重新映射到$d_{\text{model}}$维空间。
+
+为了更直观地理解这一过程，可以将多头注意力看成多个独立工作的注意力计算单元：每个单元都接收相同的输入，但使用不同的投影参数计算注意力，最终再将各自提取的信息整合起来。
+
+\begin{figure}[H]
+    \centering
+    \boxedimage[width=0.95\textwidth]{figures/part_03/p3_ch06/multi_head_attention.pdf}
+    \caption{多头注意力机制的计算过程。}
+    \label{fig:multi_head_attention}
+\end{figure}
+
+以原始Transformer的基础模型（Transformer Base）为例，模型的特征维度设置为$d_{\text{model}}=512$，并使用$h=8$个注意力头。为了保证拼接后的维度仍然等于原始特征维度，每个注意力头的Query、Key和Value维度均设置为：
+$$
+d_k=d_v=\frac{d_{\text{model}}}{h}
+=\frac{512}{8}=64
+$$
+
+因此，每个注意力头最终会输出一个$T\times64$的矩阵。将八个注意力头拼接后，得到一个$T\times512$的矩阵，再经过输出投影，最终仍然得到$T\times512$的结果，与输入矩阵保持相同的维度。
+
+这里还需要强调一点：多头注意力并不是人为规定每个注意力头分别关注某一种特定关系，而是通过独立的参数，让不同注意力头在训练过程中自动学习不同的特征表示和关联模式。有些注意力头可能更关注相邻位置，有些可能更关注长距离的语义联系，也有些可能学习到其他类型的关系。具体学习到什么，取决于训练数据和模型参数，并不是预先指定的。
+
+在Transformer Encoder中，多头注意力机制采用的是多头自注意力（Multi-Head Self-Attention）。也就是说，Query、Key和Value均由同一个输入矩阵$X$经过不同的线性变换得到。由于编码器不需要像解码器那样限制模型只能看到当前位置之前的词语，因此每个位置都可以关注输入序列中的所有位置。这样，模型就能够在一次注意力计算中建立完整的序列内部关联。
+
+通过多头注意力，Transformer能够从多个表示子空间提取上下文信息，并将这些信息整合到每个位置的表示中。不过，仅仅完成注意力计算还不够。随着网络不断加深，如何保留原始输入信息并保持训练过程稳定，也是需要解决的问题。为此，Transformer在每个子层外部引入了残差连接与层归一化。
+
+
+\section{Add \& Norm}
+
+在前面的CNN章节中，我们已经介绍过残差连接。它通过在网络中建立一条直接的信息传递路径，使输入能够绕过中间的网络层，与变换后的结果相加。这种设计既能够保留原始输入信息，也有助于梯度在深层网络中传播。
+
+Transformer同样采用了这种设计。在编码器的每个网络层中，多头注意力和前馈神经网络两个子层的外部都加入了残差连接，并结合层归一化（Layer Normalization）进行处理。由于这两个操作在原始Transformer结构图中组合出现，因此通常将其称为Add \& Norm。
+
+先来看残差连接的作用。
+
+假设某个子层接收到输入向量$x$，经过子层变换后得到$F(x)$。如果直接将$F(x)$作为网络的输出，那么原始输入$x$中的信息就必须完全依赖子层的变换结果来传递。而加入残差连接后，输出变为：
+$$
+y=x+F(x)
+$$
+
+这样，输入$x$就可以沿着残差路径直接传递到后续网络，不必完全依赖中间变换。与此同时，在反向传播过程中，梯度也可以沿着这条直接路径传递，从而缓解深层网络训练中的梯度传播问题。
+
+不过，Transformer中的残差连接并不是独立使用的。为了使网络各层的特征分布保持相对稳定，模型还引入了层归一化。
+
+在介绍层归一化之前，可以先回顾一下前面CNN章节中的批归一化（Batch Normalization）。批归一化主要利用一个Batch中不同样本的统计信息，对特征进行归一化处理。而层归一化采用了不同的思路：它针对单个样本内部的特征维度计算均值和方差，再进行归一化。
+
+对于Transformer中的某个位置，假设其输入表示为$d_{\text{model}}$维向量$x$，首先计算该向量所有维度的均值和方差：
+$$
+\mu=\frac{1}{d_{\text{model}}}
+\sum_{i=1}^{d_{\text{model}}}x_i
+$$
+
+$$
+\sigma^2=\frac{1}{d_{\text{model}}}
+\sum_{i=1}^{d_{\text{model}}}(x_i-\mu)^2
+$$
+
+然后，将每个维度的数值进行归一化，并通过可学习的缩放参数$\gamma$和偏移参数$\beta$进行调整：
+$$
+\operatorname{LayerNorm}(x)
+=
+\gamma\odot
+\frac{x-\mu}{\sqrt{\sigma^2+\epsilon}}
++\beta
+$$
+
+其中，$\epsilon$是为了避免分母为零而引入的极小常数，$\gamma$和$\beta$分别为可学习的缩放和偏移参数，$\odot$表示逐元素相乘。
+
+这里需要注意，Transformer中的层归一化是针对每个位置的特征维度独立计算的。对于长度为$T$的输入序列，模型会分别对每个位置上的$d_{\text{model}}$维向量进行归一化，而不是将整个序列中的所有位置混在一起计算均值和方差。因此，层归一化不会改变序列长度，也不会直接混合不同位置的信息。
+
+将残差连接与层归一化组合起来，就得到了Transformer中的Add \& Norm：
+$$
+\operatorname{Add\&Norm}(x,F(x))
+=
+\operatorname{LayerNorm}(x+F(x))
+$$
+
+在实际计算中，原始Transformer还会在子层输出与残差相加之前加入Dropout，用于降低过拟合风险。因此，一个编码器层中的多头注意力子层可以表示为：
+$$
+X'=
+\operatorname{LayerNorm}
+\left(
+X+\operatorname{Dropout}(\operatorname{MHA}(X))
+\right)
+$$
+
+其中，$\operatorname{MHA}$表示多头自注意力计算，$X$为输入矩阵，$X'$为经过该子层处理后的结果。随后，前馈神经网络也会采用相同的处理方式。
+
+% \begin{figure}[H]
+%     \centering
+%     \boxedimage[width=0.85\textwidth]{figures/part_03/p3_ch06/add_norm.pdf}
+%     \caption{Transformer中的Add \& Norm结构。输入首先进入一个子层（例如多头自注意力或前馈神经网络），子层输出经过Dropout后，与原始输入通过残差连接逐元素相加，最后送入Layer Normalization进行归一化。图中同时展示了子层内部的变换路径和绕过子层的残差路径，说明Add \& Norm如何在保留输入信息的同时稳定特征分布。}
+%     \label{fig:add_norm}
+% \end{figure}
+
+至此，我们已经理解了Transformer中残差连接和层归一化各自承担的作用。前者为原始信息和梯度提供了直接传递路径，后者则通过对特征进行归一化，帮助网络保持稳定的数值分布。二者结合，使得多个网络层能够更加稳定地堆叠起来。
+
+接下来，还剩下一个重要问题：多头注意力负责在不同位置之间交换信息，那么在完成信息交互之后，模型又如何进一步处理每个位置上的特征？这就需要用到前馈神经网络。
+
+
+\section{前馈神经网络}
+
+经过多头自注意力机制之后，序列中每个位置的表示已经融合了其他位置的信息。但注意力计算主要完成的是不同位置之间的信息交互，并不意味着每个位置的特征已经得到了充分的非线性变换。
+
+为了进一步提取和转换这些特征，Transformer在每个编码器层中还加入了一个前馈神经网络（Feed-Forward Network，FFN）。
+
+与前面的多头注意力不同，前馈神经网络并不负责不同位置之间的信息交互，而是针对序列中的每个位置，独立地对其特征向量进行变换。具体来说，原始Transformer采用了一个由两层线性变换组成的前馈神经网络，中间使用ReLU作为激活函数，其计算过程为：
+$$
+FFN(x)=\operatorname{ReLU}(xW_1+b_1)W_2+b_2
+$$
+
+其中，$W_1$和$b_1$分别为第一层的权重矩阵和偏置向量，$W_2$和$b_2$分别为第二层的权重矩阵和偏置向量。若输入维度为$d_{\text{model}}$，中间隐藏层维度为$d_{\text{ff}}$，则：
+$$
+\begin{aligned}
+W_1&\in\mathbb{R}^{d_{\text{model}}\times d_{\text{ff}}}\\
+W_2&\in\mathbb{R}^{d_{\text{ff}}\times d_{\text{model}}}
+\end{aligned}
+$$
+
+可以看到，前馈神经网络首先将输入特征映射到一个更高维的空间，通过ReLU引入非线性变换，再将特征映射回原来的维度。这样，模型就能够在注意力完成信息交互之后，对每个位置的特征进行进一步加工。
+
+以Transformer Base为例，原始模型设置$d_{\text{model}}=512$，$d_{\text{ff}}=2048$。也就是说，前馈神经网络首先将每个位置的512维表示扩展到2048维，再通过第二层线性变换映射回512维。这里的高维映射为模型提供了更大的特征变换空间，使其能够学习更加复杂的非线性特征。
+
+前面提到，前馈神经网络只针对每个位置独立进行计算。假设输入序列表示为：
+$$
+X=
+\begin{bmatrix}
+x_1\\
+x_2\\
+\vdots\\
+x_T
+\end{bmatrix}
+$$
+
+那么，前馈神经网络实际执行的是：
+$$
+FFN(X)=
+\begin{bmatrix}
+FFN(x_1)\\
+FFN(x_2)\\
+\vdots\\
+FFN(x_T)
+\end{bmatrix}
+$$
+
+也就是说，序列中每个位置都会经过相同的两层线性变换和激活函数，但各个位置之间并不直接交换信息。这里的相同，指的是同一个编码器层内所有位置共享同一组前馈网络参数，并不是每个位置分别训练一套参数。不同编码器层之间则拥有各自独立的参数。
+
+% \begin{figure}[H]
+%     \centering
+%     \boxedimage[width=0.85\textwidth]{figures/part_03/p3_ch06/feed_forward.pdf}
+%     \caption{Transformer中的位置前馈神经网络（Position-wise Feed-Forward Network）。输入序列中每个位置的向量分别经过第一层线性变换、ReLU激活和第二层线性变换，得到相同维度的输出表示。图中不同位置的计算路径相互独立，但共享同一组权重矩阵和偏置参数，体现了前馈神经网络逐位置计算、跨位置共享参数的特点。}
+%     \label{fig:feed_forward}
+% \end{figure}
+
+至此，Transformer Encoder中的两个核心子层就介绍完了：多头自注意力机制负责在不同位置之间建立联系、交换信息；前馈神经网络则负责对每个位置的特征进行进一步的非线性变换。二者相互配合，使模型既能够捕捉序列内部的上下文关系，也能够学习更加丰富的特征表示。
+
+不过，这两个子层并不是简单地串联起来就结束了。在它们的外部，还需要通过前面介绍的Add \& Norm结构进行残差相加与归一化处理。接下来，我们将把这些模块组合起来，看看一个完整的Transformer Encoder Layer究竟是如何工作的。
+
+
+\section{Transformer Encoder整体结构}
+
+前面我们分别介绍了位置编码、多头注意力机制、Add \& Norm以及前馈神经网络。现在，将这些模块按照Transformer的设计方式组合起来，就能够得到一个完整的Transformer Encoder。
+
+首先，输入序列需要经过词嵌入，将每个词语转换为$d_{\text{model}}$维向量。原始Transformer还会将词嵌入向量乘以$\sqrt{d_{\text{model}}}$，再与位置编码相加，得到编码器的初始输入：
+$$
+X^{(0)}
+=
+\operatorname{Embedding}(x)\sqrt{d_{\text{model}}}
++PE
+$$
+
+其中，$\operatorname{Embedding}(x)$表示输入序列对应的词嵌入矩阵，$PE$表示位置编码矩阵。经过这一步处理后，每个位置的向量都同时包含词语的语义信息和位置信息。
+
+随后，输入矩阵$X^{(0)}$进入编码器的第一层。每个编码器层都包含两个主要子层。
+
+第一个子层是多头自注意力机制。它通过不同的注意力头计算序列中各个位置之间的关联，并将其他位置的信息融合到当前表示中。注意力输出经过Dropout后，与原始输入通过残差连接相加，再经过层归一化，得到中间表示：
+$$
+X'=
+\operatorname{LayerNorm}
+\left(
+X+\operatorname{Dropout}(\operatorname{MHA}(X))
+\right)
+$$
+
+第二个子层是前馈神经网络。它对上一步得到的中间表示逐位置进行非线性变换，再通过相同的残差连接和层归一化结构，得到当前编码器层的最终输出：
+$$
+Y=
+\operatorname{LayerNorm}
+\left(
+X'+\operatorname{Dropout}(\operatorname{FFN}(X'))
+\right)
+$$
+
+因此，一个完整的Transformer Encoder Layer可以概括为：
+$$
+\boxed{
+\begin{aligned}
+X'&=\operatorname{LayerNorm}
+\left(X+\operatorname{Dropout}(\operatorname{MHA}(X))\right)\\
+Y&=\operatorname{LayerNorm}
+\left(X'+\operatorname{Dropout}(\operatorname{FFN}(X'))\right)
+\end{aligned}
+}
+$$
+
+其中，两个子层的输出维度都保持为$d_{\text{model}}$，因此可以直接进行残差相加，也能够保证不同编码器层之间的输入输出维度一致。
+
+% \begin{figure}[H]
+%     \centering
+%     \boxedimage[width=0.75\textwidth]{figures/part_03/p3_ch06/transformer_encoder_layer.pdf}
+%     \caption{单个Transformer Encoder Layer的完整结构。输入序列首先进入多头自注意力子层，通过不同注意力头计算各个位置之间的关联；注意力输出经过Dropout、残差连接和Layer Normalization后，进入位置前馈神经网络；前馈神经网络再次经过Dropout、残差连接和Layer Normalization，得到当前编码器层的输出。图中清晰展示了两个子层的串联关系，以及每个子层内部Add \& Norm所形成的残差路径。整个网络保持输入与输出的特征维度一致。}
+%     \label{fig:transformer_encoder_layer}
+% \end{figure}
+
+一个编码器层能够完成一次完整的特征提取过程，但Transformer并不只使用一个编码器层，而是将多个结构相同的编码器层进行堆叠。也就是说，上一层的输出会作为下一层的输入，经过多轮注意力计算和非线性特征变换，逐步得到更加丰富的上下文表示。
+
+在原始Transformer的基础模型中，编码器由$N=6$个相同结构的网络层堆叠而成。这里的相同是指各层具有相同的网络结构，但不同层之间的参数并不共享。因此，每一层都能够在前一层特征表示的基础上，进一步学习和提取新的信息。
+
+假设整个编码器的输入为$X^{(0)}$，那么经过$N$层编码器后，最终得到：
+$$
+H=X^{(N)}
+$$
+
+其中，$H$表示编码器的最终输出，可以写成：
+$$
+H=
+\begin{bmatrix}
+h_1\\
+h_2\\
+\vdots\\
+h_T
+\end{bmatrix}
+\in\mathbb{R}^{T\times d_{\text{model}}}
+$$
+
+这里的$h_t$表示输入序列第$t$个位置经过多层编码器处理后得到的上下文表示。与最初的词嵌入不同，此时的$h_t$已经融合了整个输入序列中的相关信息，不再仅仅代表当前词语本身，而是包含了它在当前句子语境下的含义。
+
+例如，在句子"The bank is near the river."中，单词"bank"可能表示银行，也可能表示河岸。单纯依赖词嵌入，很难准确区分它在当前句子中的具体含义。但经过多层自注意力计算后，"bank"所在位置的表示可以融合"river"等相关词语的信息，从而形成更加符合当前上下文的语义表示。
+
+这也是Transformer Encoder与普通词嵌入之间的重要区别：词嵌入为每个词语提供相对固定的初始表示，而编码器则能够结合整个输入序列的上下文，动态地调整每个位置的特征表示。
+
+此外，Transformer Encoder还有一个非常重要的特点，就是能够并行处理整个输入序列。在RNN中，后一个时间步的隐藏状态必须依赖前一个时间步的计算结果，因此很难在序列维度上实现并行计算。而在Transformer中，同一层的所有位置可以同时生成Query、Key和Value，并通过矩阵运算一次性计算所有位置之间的注意力关系。
+
+需要注意的是，这里的并行是指同一个编码器层内部的不同序列位置可以并行计算，而不是整个编码器中的所有计算完全同时进行。不同编码器层之间仍然需要按照顺序逐层执行，只有上一层的输出计算完成后，下一层才能继续处理。
+
+通过这种设计，Transformer在保留序列上下文建模能力的同时，摆脱了RNN在时间步上的串行依赖，使得模型能够更加充分地利用并行计算资源。
+
+% \begin{figure}[H]
+%     \centering
+%     \boxedimage[width=0.95\textwidth]{figures/part_03/p3_ch06/transformer_encoder.pdf}
+%     \caption{Transformer Encoder整体架构。输入序列经过词嵌入和位置编码后，依次进入$N$个结构相同、参数相互独立的编码器层。每一层均由多头自注意力子层和前馈神经网络子层组成，并在两个子层外部分别采用残差连接与层归一化。经过多层特征提取后，编码器输出与输入序列长度相同的上下文表示矩阵$H$，其中每个位置的表示均融合了输入序列中其他位置的信息。图中同时展示了编码器的层级堆叠关系，以及从输入词向量到最终上下文表示的完整数据流。}
+%     \label{fig:transformer_encoder}
+% \end{figure}
+
+至此，我们已经完整介绍了Transformer Encoder的组成与工作过程。从输入词向量与位置编码的结合，到多头注意力完成序列内部的信息交互，再到残差连接、层归一化和前馈神经网络逐步提取特征，各个模块共同构成了Transformer的编码器。
+
+编码器能够将输入序列转换为一组包含丰富上下文信息的表示，但它本身并不负责逐个生成目标词语。那么，Transformer又是如何利用这些编码结果完成机器翻译等序列生成任务的呢？
+
+这就需要进一步引入解码器。下一章我们将详细介绍Transformer Decoder，看看它如何通过掩码自注意力机制控制信息的读取范围，并通过编码器—解码器注意力机制利用输入序列的信息，最终实现自回归的序列生成。

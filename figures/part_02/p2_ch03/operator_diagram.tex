@@ -1,0 +1,27 @@
+\documentclass[border=8pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,
+  box/.style={draw,rounded corners=2pt,minimum width=1.9cm,minimum height=0.95cm,fill=blue!6},
+  lbl/.style={font=\scriptsize,fill=white,inner sep=2pt}]
+
+\node[box] (V1) at (0,2.4) {$V$};
+\node[box] (V2) at (7.2,2.4) {$V$};
+\node[box] (R1) at (0,0) {$\R^n$};
+\node[box] (R2) at (7.2,0) {$\R^n$};
+
+\draw[->,thick] (V1) -- (V2) node[midway,above,lbl] {线性算子$T$};
+\draw[->,thick] (R1) -- (R2) node[midway,below,lbl] {矩阵$M$};
+\draw[->,thick] (V1) -- (R1) node[midway,left,lbl] {$[\cdot]_{\mathcal{B}}$};
+\draw[->,thick] (V2) -- (R2) node[midway,right,lbl] {$[\cdot]_{\mathcal{B}}$};
+
+\node[font=\scriptsize,align=center] at (3.6,-1.15)
+  {两条路径给出同一个结果：$[T\vv{x}]_{\mathcal{B}}=M[\vv{x}]_{\mathcal{B}}$};
+
+\end{tikzpicture}
+\end{document}

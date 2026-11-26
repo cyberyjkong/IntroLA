@@ -1,0 +1,31 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% A=[[1, 0, 1], [0, 1, 0], [0, 0, 0]], b=[2, 1, 2], p=[1.9999999999999996, 1.0, 0.0], minimum norm x=[0.9999999999999998, 1.0, 0.9999999999999998], null direction [1, 0, -1], dot(x,n)=0. Geometry is schematic.
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+
+\filldraw[draw=blue!65,fill=blue!10] (-.8,-.65) -- (3.5,-.65) -- (4.3,1.6) -- (0,1.6) -- cycle;
+\node[blue!70!black] at (2.98,-.37) {$\operatorname{Col} A$};
+\fill (0.25,-.13) circle (1.3pt) node[left] {$\boldsymbol 0$};
+\draw[->,blue!80] (.25,-.13) -- (2.15,.78);
+\draw[->,red!75] (.25,-.13) -- (2.15,2.82);
+\draw[orange!85!black,dashed] (2.15,.78) -- (2.15,2.82);
+\draw[gray!80] (2.15,1.00) -- (1.95,.90) -- (1.95,.68);
+\fill[blue!80] (2.15,.78) circle (1.5pt) node[below right] {$\boldsymbol p$};
+\fill[red!75] (2.15,2.82) circle (1.5pt) node[above] {$\boldsymbol b$};
+\node at (1.75,-1.24) {输出空间：$\boldsymbol p$唯一};
+\draw[<->,purple!80] (6.45,.02) -- (10.58,2.10);
+\draw[->,gray!80] (8.94,-.77) -- (8.14,.87);
+\draw[gray!75] (8.24,.66) -- (8.45,.77) -- (8.35,.97);
+\fill (8.94,-.77) circle (1.4pt) node[below] {$\boldsymbol 0$};
+\fill[purple!80] (8.14,.87) circle (1.7pt) node[above left] {$\boldsymbol x^+$};
+\node[purple!80!black] at (9.46,2.32) {$\boldsymbol x^++\operatorname{Nul}A$};
+\node at (8.42,-1.24) {系数空间：一条解直线};
+\draw[->,gray!80] (6.23,1.65) -- (4.55,1.65) node[midway,above] {$A$};
+
+\end{tikzpicture}
+\end{document}

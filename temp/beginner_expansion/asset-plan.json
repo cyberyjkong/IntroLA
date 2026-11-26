@@ -1,0 +1,2077 @@
+{
+  "before": 518,
+  "keep": [
+    "back_cover/ali_pay.pdf",
+    "back_cover/wechat_pay.pdf",
+    "front_cover/cover.pdf",
+    "front_cover/cover.tex",
+    "part_01/p1_ch01/elimination_geometry.pdf",
+    "part_01/p1_ch01/elimination_geometry.tex",
+    "part_01/p1_ch01/receipt_elimination.pdf",
+    "part_01/p1_ch01/receipt_elimination.synctex.gz",
+    "part_01/p1_ch01/receipt_elimination.tex",
+    "part_01/p1_ch01/three_cases.pdf",
+    "part_01/p1_ch01/three_cases.tex",
+    "part_01/p1_ch02/span_cases.pdf",
+    "part_01/p1_ch02/span_cases.tex",
+    "part_01/p1_ch02/two_readings.pdf",
+    "part_01/p1_ch02/two_readings.tex",
+    "part_01/p1_ch02/vector_add.pdf",
+    "part_01/p1_ch02/vector_add.tex",
+    "part_01/p1_ch02/walk_signed_coefficients.pdf",
+    "part_01/p1_ch02/walk_signed_coefficients.synctex.gz",
+    "part_01/p1_ch02/walk_signed_coefficients.tex",
+    "part_01/p1_ch03/dep_geometry.pdf",
+    "part_01/p1_ch03/dep_geometry.tex",
+    "part_01/p1_ch03/feed_feasible_interval.pdf",
+    "part_01/p1_ch03/feed_feasible_interval.synctex.gz",
+    "part_01/p1_ch03/feed_feasible_interval.tex",
+    "part_01/p1_ch03/solution_structure.pdf",
+    "part_01/p1_ch03/solution_structure.tex",
+    "part_01/p1_ch04/compose.pdf",
+    "part_01/p1_ch04/compose.tex",
+    "part_01/p1_ch04/grid_mapping.pdf",
+    "part_01/p1_ch04/grid_mapping.tex",
+    "part_01/p1_ch04/lin_trans.pdf",
+    "part_01/p1_ch04/lin_trans.tex",
+    "part_01/p1_ch04/map_order_landmark.pdf",
+    "part_01/p1_ch04/map_order_landmark.synctex.gz",
+    "part_01/p1_ch04/map_order_landmark.tex",
+    "part_01/p1_ch05/inverse_action.pdf",
+    "part_01/p1_ch05/inverse_action.tex",
+    "part_01/p1_ch05/inverse_two_sides.pdf",
+    "part_01/p1_ch05/inverse_two_sides.synctex.gz",
+    "part_01/p1_ch05/inverse_two_sides.tex",
+    "part_01/p1_ch05/lu_structure.pdf",
+    "part_01/p1_ch05/lu_structure.tex",
+    "part_02/p2_ch01/intersection_sum.pdf",
+    "part_02/p2_ch01/intersection_sum.tex",
+    "part_02/p2_ch01/inventory_balance_space.pdf",
+    "part_02/p2_ch01/inventory_balance_space.synctex.gz",
+    "part_02/p2_ch01/inventory_balance_space.tex",
+    "part_02/p2_ch01/subspace.pdf",
+    "part_02/p2_ch01/subspace.tex",
+    "part_02/p2_ch01/subspace_lattice.pdf",
+    "part_02/p2_ch01/subspace_lattice.tex",
+    "part_02/p2_ch01/two_bases.pdf",
+    "part_02/p2_ch01/two_bases.tex",
+    "part_02/p2_ch02/rank_nullity.pdf",
+    "part_02/p2_ch02/rank_nullity.tex",
+    "part_02/p2_ch02/redundant_or_conflicting.pdf",
+    "part_02/p2_ch02/redundant_or_conflicting.synctex.gz",
+    "part_02/p2_ch02/redundant_or_conflicting.tex",
+    "part_02/p2_ch03/coordinates_closed_route.pdf",
+    "part_02/p2_ch03/coordinates_closed_route.synctex.gz",
+    "part_02/p2_ch03/coordinates_closed_route.tex",
+    "part_02/p2_ch03/operator_diagram.pdf",
+    "part_02/p2_ch03/operator_diagram.tex",
+    "part_02/p2_ch03/same_operator_two_bases.pdf",
+    "part_02/p2_ch03/same_operator_two_bases.tex",
+    "part_02/p2_ch04/cofactor_crossout.pdf",
+    "part_02/p2_ch04/cofactor_crossout.synctex.gz",
+    "part_02/p2_ch04/cofactor_crossout.tex",
+    "part_02/p2_ch04/det_area.pdf",
+    "part_02/p2_ch04/det_area.tex",
+    "part_02/p2_ch04/det_three_ops.pdf",
+    "part_02/p2_ch04/det_three_ops.tex",
+    "part_02/p2_ch05/bicycle_balance_steps.pdf",
+    "part_02/p2_ch05/bicycle_balance_steps.synctex.gz",
+    "part_02/p2_ch05/bicycle_balance_steps.tex",
+    "part_02/p2_ch05/double_root_directions.pdf",
+    "part_02/p2_ch05/double_root_directions.synctex.gz",
+    "part_02/p2_ch05/double_root_directions.tex",
+    "part_02/p2_ch05/eigen_directions.pdf",
+    "part_02/p2_ch05/eigen_directions.tex",
+    "part_02/p2_ch05/phase_portraits.pdf",
+    "part_02/p2_ch05/phase_portraits.tex",
+    "part_03/p3_ch01/gram_schmidt.pdf",
+    "part_03/p3_ch01/gram_schmidt.tex",
+    "part_03/p3_ch01/ortho_projection.pdf",
+    "part_03/p3_ch01/ortho_projection.tex",
+    "part_03/p3_ch01/road_velocity_components.pdf",
+    "part_03/p3_ch01/road_velocity_components.synctex.gz",
+    "part_03/p3_ch01/road_velocity_components.tex",
+    "part_03/p3_ch02/least_squares.pdf",
+    "part_03/p3_ch02/least_squares.tex",
+    "part_03/p3_ch02/line_fit.pdf",
+    "part_03/p3_ch02/line_fit.tex",
+    "part_03/p3_ch02/rank_deficient_ls.pdf",
+    "part_03/p3_ch02/rank_deficient_ls.tex",
+    "part_03/p3_ch02/regression_error_contours.pdf",
+    "part_03/p3_ch02/regression_error_contours.synctex.gz",
+    "part_03/p3_ch02/regression_error_contours.tex",
+    "part_03/p3_ch03/same_eigenspace_orthogonalize.pdf",
+    "part_03/p3_ch03/same_eigenspace_orthogonalize.synctex.gz",
+    "part_03/p3_ch03/same_eigenspace_orthogonalize.tex",
+    "part_03/p3_ch03/spectral_decomposition.pdf",
+    "part_03/p3_ch03/spectral_decomposition.tex",
+    "part_03/p3_ch03/symmetric_axes.pdf",
+    "part_03/p3_ch03/symmetric_axes.tex",
+    "part_03/p3_ch04/conic_level_sets.pdf",
+    "part_03/p3_ch04/conic_level_sets.tex",
+    "part_03/p3_ch04/contract_vs_similar.pdf",
+    "part_03/p3_ch04/contract_vs_similar.tex",
+    "part_03/p3_ch04/knob_minimum_cases.pdf",
+    "part_03/p3_ch04/knob_minimum_cases.synctex.gz",
+    "part_03/p3_ch04/knob_minimum_cases.tex",
+    "part_03/p3_ch05/low_rank_cells.pdf",
+    "part_03/p3_ch05/low_rank_cells.synctex.gz",
+    "part_03/p3_ch05/low_rank_cells.tex",
+    "part_03/p3_ch05/singular_spectrum.pdf",
+    "part_03/p3_ch05/singular_spectrum.tex",
+    "part_03/p3_ch05/svd_geometry.pdf",
+    "part_03/p3_ch05/svd_geometry.tex",
+    "part_03/p3_ch06/compression_scalar_budget.pdf",
+    "part_03/p3_ch06/compression_scalar_budget.synctex.gz",
+    "part_03/p3_ch06/compression_scalar_budget.tex",
+    "part_03/p3_ch06/fully_connected.pdf",
+    "part_03/p3_ch06/fully_connected.tex",
+    "part_03/p3_ch06/pca_projection.pdf",
+    "part_03/p3_ch06/pca_projection.tex",
+    "part_03/p3_ch06/vertical_or_orthogonal.pdf",
+    "part_03/p3_ch06/vertical_or_orthogonal.synctex.gz",
+    "part_03/p3_ch06/vertical_or_orthogonal.tex"
+  ],
+  "delete": [
+    {
+      "path": "back_cover/ali_pay.png",
+      "sha256": "95e487a7d10c11bff261ef3dca7516bb37bf97ddd78b69f62bfcf4f3507bbb24",
+      "reason": "现用封底已无损迁移并验证解码"
+    },
+    {
+      "path": "back_cover/wechat_pay.png",
+      "sha256": "1b2202550fbe75cae7c71683eab03290fa5fc3101439a0dc657a65669c1879a1",
+      "reason": "现用封底已无损迁移并验证解码"
+    },
+    {
+      "path": "front_cover/ch00.ipynb",
+      "sha256": "40ac0bccc4b4d3475548794c6364c8d091a418adc2c3157c42d2c72725b04730",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/elimination_geometry.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/elimination_geometry.log",
+      "sha256": "57a3e19ef08cb89861cb5c4a182524096fe1dc3ace538b53b7c224c665fe25ef",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/mlp_with_activation.synctex.gz",
+      "sha256": "eadcaca3a595552264f163162fe7153beb99dff7c74a726c96fc030bc168a9ed",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/mlp_with_activation.tex",
+      "sha256": "bc69ef7b00818f25f4a2fb01f598946c6ecaae968e9788352935caac1a93c4ec",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/mlp_without_activation.synctex.gz",
+      "sha256": "f21d121dadec67c051d95ab517add6f0dd866d38361c46fe86a30e9f7c900066",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/mlp_without_activation.tex",
+      "sha256": "2f0be1083c47ddc8585976430732f934666941bdb28e3b11243c8f373c7398c5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/neuron.ai",
+      "sha256": "44ffba51d5ea9059e7d92c1a5d22880ad1fc03fa707f5c847cdedc2f376c3364",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/perceptron_boundary.synctex.gz",
+      "sha256": "57954e9f4515ff0c8e58621645a5bcc4c7369c388916c43b67ff0edd73081b26",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/perceptron_boundary.tex",
+      "sha256": "a05f5f85ac6bffd0a2eb13981faaeb292d73ee6a20149a08258d062ebf98249d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/temp_check-1.png",
+      "sha256": "28047ffc4cadf702e0b94396d977366b0bead1a5c1fb1af0351598ae5d7620d7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/temp_elim-1.png",
+      "sha256": "61617b96d0f3a013679fbffa967ed85718d75cabd71e581cc763a5f4fbbf034a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/three_cases.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/three_cases.log",
+      "sha256": "876efac8ae6941326ee4b731696bca2ea34525f8af6d280e27e9a7fcf1bf2ef5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/xor_problem.synctex.gz",
+      "sha256": "04895c8c58d096bfee660236d0ba1d3c57f74024885cc982bd6f28f321041fac",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch01/xor_problem.tex",
+      "sha256": "5485d1c59fa9b6149eae4faf877742b939c85b2bd12a9b9891778ba525bb0ae4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/ch02_p1.ipynb",
+      "sha256": "ea92fb40cd3a5f0cc000ff4076b09008d0574ce156fc1eca9758bbc7d2661446",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/chk-1.png",
+      "sha256": "cf036e918d965cae7cb2e9e893256f5ea2fbb28a7fc0ad2274c897c1ecf56701",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/chkv-1.png",
+      "sha256": "70d56e66aae20bd18f0ee2f61f16c68ba6cb6ae9c58fa54071d42ddc8dad2534",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/complex_function_2d.synctex.gz",
+      "sha256": "af4a433e5feb25afd7bc37d666e913a267f068d007fc3c367dd91a671da9a039",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/complex_function_2d.tex",
+      "sha256": "e77a66bcaf590e67246055b05ae81e5075a7b83812ec816d24f2a724322c6b8a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/computational_graph.synctex.gz",
+      "sha256": "1e56957175f929dae5f0d73822df013761b05404bd445ebd1a62896c54f9bcf9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/computational_graph.tex",
+      "sha256": "f7bb31718c0843c8b68a2f1173e91443730d9225578d899b1073ef1c75592095",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/forward_back_propagation.synctex.gz",
+      "sha256": "a00cfb0c2603d60ed984dc4366731d50631c563f7fcf36bf4aa6ee350eaa33c5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/forward_back_propagation.tex",
+      "sha256": "5a430a72b07add4bb5c61844f0af811ba186cc11efdc25af53245ce7a45e6c4a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/loss_function.synctex.gz",
+      "sha256": "bca881a87b4e7607a67dcc2823c8ecb334eabe352fe3ec2f5491a83136ecdc15",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/loss_function.tex",
+      "sha256": "1ddc3d2569e9c57e5816ebf5940eaa8d71be6c8ea83d685658c8db2457e7679e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/mlp.synctex.gz",
+      "sha256": "b36efdfe3e82cdac19ac34ec9bdeb3f7a2ca7ee52ed39e038c854eba71434f1d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/mlp.tex",
+      "sha256": "9b810a617b9512a3e28efbb60880e8753266d69a9e9c5f39a8ed648eb3e4c743",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/mlp_step_function.synctex.gz",
+      "sha256": "e6895f7b32e0ce79df44e3684fe6d37f36dbd44d3c2f7de63d01dd6670424832",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/mlp_step_function.tex",
+      "sha256": "bc69ef7b00818f25f4a2fb01f598946c6ecaae968e9788352935caac1a93c4ec",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/relu_approx_2d.synctex.gz",
+      "sha256": "dd8ffdb61b9d1206f973e1e7333bb1f3727685cef070c9a9800c10135dda8bf4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/relu_approx_2d.tex",
+      "sha256": "e310e4cd349e03b2de6362688c6bcd3d71a2caf663e1b3023f8b9c649a65cef3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/sigmoid.synctex.gz",
+      "sha256": "b6a961dc88a0723de50c80975c3fc82c74df293787da01bc19cad617f01f5fe4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/sigmoid.tex",
+      "sha256": "985c1d5a5b91b99d7b60a9dd35fc0e9dcff27fdb01f0b03db85c177856d51c59",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/sigmoid_approx_2d.synctex.gz",
+      "sha256": "b0bdaedfb48f4f8e4428a30ca60d936d370827a5d8f790e8d282b6a463a1258a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/sigmoid_approx_2d.tex",
+      "sha256": "adc040048791566bbb64e2bcaaaacb2e638df49d66f318f6845321512dd3377d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/span_cases.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/span_cases.log",
+      "sha256": "f162a380da14680952fe8afe7dc25a4082d073e766f65dfad23167863949269d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/step_function.synctex.gz",
+      "sha256": "71ad7c5ecba69dd4d4b8bc1a3e44e05e138d15d0fc4552f82340c2105bd3247b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/step_function.tex",
+      "sha256": "32081accbe0beac385f4b208f19d1cd0f63327e297ae60d6210c544fc8e724d7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/vector_add.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch02/vector_add.log",
+      "sha256": "e43b649598faf98e82099ce3989f4f19591bdcc045a2690430f42cdfd2d3a036",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/ch03_p1.ipynb",
+      "sha256": "e82ba2606e0e74065e6a26af1036d8c64a6bc020c0814d192ef1d9f09ea2d423",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/chk-1.png",
+      "sha256": "d252e87bd842c41ef1da9e55fdea08b30d5ed179df170f9e0f24a969485543a0",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/chks-1.png",
+      "sha256": "6b0859b97ba4a92ece15c217c1239d91b52486b1a23838f26140afc168d321fe",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/comparison_of_batching_strategies.synctex.gz",
+      "sha256": "ce4decacf5dd37cbaf78a9c0590db835bb22a0b62adebdd8697618847f977fd3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/comparison_of_batching_strategies.tex",
+      "sha256": "8b9d75eb211e5ae0231ea65dba3ec51349cd81208b5048693bd21b17f4e54fa4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/cosine.synctex.gz",
+      "sha256": "02514c35157d221f4dd129900b6771ee121a22f289290753cd6f55196e8ad5ad",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/cosine.tex",
+      "sha256": "bfb97419f4978a16cb0e5a0349543c3b180a9a27345b57ec62ff4b3e40a71233",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/dep_geometry.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/dep_geometry.log",
+      "sha256": "e1c674afb1645558fd67d3723db56034f81d5258dc062506ab43d3b122197c08",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/learning_rate_bad.synctex.gz",
+      "sha256": "2ee183d69e798909071fb36c244af579b919a3e88bd8ce930a7615832e120a77",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/learning_rate_bad.tex",
+      "sha256": "d371c10e54e96936c91e68a6910f73f39e78b26a14dbaf56c7123ae36b8d6c04",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/learning_rate_good.synctex.gz",
+      "sha256": "450ed65f692bb36433b21750e990a86b64728631fd50d26e48c2262d1d4d1775",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/learning_rate_good.tex",
+      "sha256": "82cbe949d00cc40841a0543f86e94067f6b12d8839852f6ffc2afc788e14dcea",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/solution_structure.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/solution_structure.log",
+      "sha256": "61df93cd1d15126506dfa8cf8bef0ee38bc735379c9fe098fef5fcfbcef41c62",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/warmup.synctex.gz",
+      "sha256": "84cb3cf2e688171d8f84efd9eda7b15e108457fb62a1138cbe708ba5eb93e239",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch03/warmup.tex",
+      "sha256": "c56188528677f8be67f9448cf3eb82fec0c29280d8f42ece152b12e0a9e51d3d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/batch_normalization.synctex.gz",
+      "sha256": "38b7d2ae54ab0cf291e97036f75f6d41f3dae2162ee3ab6e63c0ec250106a52f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/batch_normalization.tex",
+      "sha256": "bf82c6f12be31cf1a41bb29f70e3c18583a31a6adc34a1f19760e88222af23bf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/chk1-1.png",
+      "sha256": "f9e71c08fa5879bced76d0cf20607685d36dde6ec5e6be9c39682b5cd6f57071",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/chk2-1.png",
+      "sha256": "d7b5ad79818b4ba49ec75878fa40aba5d95c4e90c06d45a67435d3f4fb9e225f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/compose.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/compose.log",
+      "sha256": "84a63c800d1bf9f5b2a4cf117f521463a2b630935e66fa24614964ef9a1a7b8f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/dropout.synctex.gz",
+      "sha256": "b1192723c21943aace31b13ff8f696adaf0ad6484af2fc7f5fb00f7538d2322a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/dropout.tex",
+      "sha256": "93abd40e992ca89ca1f5eb67111ac2231f75a20ae23d8ffa08705fe121398df0",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/l1_l2.synctex.gz",
+      "sha256": "01647af6b812bd5a927269f90cf3ac8aed22ad3e089116e8f14ed00f89a9ea18",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/l1_l2.tex",
+      "sha256": "047358289c14378c36bf58a7e9f846d67209137f3705bbe0595ee9c899972062",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/lin_trans.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/lin_trans.log",
+      "sha256": "7712903c6755277467e2efc1198cd1244caed31fe24870413196c35e6a8532ed",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/network.synctex.gz",
+      "sha256": "56c4d8f9dae58cda0af95d53531b92728db25967a9ffbb470269794f6741b78e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/network.tex",
+      "sha256": "69aaaeb9b0e78d5ed9961278b4c4a597f985c8ed467bbb5a7c44b3c5edd5e2d5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/relu.synctex.gz",
+      "sha256": "acc1dc78ad88cea4dba175c04452af2c2b64d3e25b08b69f7bbc83bb0542e92c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/relu.tex",
+      "sha256": "98f4f2af39f36f1cc7d4783e58d04dbaa772bda18eb682ef04eced07d517ea79",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/sigmoid_tanh.synctex.gz",
+      "sha256": "23ce7e430bac54952f673f430ec53abbc2a6b7e856002f6fb5c37cb6fef5e455",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/sigmoid_tanh.tex",
+      "sha256": "c521c0acdbb18c6646e5ba825d968c72612a798d4e705cef03a0e80da1962be3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/tanh.synctex.gz",
+      "sha256": "f3be1efeb5c7ca5f5b22bbf1c69602b926adb742c5896505b9e9f6c8459fec05",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/tanh.tex",
+      "sha256": "96c6b72738c95a4659fa837124a3aec86d0a2c3ac535cf06928346ca1d0ac29c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/underfit_overfit_loss.synctex.gz",
+      "sha256": "37e6b40ac5dba658aa7fe4f5c484f1b7291a795eb0fee417c71041e265773381",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/underfit_overfit_loss.tex",
+      "sha256": "bfcb4ca457beaa10756a71f2789c6e5487a1ee530b65ea625e50c1e17eb5324b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/underfit_overfit_plot.synctex.gz",
+      "sha256": "0c77917ae8700944be8a4aad4f8eb1f186b821376c47fea0f13d8f77d77f1b80",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/underfit_overfit_plot.tex",
+      "sha256": "575ff86859c8d3fc9cf5a0da0350054c0a315dd578afe83d15ad036811fd9973",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/x.synctex.gz",
+      "sha256": "9840540e37211a7c0f10541edfa69e300120198aa0456caaef436667ee12d398",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch04/x.tex",
+      "sha256": "12a2bcb5e326052d70381d2c1252933999f6b2990f3e9832130add74ef4dea05",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/chk-1.png",
+      "sha256": "f60ff3e6daaf031648ce1c4bbf40f10a2e36143f066ed18c7e41134fb69ad176",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/chkl-1.png",
+      "sha256": "176d2d4b8258001f3e450121140b8e6df9d8c8fe1c778493e3b18f326eb7e11e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/inverse_action.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/inverse_action.log",
+      "sha256": "28b2e02228d23e2abd1784135017f47bb87bd68d00bef16e42d981d75004b1a0",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/lu_structure.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_01/p1_ch05/lu_structure.log",
+      "sha256": "35ff31a91fbfc558553c6bf696654ef458b779e08027a4ae6a9b05d709af4c63",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/chk1-1.png",
+      "sha256": "524404b75e4bb9d71b576c74642c9d80646b2df0ac14af9431a08c4b602e251e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/chk2-1.png",
+      "sha256": "81e0e80af1b7d1c10c1a52eb9b53a0b9d1417c4294f83b988e2ba703e30fbcd6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/chk3-1.png",
+      "sha256": "169002841b894bc0c0080dd6040da11463d773574e0a08ddb136fde445c56de0",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/convolution.synctex.gz",
+      "sha256": "deaa75cdf596c855d0c96cbcb46d0534c4d9e152cdc514bd5215c55e809f725d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/convolution.tex",
+      "sha256": "fca14d02119f0c386d700ff79fe60fecdf80292291fea938357b35556c65f339",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/fcn.synctex.gz",
+      "sha256": "60f028d551a47b531ed7f3b648a5aee80fa05593d95e4cd9890959047e7d5cfc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/fcn.tex",
+      "sha256": "e378c78d51e055669fe713abf8965232c1cf8d56f47c944b42c0c10af9dc769a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/flatten.synctex.gz",
+      "sha256": "234145eaf7737d325c1473c52ee7fab7eefcce15cd6392af2193567dff5575bc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/flatten.tex",
+      "sha256": "c0a4cdb3647885e270e01d9a3fc39384faed77794b43a108cf8cdc5b1e2f4fd6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/full_convolution.synctex.gz",
+      "sha256": "ee44393ccdae9321379da31aa31ae975be09b4591d2f54585a63072246ad8047",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/full_convolution.tex",
+      "sha256": "35a1848c73439612e488759971187e2fd4215f5e3e57ffd4bc96b6368c3517b9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/intersection_sum.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/intersection_sum.log",
+      "sha256": "6992e79d155a721d8350d516f521ab94fadc3ac5cd85158a3851894860962e5f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/lenet.synctex.gz",
+      "sha256": "9f14e42c2ca216b0fe7feb6e164932cfe2b01cf9dface3e741e8fb8516bc9b63",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/lenet.tex",
+      "sha256": "01c823f24ef5ee1a262203c56a4cc187ef2d23e021dc5c0cb9c2f836e533c233",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/mnist_7.synctex.gz",
+      "sha256": "7a4d0de9829801f5f7b5f6c6a3e6b9fceb8721b35829597e4924d6f282caa676",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/mnist_7.tex",
+      "sha256": "859925a059816370558885f8a2b0ce121ca1d501a64c94130ba9806100fcade3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/mnist_7_local.synctex.gz",
+      "sha256": "2323aa88faafa939ffaf3e2abe3a958cee80c6a40c27a81d4757c588538fbcf6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/mnist_7_local.tex",
+      "sha256": "478bc8eaf26657e54570de8eeb6884574c46a2737334a4051bcd68506ef25875",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/multi_channel_convolution.synctex.gz",
+      "sha256": "eba40cbc7af6108fc71c830bbb5d6091c4fef7e7d1bf1da387bee33a3be0b7f6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/multi_channel_convolution.tex",
+      "sha256": "36183d63493a3bfdeebe82cc14e25b2c7778dd44c1f629c6d4725f1119dd66e3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/multi_channel_output.synctex.gz",
+      "sha256": "44d8e5fcfc904cd90d915733453420479d38988e6ff8c6138cb7f6238108e4f8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/multi_channel_output.tex",
+      "sha256": "1e017b0b31a54e1153a3624ec81bb996b6b9258c924d8c0cb4887056d67b9015",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/padding.synctex.gz",
+      "sha256": "cfa08fcb5fbb59b02f254ff27f28f423f5f64483ba941eace8144dc684c60adc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/padding.tex",
+      "sha256": "b2cf695a984ccd120cb71055ba26cc07766279296c0305c529a1a8ab41bc4afd",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/pooling.synctex.gz",
+      "sha256": "35acc1a1bdadf04fe368ccd411d9f8ef775b7a8ee0332f5b0b19430148a67432",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/pooling.tex",
+      "sha256": "e67a9c11fed38ce42eb6c39259ab13222b23efbfd7b79290079518eb5647ba55",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/pooling_comparison.synctex.gz",
+      "sha256": "366a838c0490e94cdfae665915a8714afd6b228710728cbc4b06c804b8a4f3fd",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/pooling_comparison.tex",
+      "sha256": "9fcdb72e5ffc9ca2ca52e6a8e783782434dbf14f72838dfbc48bc8148f73ab07",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/subspace.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/subspace.log",
+      "sha256": "9097f8d9422e9752413f3b77925a3fe6e013df8badc1ab2066a0170fd51135b2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/translate.synctex.gz",
+      "sha256": "ae592b0f811f1cd5fc2ababf6b5d859ca537cc6eb43a1344f3efee29cfd917e2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/translate.tex",
+      "sha256": "9df0609d6153e4f2f44fb36834d95c2e0e244e1d58406fed7dda54811591c39f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/two_bases.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch01/two_bases.log",
+      "sha256": "50122d19644863afac801d59cafc12e48c93344dfb394f06a2013b098d279692",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_convolution.synctex.gz",
+      "sha256": "1774e98e3e796333cde21c71b91156b581aef84dde9e16ff7ace8d9cf9f7f495",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_convolution.tex",
+      "sha256": "1209b14495769afbcc94c75464f1cf2169e323a848ecd489d77a6c0e6c45ea65",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_input.synctex.gz",
+      "sha256": "ff041d5b4a7d8ac68ffc5fbfc0de0070ab56743ce7eca79e840b153724839257",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_input.tex",
+      "sha256": "3b5267c80dfbe8367c47fa80f1ba5185c46d795330e244432f0640172abac224",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_pooling.synctex.gz",
+      "sha256": "37fc71bd956bcf88f6f1213633d35a03a0d235a3d2db403f1178dfffa4b53d6c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/bp_pooling.tex",
+      "sha256": "2e34f2c86e8b50f124c2d801ae7fe19cc178932ee7a0ce390dbee4ee35b5b21b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/chk-1.png",
+      "sha256": "0df3448615a663095b3e0bccb1a969eac78c8d6fba1743db0713bb342366dff3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/cnn.synctex.gz",
+      "sha256": "1a009aa1aaea827ea2e6351884c5995ba6ec200f14361e51f26e55bf02e358f2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/cnn.tex",
+      "sha256": "0a14f95072f610b1c315ce79a446fd86714bf1605501a4897fcc2fbdbbe4f78d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/rank_nullity.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/rank_nullity.log",
+      "sha256": "fae026e4274baa54e73876f580fbd96f8486b811e237fc8fc316b9aeb5962e57",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/simple_cnn_computation.synctex.gz",
+      "sha256": "ea06d5b7b469507f82b8e7f971cc56fcd89ea1200b9019f11e3639355e3f98b2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/simple_cnn_computation.tex",
+      "sha256": "220e977242d26706fdd3626486983488d4b87e2820a98ecb0ea92815946ce357",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/translation_equivariance.synctex.gz",
+      "sha256": "0ddb8ec0c1da1a8f47c2f27d72cab243b05cc486f0643f47fc3107fa660cf26e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch02/translation_equivariance.tex",
+      "sha256": "40481670ee0d4f1e1c4e90e3a0ba71d58ae88d3e858bfe72be8c8ce81324bc28",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/11_convolution.synctex.gz",
+      "sha256": "3ee61cb19c9fda624696b507617bc642c0dd31df0f16d5e3009f81078fb22a94",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/11_convolution.tex",
+      "sha256": "e1551ec64320a73dd83b107e038ae09b4197a9753e466bf9ffc400ffc6ce2020",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet.synctex.gz",
+      "sha256": "16fe4a315455c91adc7aa2486db3f0cc90aea9f95e06ea4f8158df7088fb4b6d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet.tex",
+      "sha256": "7851f84b4215688969ef3fa55b709943fd062aa594fe300fa03e8552c13b9ab1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet_single.synctex.gz",
+      "sha256": "5cb473e44da3848935eb6b5f9710cb0196419305b04ebbdf9f61a7f4f13b7a7c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet_single.tex",
+      "sha256": "fa83e9a68b8c5fccbf81444c621f6423d28f884532a0811c532ee270068b3bd1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet_single_gpu.synctex.gz",
+      "sha256": "34c82233ccb46338f8d77b19d46c531e2d14e1dff46b981e00469d1a0a805ae9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/alexnet_single_gpu.tex",
+      "sha256": "f86e7ecbea2e1dc77985dad242011efdea54edd736e257c6f15077cc1588cc1c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/chk-1.png",
+      "sha256": "53e1d9d5b60803aa5ea91f9824a2a5e2b5953fa0af5e287e87340cc118488c38",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/googlenet.synctex.gz",
+      "sha256": "b06e2bfd8f012a474ce8d6edda016ee92e3d7948a0c748938b54066015a905d2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/googlenet.tex",
+      "sha256": "c8feadeb08ad66d54b7b551091e58f6200cd1b7e649dc16bb216aa0e58f9edaf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/inception.synctex.gz",
+      "sha256": "007ce116e5a03c9f9fd13cf05217ddafe99b0007f3d72f0f6390828793375206",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/inception.tex",
+      "sha256": "b996ac2948fb19e39533379fed85ad90ac05d416f08467dd43bf8ac51cda422f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/inception_module.synctex.gz",
+      "sha256": "6023a0c9ef942a4e31de12b00c924c8fb78c99ba345354c70bcc046dc6fb3273",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/inception_module.tex",
+      "sha256": "d1dfd732d232276f3a44cf2bfab62bc1fc4b15cff6ee6b6d0e31fc25a3519c25",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/operator_diagram.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/operator_diagram.log",
+      "sha256": "add9824c9680fb7be410804686ff21c590a6f3596ee31fadef23a02fe44721ee",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/vgg_receptive_field.synctex.gz",
+      "sha256": "adb7ccc36c02b14d28f23417aa3b6b74a6b562086ed21e82f3ae3c7032c82287",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/vgg_receptive_field.tex",
+      "sha256": "f43b64dda2840732bc1b2eaae2d58dd8b7349c9acf15cb517e5c687cf989602b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/vggnet.synctex.gz",
+      "sha256": "dd1cd9ff9ceb9127ddfb12b5415a8bc20287a35954f515cc20510d0855ac23fd",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch03/vggnet.tex",
+      "sha256": "2466e119a495c9e6634c9ed7e426d7bb651714e2e180e059841849b9bd82518c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/add_concat.synctex.gz",
+      "sha256": "2918e010316d59379ed914210e5a6c0d2a49d117ebb00c76a0f3d78b107dd7be",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/add_concat.tex",
+      "sha256": "7364c6000fcfe8c9aad6e592bdf5b6989d5f8bc4db4b9daa54b4642ae3bce3a9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/chk-1.png",
+      "sha256": "ffbe01cf3696fcfc0061821f7b7283437623a416de5558cdebcbff1d525e6a69",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/degradation.synctex.gz",
+      "sha256": "440184a439cc5402ac3fffc364b9bedda65ea79a55e931ed0fa5cace0893791b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/degradation.tex",
+      "sha256": "b94da685281953fb0bb0530f1060056d19a6672fd060c6b18ed9f64b58e630ec",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/dense.synctex.gz",
+      "sha256": "8790d9e4327ccf8518547ce3f5c57ec402d8ab3907c7db6a7c1465bfbbdaf142",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/dense.tex",
+      "sha256": "1f5bfc0d3f3dee55cfd442da93e5aec07c220af6d7091cff81b815f3f01eb605",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/dense_block.synctex.gz",
+      "sha256": "1645ecd989ce8c7da78f31cfb6388ac3ef8f4e85a2d22b314bf0cd9fcb9530c4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/dense_block.tex",
+      "sha256": "11f15ed2ee01abdd85fa893aa0222594c479095cba0e45bb9372d5dac0657f93",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/det_area.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/det_area.log",
+      "sha256": "9fc3831bd9262d6429b3e2f9f56f5f195165b3d74a784426c8899667b373c40b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual.synctex.gz",
+      "sha256": "ede5b2f32683a19f10b004ae56af8b4f4db229dbce9afe8889bc438a67ff4aee",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual.tex",
+      "sha256": "810d994527d862d44516f9cf64bff5eeae29c215954b1e0a7dd07da3e23e81e8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_basic.synctex.gz",
+      "sha256": "6a714d6498324bd1c2ffb57000d0fac5b04d6b6555a5a22cbaa5177e0d2ee2f2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_basic.tex",
+      "sha256": "4e9d8b9de3238bd6892c6a92b8efdb9b9eb721321b5b648b251579fbd7c1e810",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_block.synctex.gz",
+      "sha256": "8556e9e02872f6e0d287abd0537a5a24b9bd724a05606b625562b94d69acb52e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_block.tex",
+      "sha256": "58e6ced9ae791c6881ecce7564f0d454c987588de051d11dcea6d5416dc7fc8f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_bottleneck.synctex.gz",
+      "sha256": "f5433cd1d8cc8e7872b3eb529e5c9730608dd011fb4fbb43360296d956024027",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/residual_bottleneck.tex",
+      "sha256": "e22ecd807f25071bc2c754723f6c7815d1221bffcb47cf01f83e4ac0c829f34d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/resnet.synctex.gz",
+      "sha256": "f852dc72f52f1da762d2c164fd98ee1f0887c7e9893200dc03c4d865661e4f9a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch04/resnet.tex",
+      "sha256": "cdcb15bbc988ded343bfaadfeede96f32596412670d39271df81bc1d2f96b6fb",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/channel.synctex.gz",
+      "sha256": "532d14e726197b5c7f448f77438d2f641ed8dbfcb9f1e76a3dab7c38e8ad3b42",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/channel.tex",
+      "sha256": "1db46c01cd2bb928c316e6eec9fbab1023526564364400f71fb60ab0ebc504f3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/chk-1.png",
+      "sha256": "c827b1a159a005956c547bd0f2ec028b009593eb9d400d2c975609a8c4a6fe06",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/compound_scaling.synctex.gz",
+      "sha256": "92fb612939726915236428d67150b40bd7ccc9693dba727e472a3155d0bfb3bf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/compound_scaling.tex",
+      "sha256": "183a9cc9293188b6e5f642ca3def4d8ad85171cc93c4af7d116887d47a971c2b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/convolution.synctex.gz",
+      "sha256": "2449415e8cd2aaafb08537ded704a3b96d0e29b29b67f28f0214bf26e92af0bf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/convolution.tex",
+      "sha256": "7c081bb2e3aafeb9dfdcffb179ee2b9f10dc558431507541e57444ce27271fc4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/depthwise.synctex.gz",
+      "sha256": "88b0a497c6f9988903d60dcb161743f76a5e3a845c2fb5622dfe6235eaac08dc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/depthwise.tex",
+      "sha256": "38bb126a4e4554f9dd2b85ba9d1746c9dce3a646c63425fd1382dbe5e284b321",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/depthwise_separable.synctex.gz",
+      "sha256": "2a37e93f2869cade59ecaf60ddf3c6e60e6e60f8c95024cf56b2ceb5e2f13e8b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/depthwise_separable.tex",
+      "sha256": "4ad6a6082be06089cb6dd5689dd7e6a589211798677dbdd1ffd68d41fd4d99f1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/dilated.synctex.gz",
+      "sha256": "cf542529c81b7d61f8855a4cb6c4f91543b3765e9dc4df57fb3b588009afd171",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/dilated.tex",
+      "sha256": "d7ef5b5f7d10c2e82dce99de68d15e2daddc095a899f9bb8d57915d992999833",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/dilated_example.synctex.gz",
+      "sha256": "86be3df44a5e73da0bb80854f177660ca60d09f8641c955ab970bdb5ff5cf104",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/dilated_example.tex",
+      "sha256": "d0a2eea3c975dc41f4d68f5596940fe8eace0c5208373cdb490d14f1869bf360",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/efficientnet_b0.synctex.gz",
+      "sha256": "d97f19e6106e3004b90000f45aca062f53a8c7f6ca4dce476a6601ff7dc603b4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/efficientnet_b0.tex",
+      "sha256": "2eb1c1c3e212ee1f71aa66c5184b2d214fe59cbef8986c881daf14984ba6f061",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/eigen_directions.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/eigen_directions.log",
+      "sha256": "fc95af99e6f137b07b3241d4ea85ada0322855eedf62ce50deb4427a19590304",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/group.synctex.gz",
+      "sha256": "1cbac66be33f64add0110b48b5357cd592487a65a3bbe41d0e9d112c01e08aea",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/group.tex",
+      "sha256": "8b66689a04da79a97a8977140530a9eebafce6f62b49c642cebcdb9878d508dc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/mbconv1.synctex.gz",
+      "sha256": "c1306ec6d3ad221808ec345492c8d0bfdd8440ad9f2b263dbcbc1dc9f02a337e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/mbconv1.tex",
+      "sha256": "5b40f90a2afbcb9fc6703117b0241a640d219df3ba31ea02145bf303c362ba1c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/mbconv2.synctex.gz",
+      "sha256": "5c857b1dd8854e959e4c833517e9ebb13ee87a4cc5d8c021b535e3ed3c255df7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/mbconv2.tex",
+      "sha256": "4b2a401da4f6bca100d5c2b77394ac2dcc360c63d9e3cfe863e6460f5e51b1a5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/mobilenet.tex",
+      "sha256": "3efa69eeb2dc5ac799ca32d4c50d68e2611196b4fe3a0927ddc822bb5d6e1c78",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/pointwise.synctex.gz",
+      "sha256": "ea0d62b8d6f476b7d549fbaee457eac958972cdf02478f70cd9c071f62f25e8b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/pointwise.tex",
+      "sha256": "da940c086c218752550916f5ad8517ab3eafa597e121f7fccd831554bd60527f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/receptive_field.synctex.gz",
+      "sha256": "648787e04ed416533a34900aa5063074340f2a3e8ac5fc8c1b560d4fb0fa808a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/receptive_field.tex",
+      "sha256": "4f96f2428cc8269881637745d0a4b6bf665fa53e7b9b7bf0dc808fd97990f53c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/se.synctex.gz",
+      "sha256": "f20829b2043b282918b3249288226898d4295fc71d20dd9b6def1d5b1bb41816",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/se.tex",
+      "sha256": "f652bb24588d7d782abee5d9a9673d63cc0e96d6191a5623542327906fa70237",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch05/tikzcats.sty",
+      "sha256": "4db8aafe4032d427d0e6d0a558b6ae31cd7df02f52e230d1b1c8df8182e48e89",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/aspp.synctex.gz",
+      "sha256": "132250aba3f681b06655a61cbaed8fb9efec5a99f8b9ba45e150b6d184b64c1b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/aspp.tex",
+      "sha256": "c41355a73b6173d0786bdd75fe50294da4bf7403aeed34adddc078f361de80f6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/cnn_for_classification.synctex.gz",
+      "sha256": "073252598b1181e5add4260cef9dbcc8d959b9991a1bf0384f11e45457c8c456",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/cnn_for_classification.tex",
+      "sha256": "38302bdde277cd86bfdb987dbdafaade03fa31482231425615839873fab70c43",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/conv_pool.synctex.gz",
+      "sha256": "bebd0a3354ab1b64961b2a0edc2ced27b5adebec50b7b6f4a6b1371a69628299",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/conv_pool.tex",
+      "sha256": "f6213a731ca447510eaed6f97bc05219c18eed7692f53561f91ad4d33e7540ae",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/conv_pool_transpose.synctex.gz",
+      "sha256": "f63b3aee1238805421d1adad0748f16825054b76e7ce290045754a3053ddf24e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/conv_pool_transpose.tex",
+      "sha256": "7057363c92c0f8df1f09f7b01a0a2d559774fc11b7854eb633f1a3a9d73b8077",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/deeplab.synctex.gz",
+      "sha256": "1ee8b18574deab93331860743105e8a2c1f2fa7194c3165e4547e77334d3ee25",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/deeplab.tex",
+      "sha256": "70e84a693b3435065ec742e034dec8d0f8d3d29f377f604cfaff0b35f7d2b790",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/full_convolution_network.synctex.gz",
+      "sha256": "ad02b85897fbc235be9205a4d72b8fb49d3835d4c393c51a07d80991c53bcf06",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/full_convolution_network.tex",
+      "sha256": "95884c0d1871640387ea1e28ae0720c0264eafa3a235ad43af442bdb44fb3a47",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/segment.synctex.gz",
+      "sha256": "37d435bae2a1c8c3464f7309cddda1318f5493c00a13c038ec6ff786c99e123d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/segment.tex",
+      "sha256": "6b13758ee484dd4d53aadfe1d2ed297081aed9b1d763b93c4e6da69ea99c3e7c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/tikzcats.sty",
+      "sha256": "4db8aafe4032d427d0e6d0a558b6ae31cd7df02f52e230d1b1c8df8182e48e89",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/transpose_convolution.synctex.gz",
+      "sha256": "9da81940ce8834541728f7880bcf188bca5a196e88dbce33fa10aed5889b193a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/transpose_convolution.tex",
+      "sha256": "60772ff434cc1750fe5c568674dc5b9bce3261eecdacd3dd892c24b88dcbf96c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/unet.synctex.gz",
+      "sha256": "8fc4fb6fd270c4b7d68d7c9a7497dd084a4afaa9b4b136937b0c2c146bcbd813",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_02/p2_ch06/unet.tex",
+      "sha256": "a364783c948654660fe5433d5392559723e6a49919dde65519b0d05952d84c77",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/cbow.synctex.gz",
+      "sha256": "d6436c2aafdeef43e33729f5af79c5d75c0ce71977cc818eae7d2f0633d487af",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/cbow.tex",
+      "sha256": "64fe3c6e2f8d8e31162f1929ad58ddc88b6d4f4f0336ed6529bf9c9bd5ad98a7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/chk1-1.png",
+      "sha256": "dca99f5df72f8f331c1a7711a68548be46df06898299243ed7cce6c22087cf47",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/chk2-1.png",
+      "sha256": "73d2113fc453ff718a391857a410175aa6cdf2461650a5de5e1c6376ab3ae2b1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/cosine_similarity.synctex.gz",
+      "sha256": "7cc5ec9b074c8d8cc785f35efeba4748528778961f96788e583518868c922a00",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/cosine_similarity.tex",
+      "sha256": "aff27f9ad6e46440937456f6f41259e47838d39d4a01b9a25835d054cbf498d1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/dense_embedding.synctex.gz",
+      "sha256": "6aec8ce05f7e2f5d590eddf3490cfcf96e01e597f91d186d668fc44e13559a0d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/dense_embedding.tex",
+      "sha256": "16eec385007a260b41cdfcc3880ed5415d9ccbc44f6d671d90a1fa943746be90",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/gram_schmidt.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/gram_schmidt.log",
+      "sha256": "a457d3780b54dbbeaf4ce081dc740ae4a7986ee59a3aa23448c3e895540a1c0b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/negative_sampling.synctex.gz",
+      "sha256": "a2b9d0c14c37589f221ce210f7babb6849dc0992204bd2c46f02f49a80905315",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/negative_sampling.tex",
+      "sha256": "d3a596903d7e657defd213e7e480e06651027ae0b53d057c1407f2ecfcd5ccda",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/ortho_projection.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/ortho_projection.log",
+      "sha256": "7dab61969bce031605cdb440d6557da9a1cc13af5f39a724d3be0f89dc9c7494",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/skip_gram.synctex.gz",
+      "sha256": "3568afc2d09605f0dcde4d6e6b34e2721112b777f8ef1f4e14e6f295f654f667",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/skip_gram.tex",
+      "sha256": "4b3283e6ab6d466bf9f00401b03268a1104264e4d61795635b581522a784a2ee",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/word2vec.synctex.gz",
+      "sha256": "3df8b4eb4810afe0604febe327b78a9b3210547e37e1874e2f8749fb60d7de2b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/word2vec.tex",
+      "sha256": "ded8dc8e84e431f60f0fccf8eaf95bee42ec4e8ad24a447099de8c2ea1cdbdc3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/word2vec_analogy.synctex.gz",
+      "sha256": "2a2a5e1d8facbfccf23d23c1b8fb6f63a754afbb047d1b389640adfa011b40fb",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch01/word2vec_analogy.tex",
+      "sha256": "6f9a3f276d0f5000d688959a671b9140d791a5ba84e3b4e3bd96809131f2ded2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/activation_comparison.synctex.gz",
+      "sha256": "7378bf93476d86ce04285d01e3b5ab733057cbea2ab478ec604d15798c77aac5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/activation_comparison.tex",
+      "sha256": "16678c1b8e3e2e1c66d0c9843e2d37ce3c5cc95a359c140d38dc366a71a54895",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/chk1-1.png",
+      "sha256": "c69f3d411707946a6390f729b8c10ffadeff8274421ed1b68b3ce0cc0ff3fb36",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/chk2-1.png",
+      "sha256": "2fd973fbe594b0c30c5827a93176bc7a301978ae1722e8933ebcfcc712688383",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/encoder_decoder_architecture.synctex.gz",
+      "sha256": "643ec2f8505559fbe7640392d2783b7f8dc83c11c6ed5b2c6cd6c0782d198295",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/encoder_decoder_architecture.tex",
+      "sha256": "781072249d6b651fefdbb87f0f2e80da6872e54adbf15677378d2e6104f33411",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/gradient_magnitude.synctex.gz",
+      "sha256": "d51e366fcd2634b6289c1e485d17f990b257e50af6e33fa9eb6dfbdea4a76db9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/gradient_magnitude.tex",
+      "sha256": "a1b51dadead3656d951ef9d7765ba7b0fb1fac21ed5f49f9596ee050d20b6006",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/least_squares.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/least_squares.log",
+      "sha256": "5f1e687823e7360f2174019d96b9620b8fea5250b923a0fea41d1a7e108412f5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/limitation_cnn.synctex.gz",
+      "sha256": "058bd32dbd0485d7d97aec387f007ab546ec6dde1502a7b40e55661041436392",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/limitation_cnn.tex",
+      "sha256": "9027827de21135ba200f4c877a276ef6bd6396c61958a029d43e9c8f722cf13e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/limitation_fcn.synctex.gz",
+      "sha256": "7c500a118c204c1476fc0f81fdb5f52ef9a6bd449cc36df0601eee9131a52f97",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/limitation_fcn.tex",
+      "sha256": "1dd36637fb126e002dff29eeaae49039e316a5be51dd243b36f0284b6279ba10",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/line_fit.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/line_fit.log",
+      "sha256": "a8c6402cabd6d3cb944bd2f4dd3f3aeb7460ddb93af673d8a0d0174cd8e41fe5",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/long_term_dependency.synctex.gz",
+      "sha256": "6581212d909db010e2ffe2c83fa0480dba6cef4cb18593a7aec8522a8bdf48b1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/long_term_dependency.tex",
+      "sha256": "cac3a2c0ea9e6b854e3f363522e969406d616415832c03164c5bd76b65f442bf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/many_to_many.synctex.gz",
+      "sha256": "fcae577e8aa012c2f17a077e7433572a84802ed429aaacfc61aabeee75abf4c8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/many_to_many.tex",
+      "sha256": "90c2fce0eb0b72dd290c81b307c03baea5fa23f0fb102c122673277deb9d2307",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/param_sharing.synctex.gz",
+      "sha256": "eeac2b2c0b1c13180300b50dc4fb16571578f0a5b569e28496bc3400ba8c6a6a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/param_sharing.tex",
+      "sha256": "aaef39ebaf17fcf5d2118049e5e502fffddbd9d17eb9596afc8330e6d20303c7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_activation.synctex.gz",
+      "sha256": "5f8ae9c22f1be9f4299b4a37d4d9735c691c46aa436018a4061fc118c03b4232",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_activation.tex",
+      "sha256": "0a0ae0e8c0b6a70a3955d0eb4ac163eb88f8dfd5eb36f80772c1cd99c0fbcb2e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_architecture.synctex.gz",
+      "sha256": "eb987c27defd428c9e51ee8ca4257d9c4dd206cc3de002e181e2e84e118f2c47",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_architecture.tex",
+      "sha256": "9ac842622ec33eed47953b4065d37608b86a4c23197a94e0faf0624ff8e50ef4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_cell.synctex.gz",
+      "sha256": "71cb77ff43a26545a6b2558211d323b8e64410e76587c0748073b973467cc259",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_cell.tex",
+      "sha256": "e694253bf15fec661939f18229bab115b2578ba4e544437e1488f8c37192fcca",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_computation.synctex.gz",
+      "sha256": "eb75a75735125a2859d22aca0daa1a4bc16b321f552419357a2020d88499676a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_computation.tex",
+      "sha256": "b38065c7b23b4f86b8bc90e07887db12dd7067f129ab75f131e72b32f1a3e487",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_fold.synctex.gz",
+      "sha256": "e5e6bbb4637f5230be158e3cd40ef290cff9bc54aab4ae2ff5ee7e23e4957186",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_fold.tex",
+      "sha256": "9103c600c6f0556f29469e029fcd2362b3bb7ce47a0f10c3b61cd2ab115c03d6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_forward.synctex.gz",
+      "sha256": "da472ae1975bb0f754242779a4dfa55d08a410ddb1015d45d76df8b319450279",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_forward.tex",
+      "sha256": "32f7aa4064e1eef4bffb894189416756ceb75555da19df736102b087afe9c8a8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_io.synctex.gz",
+      "sha256": "5d95974825fdc5b792583187332b0c89f649251da2ed9da31b8b59e64441689e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch02/rnn_io.tex",
+      "sha256": "9f9db80e0abb722ccaa41a771f1052e95c28cc1a61334b11a5b67d94591c5c4e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/cell_update.synctex.gz",
+      "sha256": "3225416c475ea4cf68036e9767b4bed6b69da104e17dee8f847d9e7a2979bac9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/cell_update.tex",
+      "sha256": "7841089df01926cf3c482625adc9fd59444099eaa8b807b980936daa15a44176",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/chk-1.png",
+      "sha256": "2b40c625ce9560764bb2ac9f2b5fb0a3c1fb764bb6abc3074433c3ef8eb50574",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_addition.synctex.gz",
+      "sha256": "59a1fc11b4c569a0d50bb790e7ac61a9c6f53204aa55d1f408ec9134b785455a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_addition.tex",
+      "sha256": "dbd086aa5086ec9f9b667b8b44150f35b27b206c0510b9de911d426128b16ee8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_and_rnn.synctex.gz",
+      "sha256": "b20f176d80a7c9f62295806f5f2b114ee8ec9506c98165c8ba3d1ca2827711eb",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_and_rnn.tex",
+      "sha256": "9afb3da755dc0abf3d085ae1b8279874ee8dbfd5228af656ab28e9062d041ad8",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_mechanism.synctex.gz",
+      "sha256": "f142ca46165838d35fa332eaf549dc8cb2f7e4927e9f89074465b16a46e4c34f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gate_mechanism.tex",
+      "sha256": "3d30091f21498c05adf5849c297b3c08b61a226e6bf1a157d70fa6ad6fe4de0a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell.synctex.gz",
+      "sha256": "86c8615471b4afdb79c8353ca8ec73e19d836c7f3c9ed88efd113ea6806ca81d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell.tex",
+      "sha256": "556e86e63af72059b3933d6493ce8ed5e77c4256e03bafe200d1b694c055786b",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_v1.synctex.gz",
+      "sha256": "c2db66e139ee13fa6eed398ae0e34a647aef39779b810b8cc194c464e36bc803",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_v1.tex",
+      "sha256": "8efa12786d1ee85a609b9e24a3bc8858507a506be27f3c950e7e5c70a6487b7c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_v2.synctex.gz",
+      "sha256": "af86d75d3005495428abf34ee417d30d875b62781479339b4ad1453a42f50c45",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_v2.tex",
+      "sha256": "478bb22e89d087615fd66a69eef16fd265d37383906f16b5e6538a9c18f96c40",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_version.synctex.gz",
+      "sha256": "83b1bc09e8742b324351c31ae0fee0e2fc4736f01af8bc69da42cf7edba6708e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/gru_cell_version.tex",
+      "sha256": "1f09fad9041861682cdf8eda69a2ee4f53389122a34695f295bad5ba4170e96d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_blackbox.synctex.gz",
+      "sha256": "75359d1fe46301e7438db4e40c5b17be8336457cc306953e81c2e8fcaa371476",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_blackbox.tex",
+      "sha256": "708144ec235ff37d9c5d7c5d11b7053696116afd46a98f5d4e9d44e708025ec7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_cell.synctex.gz",
+      "sha256": "3230578c361bccc86315fe97b24307f5a41b3e295b6092e1f8897eba4c5d115d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_cell.tex",
+      "sha256": "82ad4b7b304e284c669dbfa819703f7a3ba7c84f74caf73671d4693020c1a7c7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_cell_overview.synctex.gz",
+      "sha256": "8ea2bedd02b4ef28adc4590b10bf8a027407c6bae1b7d534a065664bf697688d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_cell_overview.tex",
+      "sha256": "9479e824e1f7e892408c54c7002af3d2a4973b5165d8e31889b691dd87fcba13",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_vs_rnn.synctex.gz",
+      "sha256": "fdf40740cf09417bbade34bd7c9a010be04bb77d2dbc13ac71f82ab8cc18a4f9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/lstm_vs_rnn.tex",
+      "sha256": "1a088e370581a9d97fcb6795ebca5e8e239ee9b24892054e6c39a1fff57f9649",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/symmetric_axes.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch03/symmetric_axes.log",
+      "sha256": "96a5bcf25e78e85079141b649cff0ec0ea604dd677f630bfd5fb1025cc193e64",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/chk-1.png",
+      "sha256": "efacf73adc04d33a67e44cc1d051fbeb5070b9e85b65c17c2ba583373b47b6b2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/conic_level_sets.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/conic_level_sets.log",
+      "sha256": "f7c5b02b349a6e624403405160e6cb7a3f48319467c4bfd3f45ed85dc18345e1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/encoder_decoder.synctex.gz",
+      "sha256": "24ca7e4261b6229fd8d15bd30c7a779cea9106fae92968c901bd5f186a05fc78",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/encoder_decoder.tex",
+      "sha256": "0ff15902c67e23677247d6d081d7f8fbdbd5d2b53f4021ca8d05341fec216ae1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/rnn_structures.synctex.gz",
+      "sha256": "fa88f7bde9fb4e4d349488f55ffa092f6142917a18fc646c178c28f902cc1718",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/rnn_structures.tex",
+      "sha256": "b8d1c34adf287b6c388bd893757bbd087be340eeef4efb3e287f3be99ace4cda",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_bottleneck.synctex.gz",
+      "sha256": "fe8e7b57b1b74cf784279f0d6a278755700d2d40ecf8f789aa008a8fdb6b3e45",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_bottleneck.tex",
+      "sha256": "81f890e36bd2b797486dbbf143e4a4e677ff09b9b040c83e2bcc6c3fb4a2ec55",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_context.synctex.gz",
+      "sha256": "c6e8c124a5ac6012cae333b83dffb86d0f97ad604cc6464ec8f9e9aa12917a7f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_context.tex",
+      "sha256": "77445cc7846b895fde4ff7ad5f1b2ae81076ab6c2a092749cf7413793ff9ba25",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_decoder.synctex.gz",
+      "sha256": "ada40d335fe2c606436aa65a9809807c4a1f7d5c960813814c22de948bffa1a4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_decoder.tex",
+      "sha256": "06bd74636d2717d555a673e1cd8461fe32d4db5850002e4e36ed38ab1bd248b3",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_encoder.synctex.gz",
+      "sha256": "4d5657a88391c75c9399464ddddd02ac6ff670f1219598434bc45cd261433b6f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_encoder.tex",
+      "sha256": "438ead74661b91f80fc0ae85ab10e254f972e4790dca8ca5629ae95462b580ad",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_full.synctex.gz",
+      "sha256": "05993d12e5a0ea10c3efc8dacb29c4d58d02eae5a4417807fb7b05424dedcdf1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_full.tex",
+      "sha256": "b45b8ff781ba56ff1f1991ae76d151d7950e551289dbf9115659eb3dec947709",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_teacher_forcing.synctex.gz",
+      "sha256": "ba282f10d7aa11070d2ebe1b4f13a9cbf013b129e23555cba622700d87d5025d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_teacher_forcing.tex",
+      "sha256": "b4ffe682dd8e837cf35d7c0153c90a568f3d1c7b63b038d6f7bcdf3ae5f54619",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_train_infer.synctex.gz",
+      "sha256": "c67b556ed771691b5273c0c88613bae9cb5459abf2b6926efbe546199bab3bc4",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/seq2seq_train_infer.tex",
+      "sha256": "f6ef842a7d3d36f99fa6f69814450c3d3fc00ddbe3c5ebaec90e6edd1657efdc",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/translation_mission.synctex.gz",
+      "sha256": "cb5b14517e6bee7973e2185ce5088bb0175fd1a71d9f633bf70122c92e8bf6b0",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch04/translation_mission.tex",
+      "sha256": "45862136cadcfeae6f937f5ac6adcebdaa1fb780313309453b797864c93a9ba9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/additive_attention.synctex.gz",
+      "sha256": "0a38a32181dd2656ee42141339d94db93ecb011003240663b41e80efd80f1db7",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/additive_attention.tex",
+      "sha256": "ba4ca1de5be5a822eecd9c91de745285391ec723d28c1f9e6c8b124f180cf959",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/additive_dot_product.synctex.gz",
+      "sha256": "fc75212d4ce6fd17aa55780f2621ddf7ccebf649204dabd6ea91cc51b6798a7a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/additive_dot_product.tex",
+      "sha256": "1bf2a811291ffb8cf63ac1748a82079eb3844989a8be2bc5c52c7d239e585187",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_decoder.synctex.gz",
+      "sha256": "3d8886d758e77f6788dc61da726159bdbb4f4ab3476c34e96144be07f8297d72",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_decoder.tex",
+      "sha256": "9ff45c6c003c566a7541eed802f8b4eac715c083aa089f954821bd69742f867a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_encoder_decoder.synctex.gz",
+      "sha256": "9d0ca08f957b8859e6f0de942b8f4700078268ea59aeb8b70385acd46aeb3f66",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_encoder_decoder.tex",
+      "sha256": "3cabeb6d38d7efd3a2f8b7d61f1d9581e9d04431630f6210ba39cb5cac54b65c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_matrix.synctex.gz",
+      "sha256": "44c1ef6319b7c4229fa47c49c06d9ed5df3291301a339bc3bb2141ec8a57f303",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_matrix.tex",
+      "sha256": "0fc05f9168603d84c51c940569a76592163fb4ef541f1126e59f883a56a9fe8a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_score.synctex.gz",
+      "sha256": "c97920c604d14e959255cd1374ea6f1075eb68dc830507620938ff5d8d159af9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_score.tex",
+      "sha256": "66ef76751a41b9da44cbf63ca6fe8e6051c07e0840b5e0c99b7713c653419009",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_seq2seq_decoder.synctex.gz",
+      "sha256": "34fc178d6043ee65bf12dfa10705876aa6873562c2935fd96ca8420cccca060d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/attention_seq2seq_decoder.tex",
+      "sha256": "7c50321e633f3f0ba2e8de59bd043ad78e5ef93c0d889b5a6d8fa24ad79766a2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/chk-1.png",
+      "sha256": "21978e603294da9017d67aea7f44a97cb3b94201fa1053d27ad0195f29327c9c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/coreference_problem.synctex.gz",
+      "sha256": "011e7358938b0838529a1bf261ce6379257241d3a14710c5f64b10a7395f019a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/coreference_problem.tex",
+      "sha256": "bc373e89ed03551608e75fe8f7d01cad3701d04a65be34c0d2f00168cdfb254d",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/decoder_comparison.synctex.gz",
+      "sha256": "19fb813cc06d1e843ea6f26219ab9ca8b335179b047c1fdce80fc022fc8b57b2",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/decoder_comparison.tex",
+      "sha256": "e174ad0acc1723e3af4d04391727c8c8a1ad04c59ac23aaf60e172d0805d03b1",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/dot_product_attention.synctex.gz",
+      "sha256": "eae279b731c97ec5a98f8bb55cff0b578224ee8f7ad259f05b3625d5cdeb863c",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/dot_product_attention.tex",
+      "sha256": "c2dac0638bf815686bfccf3797a8e2c33f199573a98b9430ca75d1875ed4cabb",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/self_attention.synctex.gz",
+      "sha256": "741baeb2acf4a53cb2320f95dcfddc2bfbd22cd75c152030865594d3b5d4dabf",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/self_attention.tex",
+      "sha256": "545279812579ed86bbcd466ca480fd510b99914aa40b4c1438ef0b7d4dbc7f53",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/svd_geometry.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch05/svd_geometry.log",
+      "sha256": "96c455389e2e982fd0909fc9ce6b25ffa43756aa6de10b631d5de68d7f967576",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/chk-1.png",
+      "sha256": "471615baddfba9ce08d16fab9c922c829f8fc0eb8b02d46ae76f60fdd1e1d095",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/feed_forward.synctex.gz",
+      "sha256": "18bfebc82551d6d844a5c8a780bb04a6eff465e63cc74436d09e2bd4714c313f",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/feed_forward.tex",
+      "sha256": "8c6ef7bf7c70f73f63093bf7c3f7f629590476069db3c2d666055cdbb7eb3502",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/mha.synctex.gz",
+      "sha256": "9a953dc221228d0f26c6a1229ba1cbbd353be1e3b3fb9bb07518a8567766b1d9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/mha.tex",
+      "sha256": "57610398a5464606cb70469e0b38e381faa7a1e6848950f0071c8e981073a233",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/multi_head_attention.synctex.gz",
+      "sha256": "ea652bd595f7d65d6b9a839dfda75d62073938d56fc930037ab96e75fed31e47",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/multi_head_attention.tex",
+      "sha256": "4142905c5425d4e1715b7447b76caf1fcbf0d75adc8cba886f7186933b47ce0e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/pca_projection.aux",
+      "sha256": "fbabe80c887f95a1ede6847f22dd91b380bda9d17ae8bfaa72e1741b16aa41e9",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/pca_projection.log",
+      "sha256": "3ba45691cdd7c0380c6a2b43fd081ed2aa8a7debab7c6ae744b41ec54eb0381a",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/positional_encoding.synctex.gz",
+      "sha256": "f97f96effc00913306e42baebb3f44e28e1fff8c9005b3727be6dbe7fb67c481",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/positional_encoding.tex",
+      "sha256": "d27371e1ec2ebf3036aaf9a94fabcaba621fe984da8f137de584bdf9bff61786",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/scaled_dot_product.synctex.gz",
+      "sha256": "44f07c62a0f99976fbeec3310d79752748d228529ae20de50908e83d91549c45",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/scaled_dot_product.tex",
+      "sha256": "b69dd7734863315aa4dd6e7bd54b077553ff78df7bf194d36b1b1e6eb89ce98e",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/transformer.synctex.gz",
+      "sha256": "7dd2f33fe2f1d362b528f2b7e56fc3b78a0cf30da693b9ee4a0492037d13ad20",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/transformer.tex",
+      "sha256": "5e036d4041808e650a83df15124a79c9f5d46ea956b0224972ed15a99004fa01",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/transformer_seq2seq.synctex.gz",
+      "sha256": "e992861d6615dc5a84b37403ca6fe934fe8669ce29ddcca61e3336c3483c99da",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch06/transformer_seq2seq.tex",
+      "sha256": "9fff77373533586c349b4707fa150a525a2f958b60e6c59c67225b324228a879",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch07/masked_attention.synctex.gz",
+      "sha256": "0cbde917f1b169ea36582ca1ed22d4846e04fbeec255770c54d2ea883e260703",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    },
+    {
+      "path": "part_03/p3_ch07/masked_attention.tex",
+      "sha256": "98b26d9158f59a315d9cf4e4d2e202fccb362818fa04499b66ac2e89355ff2b6",
+      "reason": "未出现在当前主文档或独立图依赖，且不是在用图源或当次同步文件"
+    }
+  ]
+}

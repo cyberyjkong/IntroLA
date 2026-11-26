@@ -1,0 +1,18 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% x+y=0, basis (1,-1); vectors (1,-1), (-2,2).
+\draw[->,gray!68] (-2.55,0) -- (2.65,0);
+\draw[->,gray!68] (0,-2.4) -- (0,2.45);
+\draw[purple!75] (-2.2,2.2) -- (2.2,-2.2);
+\draw[->,blue] (0,0) -- (1,-1);
+\draw[->,orange!80!black] (0,0) -- (-2,2);
+\node[tag] at (1.6,-1) {$\boldsymbol u=(1,-1)$};
+\node[tag] at (-1.55,2.28) {$-2\boldsymbol u$};
+
+\end{tikzpicture}
+\end{document}

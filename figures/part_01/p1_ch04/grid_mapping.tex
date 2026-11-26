@@ -1,0 +1,42 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% Grid has five unit cells along each direction; corners [[-2, -2], [3, -2], [3, 3], [-2, 3]], images [[-4, -2], [1, -2], [6, 3], [1, 3]]; origin fixed.
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\draw[gray!52,line width=0.55pt] (-2,-2) -- (3,-2);
+\draw[gray!52,line width=0.55pt] (-2,-2) -- (-2,3);
+\draw[gray!52,line width=0.55pt] (-2,-1) -- (3,-1);
+\draw[gray!52,line width=0.55pt] (-1,-2) -- (-1,3);
+\draw[gray!52,line width=0.55pt] (-2,0) -- (3,0);
+\draw[gray!52,line width=0.55pt] (0,-2) -- (0,3);
+\draw[gray!52,line width=0.55pt] (-2,1) -- (3,1);
+\draw[gray!52,line width=0.55pt] (1,-2) -- (1,3);
+\draw[gray!52,line width=0.55pt] (-2,2) -- (3,2);
+\draw[gray!52,line width=0.55pt] (2,-2) -- (2,3);
+\draw[gray!52,line width=0.55pt] (-2,3) -- (3,3);
+\draw[gray!52,line width=0.55pt] (3,-2) -- (3,3);
+\draw[purple!75] (-4,-2) -- (1,-2);
+\draw[purple!75] (-4,-2) -- (1,3);
+\draw[purple!75] (-3,-1) -- (2,-1);
+\draw[purple!75] (-3,-2) -- (2,3);
+\draw[purple!75] (-2,0) -- (3,0);
+\draw[purple!75] (-2,-2) -- (3,3);
+\draw[purple!75] (-1,1) -- (4,1);
+\draw[purple!75] (-1,-2) -- (4,3);
+\draw[purple!75] (0,2) -- (5,2);
+\draw[purple!75] (0,-2) -- (5,3);
+\draw[purple!75] (1,3) -- (6,3);
+\draw[purple!75] (1,-2) -- (6,3);
+\fill (0,0) circle (1.6pt);
+\node[tag,below right] at (0,0) {$O$};
+\draw[gray!65] (-3.7,-2.64) -- (-3.08,-2.64);
+\node[right] at (-2.65,-2.64) {原网格};
+\draw[purple!75] (1.8,-2.64) -- (2.43,-2.64);
+\node[right] at (2.55,-2.64) {像网格};
+
+\end{tikzpicture}
+\end{document}

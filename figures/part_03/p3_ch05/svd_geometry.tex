@@ -1,0 +1,45 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,x=1cm,y=1cm]
+
+% ============ (a) 单位圆 ============
+\begin{scope}
+  \draw[->] (-1.9,0) -- (1.9,0);
+  \draw[->] (0,-1.6) -- (0,1.6);
+  \draw[blue,line width=1.0pt] (0,0) circle (1);
+  \draw[->,blue!70!black,line width=1pt] (0,0) -- (1,0) node[below right,font=\scriptsize] {$\vv{v}_1$};
+  \draw[->,blue!70!black,line width=1pt] (0,0) -- (0,1) node[above left,font=\scriptsize] {$\vv{v}_2$};
+  \node[font=\scriptsize] at (0,-2.15) {(a) $V^{\mathsf{T}}$：旋转};
+\end{scope}
+
+% ============ (b) 拉伸 ============
+\begin{scope}[shift={(4.9,0)}]
+  \draw[->] (-2.6,0) -- (2.6,0);
+  \draw[->] (0,-2.0) -- (0,2.0);
+  \draw[red!75,line width=1.0pt] (0,0) ellipse (2.2 and 1.1);
+  \draw[->,red!75!black,line width=1pt] (0,0) -- (2.2,0) node[below,font=\scriptsize] {$\sigma_1\vv{u}_1$};
+  \draw[->,red!75!black,line width=1pt] (0,0) -- (0,1.1) node[font=\scriptsize,fill=white,inner sep=1pt] at (0.55,1.25) {$\sigma_2\vv{u}_2$};
+  \node[font=\scriptsize] at (0,-2.5) {(b) $\Sigma$：沿坐标轴伸缩};
+\end{scope}
+
+% ============ (c) 再旋转 ============
+\begin{scope}[shift={(10.4,0)}]
+  \draw[->] (-2.6,0) -- (2.6,0);
+  \draw[->] (0,-2.0) -- (0,2.0);
+  \begin{scope}[rotate=35]
+    \draw[orange!85,line width=1.0pt] (0,0) ellipse (2.2 and 1.1);
+  \end{scope}
+  \node[font=\scriptsize] at (0,-2.5) {(c) $U$：再旋转};
+\end{scope}
+
+% 箭头
+
+
+
+\end{tikzpicture}
+\end{document}

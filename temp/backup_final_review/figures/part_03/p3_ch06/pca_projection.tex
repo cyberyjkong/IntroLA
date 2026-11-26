@@ -1,0 +1,30 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,x=1.1cm,y=1.1cm]
+
+\draw[->] (0,0) -- (5.8,0) node[below left,font=\scriptsize] {$x_1$};
+\draw[->] (0,0) -- (0,4.6) node[below right,font=\scriptsize] {$x_2$};
+
+% 主成分直线（过均值，斜率 0.6）
+\draw[red!45,densely dashed] (0.60,0.64) -- (5.20,3.40);
+\draw[->,red,line width=1.2pt] (2.40,1.72) -- (4.54,3.00) node[right,font=\scriptsize] {第一主成分};
+\draw[->,red,line width=1.0pt] (2.40,1.72) -- (1.94,2.49) node[above left,font=\scriptsize] {第二主成分};
+
+% 数据中心
+\fill[red] (2.40,1.72) circle (2.4pt);
+\node[red,font=\scriptsize,below right] at (2.45,1.62) {均值};
+
+% 散点
+\foreach \x/\y in {1.05/0.90, 1.70/1.03, 2.10/2.30, 2.75/1.90, 3.35/2.80, 3.95/2.60, 4.35/3.55, 2.95/3.55}
+  \fill[blue!80] (\x,\y) circle (2pt);
+
+\node[font=\scriptsize,align=center] at (2.95,-0.72)
+  {沿第一主成分方向的投影保留了最多的差异，垂直方向的差异被丢掉};
+
+\end{tikzpicture}
+\end{document}

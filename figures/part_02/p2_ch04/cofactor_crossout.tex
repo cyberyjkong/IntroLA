@@ -1,0 +1,25 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% A=[[0, 2, 0], [1, 3, 4], [0, 5, 6]]; M12=6, C12=-6, determinant=-12.
+\fill[orange!20] (-.36,-.33) rectangle (2.35,.33);\fill[orange!20] (.62,-2.35) rectangle (1.36,.33);
+\node[] at (0,0) {$0$};
+\node[text=orange!75!black] at (1,0) {$2$};
+\node[] at (2,0) {$0$};
+\node[] at (0,-1) {$1$};
+\node[] at (1,-1) {$3$};
+\node[] at (2,-1) {$4$};
+\node[] at (0,-2) {$0$};
+\node[] at (1,-2) {$5$};
+\node[] at (2,-2) {$6$};
+\draw[->,purple] (2.65,-1) -- (4.1,-1);
+\node[panel,fill=blue!8,draw=blue!65] at (5.55,-1) {$M_{12}=\left|\begin{smallmatrix}1&4\\0&6\end{smallmatrix}\right|=6$};
+\draw[->,purple] (7.03,-1) -- (8.3,-1);
+\node[panel,fill=orange!8,draw=orange!65] at (9.5,-1) {$C_{12}=-6$\\$2C_{12}=-12$};
+
+\end{tikzpicture}
+\end{document}

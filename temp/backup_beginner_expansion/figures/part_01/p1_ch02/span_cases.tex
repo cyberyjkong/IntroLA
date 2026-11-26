@@ -1,0 +1,44 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=0.9cm,y=0.9cm,>=stealth,line width=0.8pt,font=\small]
+
+% ============ (a) 两个方向不同：张成整个平面 ============
+\begin{scope}
+  \fill[blue!7] (-0.4,-0.4) rectangle (4.2,3.9);
+  \draw[->] (-0.4,0) -- (4.3,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.0) node[below right] {$x_2$};
+  \draw[->,blue,line width=1.1pt] (0,0) -- (3,1) node[below right,font=\scriptsize] {$\vv{u}$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (1,2.4) node[right,font=\scriptsize] {$\vv{v}$};
+  \node[below,font=\small] at (1.9,-0.95) {(a) 张成整个平面};
+\end{scope}
+
+% ============ (b) 两个方向相同：张成一条直线 ============
+\begin{scope}[shift={(6.4,0)}]
+  \draw[->] (-0.4,0) -- (4.3,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.0) node[below right] {$x_2$};
+  \draw[blue!25,line width=8pt] (-0.4,-0.2) -- (4.2,2.1);
+  \draw[->,blue,line width=1.1pt] (0,0) -- (2,1) node[below right,font=\scriptsize] {$\vv{u}$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (4,2) node[below right,font=\scriptsize] {$\vv{v}=2\vv{u}$};
+  \node[below,font=\small] at (1.9,-0.95) {(b) 只张成一条直线};
+\end{scope}
+
+% ============ (c) 三个向量，其中一个是前两个的组合 ============
+\begin{scope}[shift={(12.8,0)}]
+  \fill[blue!7] (-0.4,-0.4) rectangle (4.2,3.9);
+  \draw[->] (-0.4,0) -- (4.3,0) node[below left] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,4.0) node[below right] {$x_2$};
+  \draw[->,blue,line width=1.1pt] (0,0) -- (2,0) node[below,font=\scriptsize] {$\vv{u}$};
+  \draw[->,red,line width=1.1pt] (0,0) -- (0,2) node[left,font=\scriptsize] {$\vv{v}$};
+  \draw[->,orange,line width=1.1pt] (0,0) -- (2,2) node[right,font=\scriptsize] {$\vv{w}$};
+  \draw[dashed,darkgray] (2,0) -- (2,2);
+  \draw[dashed,darkgray] (0,2) -- (2,2);
+  \node[below,font=\small] at (1.9,-0.95) {(c) 第三个向量不扩大张成};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

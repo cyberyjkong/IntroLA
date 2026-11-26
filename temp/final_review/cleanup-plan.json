@@ -1,0 +1,918 @@
+{
+  "before": 200,
+  "protected": [
+    {
+      "relative": "front_cover/cover.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/front_cover.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch01/elimination_geometry.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch01/three_cases.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch02/span_cases.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch02/two_readings.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch02/vector_add.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch03/dep_geometry.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch03/solution_structure.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch04/compose.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch04/grid_mapping.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch04/lin_trans.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch05/inverse_action.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_01/p1_ch05/lu_structure.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_01/p1_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch01/intersection_sum.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch01/subspace.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch01/subspace_lattice.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch01/two_bases.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch02/rank_nullity.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch03/operator_diagram.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch03/same_operator_two_bases.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch04/det_area.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch04/det_three_ops.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch05/eigen_directions.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_02/p2_ch05/phase_portraits.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_02/p2_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch01/gram_schmidt.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch01/ortho_projection.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch01.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch02/least_squares.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch02/line_fit.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch02/rank_deficient_ls.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch02.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch03/spectral_decomposition.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch03/symmetric_axes.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch03.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch04/conic_level_sets.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch04/contract_vs_similar.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch04.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch05/singular_spectrum.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch05/svd_geometry.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch05.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch06/fully_connected.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch06.tex"
+      ]
+    },
+    {
+      "relative": "part_03/p3_ch06/pca_projection.pdf",
+      "reason": [
+        "当次 main.fls",
+        "静态引用 chapters/part_03/p3_ch06.tex"
+      ]
+    }
+  ],
+  "delete": [
+    {
+      "relative": "part_01/p1_ch01/mlp_with_activation.pdf",
+      "sha256": "e5a7b328aff84f362cf9e9dd9774c394c8324caa79dc0258b704f85ed35a637d"
+    },
+    {
+      "relative": "part_01/p1_ch01/mlp_without_activation.pdf",
+      "sha256": "21adddb96ec09251b9da2d2f63118253126fa9531f819d731bba40f8b4f3c275"
+    },
+    {
+      "relative": "part_01/p1_ch01/neuron.pdf",
+      "sha256": "bc07b9008f5934736a693c419f55482c6ca3e18f75bf4fd8e998ed178310e273"
+    },
+    {
+      "relative": "part_01/p1_ch01/perceptron_boundary.pdf",
+      "sha256": "880217ff5c6d389633c43761882e0b50b0b3fbd21e62ee8b8a8823dbb192a0ad"
+    },
+    {
+      "relative": "part_01/p1_ch01/xor_problem.pdf",
+      "sha256": "8a992874016aafb6ffd257c9a22df07e141839799c58b14aaf3589ab86711470"
+    },
+    {
+      "relative": "part_01/p1_ch02/complex_function_2d.pdf",
+      "sha256": "f9a63a4677accd15a7987018a34f669c3305b416ff31b155999186c41c97f36e"
+    },
+    {
+      "relative": "part_01/p1_ch02/complex_function_3d.pdf",
+      "sha256": "2f5bcf44e8586923548abdeeb2f3cd9038666711f230dc5526753a235af17394"
+    },
+    {
+      "relative": "part_01/p1_ch02/computational_graph.pdf",
+      "sha256": "eadffef2a66724cf565d4dc5e22be88613af347c7f017ac0a050ff46c22443d2"
+    },
+    {
+      "relative": "part_01/p1_ch02/forward_back_propagation.pdf",
+      "sha256": "4cc66fe139c28393cc6a658e426daccbe72ea373faa843c972ef144b04b86d31"
+    },
+    {
+      "relative": "part_01/p1_ch02/loss_function.pdf",
+      "sha256": "2a750623f80acee47bc879e7db319e346d0738ceb78b5bb8b290bd7f85583356"
+    },
+    {
+      "relative": "part_01/p1_ch02/mlp.pdf",
+      "sha256": "a018df73f9180cb788ecfd67af8fcd0d2be851cb92ef701968cae972f8279927"
+    },
+    {
+      "relative": "part_01/p1_ch02/mlp_step_function.pdf",
+      "sha256": "f235d34c2d0ec6418d50c7693f5ad7c2881a1bfc72ef6f6a8bfec51ad7479481"
+    },
+    {
+      "relative": "part_01/p1_ch02/relu_approx_2d.pdf",
+      "sha256": "f336b9769d4fedd700d61c06f489116f683ceb71a4ee1623af7b8f4bd2b5bcd9"
+    },
+    {
+      "relative": "part_01/p1_ch02/relu_approx_3d.pdf",
+      "sha256": "673ea1d59916d6b36d2aa2b8c0c770e3b0d1e3908180a431d45f61ac36362818"
+    },
+    {
+      "relative": "part_01/p1_ch02/sigmoid.pdf",
+      "sha256": "2cb608c8fbf87430926a24fe8ce4f92cb306c3da847501ff48b997208d5194b5"
+    },
+    {
+      "relative": "part_01/p1_ch02/sigmoid_approx_2d.pdf",
+      "sha256": "d5b9b14082efcd847205f9b7a848c6dbf5358483d71aeb5ac4ecbc12d7f5b126"
+    },
+    {
+      "relative": "part_01/p1_ch02/sigmoid_approx_3d.pdf",
+      "sha256": "0bf87ecf0963bfc4d8028912e93fae98f2956a05f0a82e98ee669f55945ad2f4"
+    },
+    {
+      "relative": "part_01/p1_ch02/step_function.pdf",
+      "sha256": "48b869321b494666615b0e2537a25ddcc988625f3f01effc0d880e244a77014d"
+    },
+    {
+      "relative": "part_01/p1_ch03/comparison_of_batching_strategies.pdf",
+      "sha256": "75cff3b7295051634ac5a0abd8f9b7e8958c41c4bfcd88f76cd64681197b8939"
+    },
+    {
+      "relative": "part_01/p1_ch03/convex_landscape.pdf",
+      "sha256": "c3ced9b35dd1fe16b17611aadc543ea4bd63819466d2d4f16972bbe9aaf127d2"
+    },
+    {
+      "relative": "part_01/p1_ch03/cosine.pdf",
+      "sha256": "b5a2ba27025ab7e2120a943aada453849ccc66503c1761ed926baa2460af66aa"
+    },
+    {
+      "relative": "part_01/p1_ch03/ill_conditioned.pdf",
+      "sha256": "19e620bf0411918980571de8c918274b860c2854eb676d5caefa80688c49a289"
+    },
+    {
+      "relative": "part_01/p1_ch03/ill_conditioned_curvature.pdf",
+      "sha256": "2aadbf0f907b9959c3bc72fa454dc8f314cabb4e76b3c9a4611392f5b67ca128"
+    },
+    {
+      "relative": "part_01/p1_ch03/ill_conditioned_sovled.pdf",
+      "sha256": "b24692fbebc7349a7969ecf5bbecbc9aa8d260e574cf8e0541be1d56264fd98e"
+    },
+    {
+      "relative": "part_01/p1_ch03/learning_rate_bad.pdf",
+      "sha256": "555cc8349aa15cbf744740c746c97593ea02de978e5e0d448d00b50b3123c697"
+    },
+    {
+      "relative": "part_01/p1_ch03/learning_rate_good.pdf",
+      "sha256": "8458b785356b63282d3a4061506428210f1b694edc81ea329524107e9bf22bd2"
+    },
+    {
+      "relative": "part_01/p1_ch03/nonconvex_landscape.pdf",
+      "sha256": "c18be041a5b4be276df34f54a946869fa57eb882fc713a0d62d7279542966134"
+    },
+    {
+      "relative": "part_01/p1_ch03/saddle_landscape.pdf",
+      "sha256": "5efc08d5e42b2beee4d3eb5fde5f7e8129209e74107a342a3d450ed414c13e50"
+    },
+    {
+      "relative": "part_01/p1_ch03/warmup.pdf",
+      "sha256": "9c5246b4ae968d090f431f6745f62965ad31a86b08897fbf97f44bbc0f932c04"
+    },
+    {
+      "relative": "part_01/p1_ch04/batch_normalization.pdf",
+      "sha256": "da3f082a95ebf6a46fb93566026cfae93070eb549d3e1ce9fa1fd1229f6fbea3"
+    },
+    {
+      "relative": "part_01/p1_ch04/dropout.pdf",
+      "sha256": "a9b66afae4169e8c743f5aa3286993d665c512a7e60969ed0cf19181b9354de4"
+    },
+    {
+      "relative": "part_01/p1_ch04/l1_l2.pdf",
+      "sha256": "a9e465905d236d5d95e0598017694dd5f0fd2e73dceba9bb6cec8592fd05baa4"
+    },
+    {
+      "relative": "part_01/p1_ch04/network.pdf",
+      "sha256": "c53d180b64e36a7d32e925f033f8e7a6d7e1bd006c8b031e8a59220eaa742c4d"
+    },
+    {
+      "relative": "part_01/p1_ch04/relu.pdf",
+      "sha256": "462b03055ba94fd2cc2e433145ba08ccc58564ffc1ac946ae20141b500dab1b3"
+    },
+    {
+      "relative": "part_01/p1_ch04/sigmoid_tanh.pdf",
+      "sha256": "8063676ec00b21bbd46293ee2214b8c3ad738ac2b99bb8b2724b9b6f663c4c80"
+    },
+    {
+      "relative": "part_01/p1_ch04/tanh.pdf",
+      "sha256": "72ba0ceca5e5a636e4cf228beaab37588b8d72c1327eadf639a59fb0ca12a25a"
+    },
+    {
+      "relative": "part_01/p1_ch04/underfit_overfit_loss.pdf",
+      "sha256": "5dac19822f164816d3c00718aa7dc29f3d5710c1a14a0113bac5fe869a9694ff"
+    },
+    {
+      "relative": "part_01/p1_ch04/underfit_overfit_plot.pdf",
+      "sha256": "4cbf0c31d2c2246ad050d5b6c74a14aa53d0a93965e98423e47b8d6903c4d0b5"
+    },
+    {
+      "relative": "part_01/p1_ch04/x.pdf",
+      "sha256": "3359fabb0d23c9656e29cc022937a041ba417714683d6c36dc117ee914d60e0c"
+    },
+    {
+      "relative": "part_02/p2_ch01/convolution.pdf",
+      "sha256": "8521a007b25786c1776c2067d7e4f493d8701d060ad4608e3ec5934ea76a438e"
+    },
+    {
+      "relative": "part_02/p2_ch01/fcn.pdf",
+      "sha256": "de89f94caaafc162c055cd016bf7d1b5075ead1a45b52393618bed9237011885"
+    },
+    {
+      "relative": "part_02/p2_ch01/flatten.pdf",
+      "sha256": "afd3fcad9d46ad0210108996ce05d7cbae36ade7e6a736b7b29222343657ea72"
+    },
+    {
+      "relative": "part_02/p2_ch01/full_convolution.pdf",
+      "sha256": "4f39c2346775f6f2d498de52057c65e6bf7248bc85b218a823ea2f242d205e37"
+    },
+    {
+      "relative": "part_02/p2_ch01/lenet.pdf",
+      "sha256": "2b99ac44aa37559f5dc0ab36af0b9f6b847ba5e9f6c5a1d21ac7efa9cea1f5c1"
+    },
+    {
+      "relative": "part_02/p2_ch01/mnist_7.pdf",
+      "sha256": "6bcc433b03d585a73e8e975e0373b4bf60d4e1fba5e85406e1d155e25a45e06c"
+    },
+    {
+      "relative": "part_02/p2_ch01/mnist_7_local.pdf",
+      "sha256": "472c3e3ba16d62ac2b1e7269609b710a65b225547bac4f956dd9c1bb6f319d88"
+    },
+    {
+      "relative": "part_02/p2_ch01/multi_channel_convolution.pdf",
+      "sha256": "4ad9ca5e09d9743fd79cfb01f5de5b651a0c3d6953cf24c026e875faefdbc5ec"
+    },
+    {
+      "relative": "part_02/p2_ch01/multi_channel_output.pdf",
+      "sha256": "e8d51947304cd7c1967df4d05495e7c3b301cdbfa22eecdbe25439e93f598c38"
+    },
+    {
+      "relative": "part_02/p2_ch01/padding.pdf",
+      "sha256": "9008133b0378f9e068a10553b04daede8b9e16a0b221d60cb4a7a4566ff69e97"
+    },
+    {
+      "relative": "part_02/p2_ch01/pooling.pdf",
+      "sha256": "f14c88645319ee2915de7268c3e55863ba8880b7d466c9a17a9ad3990a188f33"
+    },
+    {
+      "relative": "part_02/p2_ch01/pooling_comparison.pdf",
+      "sha256": "8f97e1c50b630e8979e2a2f415259dcc8c9baa1f0d07863ae4b0bc45f7129c4a"
+    },
+    {
+      "relative": "part_02/p2_ch01/translate.pdf",
+      "sha256": "2c96d2725de1b46a9d59f70ac158387d7925d496c0037983c1808e8537153672"
+    },
+    {
+      "relative": "part_02/p2_ch02/bp_convolution.pdf",
+      "sha256": "cec3e025da684f8e0a56f8e3fe663fdc46a331324f42a8cec9fbdcbb60944ff5"
+    },
+    {
+      "relative": "part_02/p2_ch02/bp_input.pdf",
+      "sha256": "676689e4cc7a0410177531c56d7628a09b3364006829d8c5c6c7c440b932525d"
+    },
+    {
+      "relative": "part_02/p2_ch02/bp_pooling.pdf",
+      "sha256": "9fcaf0b726fccb315977f0a741c7ffe1ecc050354e1ec9ffabfd53b5e3897a96"
+    },
+    {
+      "relative": "part_02/p2_ch02/cnn.pdf",
+      "sha256": "d114e176724653916b9fe2c1850b118b862a76e4e1b474d0a2e6ba6dd175b571"
+    },
+    {
+      "relative": "part_02/p2_ch02/simple_cnn_computation.pdf",
+      "sha256": "841fbaaf34c4aacba3ad6ebd75d72cfa0ec2747522754e3beac872860e5e7fb0"
+    },
+    {
+      "relative": "part_02/p2_ch02/translation_equivariance.pdf",
+      "sha256": "6c2418f70a7fd7baebdeb49fc6b5eac05ca71e73a55ffa74654be2de90b356a8"
+    },
+    {
+      "relative": "part_02/p2_ch03/11_convolution.pdf",
+      "sha256": "faba80e1aa0b4ab7f2b67a83b2be64954974b50b0f29834ea75a7250f273124d"
+    },
+    {
+      "relative": "part_02/p2_ch03/alexnet.pdf",
+      "sha256": "ef851255a39abe1dbb4b685d07a29a40a2422cf2ad0c988192f74d64083cf012"
+    },
+    {
+      "relative": "part_02/p2_ch03/alexnet_single.pdf",
+      "sha256": "e5f5a0d722796eef77c5f020f6d1758bb2ae449c81168a99c55ad314910f448b"
+    },
+    {
+      "relative": "part_02/p2_ch03/alexnet_single_gpu.pdf",
+      "sha256": "0fb7fffdd6b6fa80143def152542332feefd3acd46c33da284340fd67ca51a5c"
+    },
+    {
+      "relative": "part_02/p2_ch03/googlenet.pdf",
+      "sha256": "423021fbf4c9a446021b1c5a572568f04bc04c11b1fff68ff925bd553e760e91"
+    },
+    {
+      "relative": "part_02/p2_ch03/inception.pdf",
+      "sha256": "3d3930bc724537d7bbe6ed56b0ea84bb2db1ac0d87e5d1fa99885da4314e59e8"
+    },
+    {
+      "relative": "part_02/p2_ch03/inception_module.pdf",
+      "sha256": "4402f75e79a39f3b7e62f1723118ec0d477fd87e8c50660c6adf07f61bef0ba2"
+    },
+    {
+      "relative": "part_02/p2_ch03/vgg_receptive_field.pdf",
+      "sha256": "81b31d9645849456a0763445692116bbbf4e1075caf5d5e9db2eb2715fe13bfd"
+    },
+    {
+      "relative": "part_02/p2_ch03/vggnet.pdf",
+      "sha256": "81a8fb14034ba99a808b9c2b03c99dc24eb2c8c216faa57450a885ef54f282eb"
+    },
+    {
+      "relative": "part_02/p2_ch04/add_concat.pdf",
+      "sha256": "444f5dc28827b0bead3ab7ee66922e51dff8b4766cace269b2ed10c154350330"
+    },
+    {
+      "relative": "part_02/p2_ch04/degradation.pdf",
+      "sha256": "3c51c97dc40132f6d1abe4660a17bee2b4f59fb697d12034440c3ba47d03ee71"
+    },
+    {
+      "relative": "part_02/p2_ch04/dense.pdf",
+      "sha256": "422342ef13104ca1d170f985e4329739c53ac97f7feddb7ae295bd700365cd60"
+    },
+    {
+      "relative": "part_02/p2_ch04/dense_block.pdf",
+      "sha256": "24425cdd9fef2e67ffcaa7bc1b3b97b9a1d8117c81848130a2381e778ac7a394"
+    },
+    {
+      "relative": "part_02/p2_ch04/residual.pdf",
+      "sha256": "41755c02a3c881fc40ef2ec6d0dd791f5fbf1bd6ac2cf437fcd33c10db4168d7"
+    },
+    {
+      "relative": "part_02/p2_ch04/residual_basic.pdf",
+      "sha256": "73fd6b99e58c3a72e083d73b14574a69a91a0d3275bb4ebd6ae2861c32c32548"
+    },
+    {
+      "relative": "part_02/p2_ch04/residual_block.pdf",
+      "sha256": "e05f60eac7b9f87708d8d0c259e14e205c08c305663fb024500fff8e1f6fffac"
+    },
+    {
+      "relative": "part_02/p2_ch04/residual_bottleneck.pdf",
+      "sha256": "8be76778e886f8c6eec5ce6dd14f2b2afde1f7a4b00bf6e5cd830c5a8995a3fa"
+    },
+    {
+      "relative": "part_02/p2_ch04/resnet.pdf",
+      "sha256": "1d0f0fdb9aea28925bd72023bf250e955e87a744667964fc91200d19f87d4594"
+    },
+    {
+      "relative": "part_02/p2_ch05/channel.pdf",
+      "sha256": "9fd6085a54b1cb53eb08bf53ac1b5ce1c319edcae17cbc4a93301b97e2273a28"
+    },
+    {
+      "relative": "part_02/p2_ch05/compound_scaling.pdf",
+      "sha256": "a559111166e7f16fae9ffb78bd2fc44293c547081f398297007bf1c5216ed079"
+    },
+    {
+      "relative": "part_02/p2_ch05/convolution.pdf",
+      "sha256": "27ce1e2ad57ef3dd6026275465c6d56a833a2d8b8ceb278f098093be7960e051"
+    },
+    {
+      "relative": "part_02/p2_ch05/depthwise.pdf",
+      "sha256": "323343b275ed7e184ceaf70835d6e15e0d0d5760be4fb09a9dc2f0e5179ff440"
+    },
+    {
+      "relative": "part_02/p2_ch05/depthwise_separable.pdf",
+      "sha256": "54f40994bc1c02132dc057294bb8c9619fe3958c7976301e93e1383018fab4c9"
+    },
+    {
+      "relative": "part_02/p2_ch05/dilated.pdf",
+      "sha256": "a2eb383cf56ed3cff92252fa5122d7879f4a7a42ba36e5e6462c9090cffa2e6a"
+    },
+    {
+      "relative": "part_02/p2_ch05/dilated_example.pdf",
+      "sha256": "aebeece10bd21941476c96ba72070ec6bee3143835f6c1018b6fdf02dc15f4d3"
+    },
+    {
+      "relative": "part_02/p2_ch05/efficientnet_b0.pdf",
+      "sha256": "744b9b40fc93c616874a1ce4b2f75ea44767c242d3b096a4be46e85f9b7d83f0"
+    },
+    {
+      "relative": "part_02/p2_ch05/group.pdf",
+      "sha256": "76f625f110474e31e2e2a7e0df223ee56ca3e1d433f0aa720838004e905d563e"
+    },
+    {
+      "relative": "part_02/p2_ch05/mbconv1.pdf",
+      "sha256": "36171a2b11c41524822f20a4cd372d56dae7126f130fe13b917f4e28c797c5d4"
+    },
+    {
+      "relative": "part_02/p2_ch05/mbconv2.pdf",
+      "sha256": "4b1d6e1c6a1a29e4291910c15a0f621c09c502f17db625540bca2ca8790e4a81"
+    },
+    {
+      "relative": "part_02/p2_ch05/mobilenet.pdf",
+      "sha256": "be3d6096f48bb0bf33137dddd91774f0184df36ba31e64f3c94dd166f355f7c7"
+    },
+    {
+      "relative": "part_02/p2_ch05/pointwise.pdf",
+      "sha256": "04971e969d54a3c2e0f477bf66f7b5c42d6077c05291e7a7df418cf6d4550f80"
+    },
+    {
+      "relative": "part_02/p2_ch05/receptive_field.pdf",
+      "sha256": "5eedf25ee754b050dcd3f98c3d594f42958cb0e91c909174711b995c9d4b252b"
+    },
+    {
+      "relative": "part_02/p2_ch05/se.pdf",
+      "sha256": "05cd41ea70a6746769d8438f4262867dc2c810476ba321917d4525035da6d898"
+    },
+    {
+      "relative": "part_02/p2_ch06/aspp.pdf",
+      "sha256": "f41849248e686dee0b47fc63c257cfe9ed0e37f60bb2cd4af52a6ad90ec583b4"
+    },
+    {
+      "relative": "part_02/p2_ch06/cnn_for_classification.pdf",
+      "sha256": "9c06f008f3502108cdf6ff619f5a2c841eac3d8ed187b8335ab943987d8b8ea6"
+    },
+    {
+      "relative": "part_02/p2_ch06/conv_pool.pdf",
+      "sha256": "2b6b676a973210b45cad57172c6a5f1394326660d5563268741e687aa5f5848e"
+    },
+    {
+      "relative": "part_02/p2_ch06/conv_pool_transpose.pdf",
+      "sha256": "0ec64e1b086b794f232e7f8d4e9e5a9f0b23bcd9c2daa2e9c8ccd7c381a71918"
+    },
+    {
+      "relative": "part_02/p2_ch06/deeplab.pdf",
+      "sha256": "e4c54a5d771bdb992d3441c59386dae102329194ff2fa6f254141c0e4cb64d0e"
+    },
+    {
+      "relative": "part_02/p2_ch06/full_convolution_network.pdf",
+      "sha256": "ad6a2116c82a4e7df43c13cf54df1b79fb0c889d58191bec7973d6bec28effb1"
+    },
+    {
+      "relative": "part_02/p2_ch06/segment.pdf",
+      "sha256": "bd75f35b7b560535555f2c6780d7777203824bef4ecfcc99f20acd31b5591ddc"
+    },
+    {
+      "relative": "part_02/p2_ch06/transpose_convolution.pdf",
+      "sha256": "b8bc74c38c1244884d6aff776a382fff25535b55efd3cd5f425ffc8c4cc457b8"
+    },
+    {
+      "relative": "part_02/p2_ch06/unet.pdf",
+      "sha256": "c25ce48bbc5db8546d31db48fbcac024fa2f5a8ba5f7620671ce6837434da19e"
+    },
+    {
+      "relative": "part_03/p3_ch01/cbow.pdf",
+      "sha256": "8e04ba9ab8e5594caabf94d0e5fb060d26db41d19252443526aecb9fec2f33dd"
+    },
+    {
+      "relative": "part_03/p3_ch01/cosine_similarity.pdf",
+      "sha256": "a274a22fdf59930a8d56a1eb0c87a1f46066c52f0575080953b9210a260ae661"
+    },
+    {
+      "relative": "part_03/p3_ch01/dense_embedding.pdf",
+      "sha256": "55ee58d8370ade62c1090cea8fb877641dbcba296cbd932fd467a125ef6f1045"
+    },
+    {
+      "relative": "part_03/p3_ch01/negative_sampling.pdf",
+      "sha256": "8e128c25921709cbe350fe4fa9dd7e57f2d22822a7cdf363491d806149da06aa"
+    },
+    {
+      "relative": "part_03/p3_ch01/skip_gram.pdf",
+      "sha256": "222688233266b3fcafd1a4b2c4d3f65ddcfd42829a867e9609106987e06689e0"
+    },
+    {
+      "relative": "part_03/p3_ch01/word2vec.pdf",
+      "sha256": "806795780a1f6fab828fad7a55609ffc57d0044ab94e2f26f705a4d6d40b1000"
+    },
+    {
+      "relative": "part_03/p3_ch01/word2vec_analogy.pdf",
+      "sha256": "e12b0a5fa65a7f0f252aff9083a2964baad71941b05c46c2bcae09cd4c5590b7"
+    },
+    {
+      "relative": "part_03/p3_ch02/activation_comparison.pdf",
+      "sha256": "592d6dc1108f605a8c5822dea8899411eef2a06749a6fc1304325575534ea69c"
+    },
+    {
+      "relative": "part_03/p3_ch02/encoder_decoder_architecture.pdf",
+      "sha256": "14232a9d2e61b4a2fbe76c75e13ac44b3c03108c0e5ca4379439d95407870077"
+    },
+    {
+      "relative": "part_03/p3_ch02/gradient_magnitude.pdf",
+      "sha256": "c617c0d6b8652bf7f90d92cdc51ec2edc1cfc724f971528fba5b520eecfb49e3"
+    },
+    {
+      "relative": "part_03/p3_ch02/limitation_cnn.pdf",
+      "sha256": "837372d10b9713c4c0a4bf77e0e4de4a5917df62e44b13e7b40bd2dcb14d0af0"
+    },
+    {
+      "relative": "part_03/p3_ch02/limitation_fcn.pdf",
+      "sha256": "efe877d9c6a7e0a5ac67508d8197ba3468731d665d38ce90bc5b1fc0d8469cf5"
+    },
+    {
+      "relative": "part_03/p3_ch02/long_term_dependency.pdf",
+      "sha256": "16d3ccb4ee411988c1b1cf47fc578ab7e4410946195502b16f09b04f7ff6708e"
+    },
+    {
+      "relative": "part_03/p3_ch02/many_to_many.pdf",
+      "sha256": "f0d4fc4dcf5ebfdaccac4464d2b6a189409a0dbdc3d9aa2837c1cddd454ba156"
+    },
+    {
+      "relative": "part_03/p3_ch02/param_sharing.pdf",
+      "sha256": "285b9097e72c3e06be95a32fdaac3e4a9b23a150e45e1ef65a18e4232ac3452a"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_activation.pdf",
+      "sha256": "d4eb2506e9949f864444c71522d36ded9fdf10f63712a23b1c44e310af944db7"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_architecture.pdf",
+      "sha256": "cd9fd7220ff361808cec88a05f41b88f903ecdef2bd72fefffc7c027979aedc6"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_cell.pdf",
+      "sha256": "7e9c09dd18fa0119e7791a955efa428cb4249914e9438b941f39eca5288fdc5c"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_computation.pdf",
+      "sha256": "924a24c29f8d6d6362cc77e72119d9caa307815f75e255a26f23e18d9f6744c4"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_fold.pdf",
+      "sha256": "c9918c2e0e0e3403222c649ac05cabecaab2281f2ac0749606bd78acae2987b2"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_forward.pdf",
+      "sha256": "ebaab98bddacc15dec4419dd106954f8736942ae267cf45c505a59bd0e93c6c4"
+    },
+    {
+      "relative": "part_03/p3_ch02/rnn_io.pdf",
+      "sha256": "89edcbf956d53d3fd583a887ae201a4f82ce7e4fd04f4365077259bb6b44df7e"
+    },
+    {
+      "relative": "part_03/p3_ch03/cell_update.pdf",
+      "sha256": "2e211fe8bb4255e875b3782a239bdc56a02bcd72f618dbaea25756d5460450f5"
+    },
+    {
+      "relative": "part_03/p3_ch03/gate_addition.pdf",
+      "sha256": "db58261372217c672e385a0cd4e6306e66c85e214a60319bf772a6ac7674a252"
+    },
+    {
+      "relative": "part_03/p3_ch03/gate_and_rnn.pdf",
+      "sha256": "275f1579856880eb5c2238c35280a599c5beb3084ffd66293b4aff7669f76957"
+    },
+    {
+      "relative": "part_03/p3_ch03/gate_mechanism.pdf",
+      "sha256": "699d5898db06bad2e9b83cb7cddb417b09fabaf6ad3c3e7b22c8d3813ad07b28"
+    },
+    {
+      "relative": "part_03/p3_ch03/gru_cell.pdf",
+      "sha256": "2a32b4c209ada4ca449d10e0536cd519b861bd0c2194f77dea692a56c81a81dc"
+    },
+    {
+      "relative": "part_03/p3_ch03/gru_cell_v1.pdf",
+      "sha256": "295e41483c1c1e95822efa9ac21392c951d94da93e7da4a2b149280b5cdbc5c2"
+    },
+    {
+      "relative": "part_03/p3_ch03/gru_cell_v2.pdf",
+      "sha256": "c4df74e023d548c56cd71d300660c49309b08091a1afe31842dd229407d82017"
+    },
+    {
+      "relative": "part_03/p3_ch03/gru_cell_version.pdf",
+      "sha256": "0f8335573bacb5ca377cf15bfe55b8cef09ab0527cf9cae2171e70813e3e8132"
+    },
+    {
+      "relative": "part_03/p3_ch03/lstm_blackbox.pdf",
+      "sha256": "7aa3380aa91bc4d9ce6004135e6c238b533fdaf84aba282bd44162326fe66230"
+    },
+    {
+      "relative": "part_03/p3_ch03/lstm_cell.pdf",
+      "sha256": "bf69bc469af0c90e5b44ecd30badc39ba5d7a4312731ec45b266086de6382e7e"
+    },
+    {
+      "relative": "part_03/p3_ch03/lstm_cell_overview.pdf",
+      "sha256": "f7d7e7ca1187569b507ae2b13e9afae6818bd171fa97bbf483b7fac728332454"
+    },
+    {
+      "relative": "part_03/p3_ch03/lstm_vs_rnn.pdf",
+      "sha256": "2e73d76a3e6e144f2f91975deef9d43ae5a28f546c00740be382a6da2de4e29c"
+    },
+    {
+      "relative": "part_03/p3_ch04/encoder_decoder.pdf",
+      "sha256": "361e9fbc4a03cad94b9da1dc7b9893ed1a0584490c32576e6596ef59e710a5f5"
+    },
+    {
+      "relative": "part_03/p3_ch04/rnn_structures.pdf",
+      "sha256": "4e1c7a336050f5b1b0bed83f8220d9c1f936822c2af8eba5fc198ab0bb1f37e8"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_bottleneck.pdf",
+      "sha256": "7878abf22c3f799390a8453597300a08616a4af52e5f2d7ce3a216a81f98ea4b"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_context.pdf",
+      "sha256": "190ddafbbad4e6921bcb07b581d50f0cddb7f50807a96fae89fbeaa0f35a6036"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_decoder.pdf",
+      "sha256": "ef9db36786a62b058e5b798228a0357e06135185e506d3dada903afb8a670776"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_encoder.pdf",
+      "sha256": "ae3f0aee5a53128efd0b8a688a0bb1f3df7264d606f732cc6679a6f40ed775af"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_full.pdf",
+      "sha256": "93f8f2c5a9192e8889b9c3935d5a2eb8fa11f1ceb36495c0c0f2d0c0c3c3c0d0"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_teacher_forcing.pdf",
+      "sha256": "c31ab12da49576b309cd8433532ccb042bde155d4b37d5c7861cf9fe36fd7597"
+    },
+    {
+      "relative": "part_03/p3_ch04/seq2seq_train_infer.pdf",
+      "sha256": "35c24b387fdc7ceb061fbfe000e795470d21727c4ed1f2202e776905bcdd2364"
+    },
+    {
+      "relative": "part_03/p3_ch04/translation_mission.pdf",
+      "sha256": "1f235f42aba67003fa1dde98bcbaab5fc29a7af48d7a80dd2e79fa2e90a20d43"
+    },
+    {
+      "relative": "part_03/p3_ch05/additive_attention.pdf",
+      "sha256": "f80b7fb21282649e31784a15e2ab51c869644d6dc2402120521dbd2d8e312672"
+    },
+    {
+      "relative": "part_03/p3_ch05/additive_dot_product.pdf",
+      "sha256": "bf1a6b29df7eba5680139c529dbd3c060793c1c8ee5adfb7d71469f7546bb9ad"
+    },
+    {
+      "relative": "part_03/p3_ch05/attention_decoder.pdf",
+      "sha256": "c1653096ede592f283e02c739006a7e4f3ba0f8e2f650d54be8814effe871a68"
+    },
+    {
+      "relative": "part_03/p3_ch05/attention_encoder_decoder.pdf",
+      "sha256": "543d40945b14f0c88dc22389d53fc57d636a6c742ca3a0a4a0dc62d0a5d4537d"
+    },
+    {
+      "relative": "part_03/p3_ch05/attention_matrix.pdf",
+      "sha256": "554bbf5313ee34ec72a03965ac60574b33dea8e212b7bf34a4603e8f3f1e4df3"
+    },
+    {
+      "relative": "part_03/p3_ch05/attention_score.pdf",
+      "sha256": "466eacf6c815edb62d2945d38197395969cc9cdef52150971b74bf3d480cb64e"
+    },
+    {
+      "relative": "part_03/p3_ch05/attention_seq2seq_decoder.pdf",
+      "sha256": "1fe9c369cd418c1e6eb2c94c690e2109ad2dc41e440e4804bb6c4ef22d838dbf"
+    },
+    {
+      "relative": "part_03/p3_ch05/coreference_problem.pdf",
+      "sha256": "7f3ba612a8dfbbe3f503a78aa9b3a608160d53b973c852aa077f1ac4710a1599"
+    },
+    {
+      "relative": "part_03/p3_ch05/decoder_comparison.pdf",
+      "sha256": "d54546763e6cbc58c3afabf7e95d83ea12d9abd6816d1cbe3f4d4bdbf706a423"
+    },
+    {
+      "relative": "part_03/p3_ch05/dot_product_attention.pdf",
+      "sha256": "8486ea88202dc83532833c88349a607a0f7146d39e7f8f6dceaffde4d593850e"
+    },
+    {
+      "relative": "part_03/p3_ch05/self_attention.pdf",
+      "sha256": "0a23d89592c1732140c2da8e593edee17360ca94cd26c2ec1eddf5f821c7ca93"
+    },
+    {
+      "relative": "part_03/p3_ch06/feed_forward.pdf",
+      "sha256": "ea45fd875f77b93f08ba5bc11dc44f987234d5f327ead2bc42f39c7a164198b7"
+    },
+    {
+      "relative": "part_03/p3_ch06/mha.pdf",
+      "sha256": "eafe23b4ab6c318a053d8ad0129064209b886405e3da27ccdf626bf0bd5c6ae6"
+    },
+    {
+      "relative": "part_03/p3_ch06/multi_head_attention.pdf",
+      "sha256": "6034e121ff85616c13594f2fb6e595d49ff1ba83ccd918918dcb5173f62febfe"
+    },
+    {
+      "relative": "part_03/p3_ch06/positional_encoding.pdf",
+      "sha256": "e3ab2b8ec41050e8a9cc8d25f229b4c27d342a24c02e5af2ec3ec92df5d3fd58"
+    },
+    {
+      "relative": "part_03/p3_ch06/scaled_dot_product.pdf",
+      "sha256": "375a5d351be2e0026b29bae86755d8f09c8400f43af0235b01b01139f2f45c2d"
+    },
+    {
+      "relative": "part_03/p3_ch06/transformer.pdf",
+      "sha256": "3cb9dd0e2d119a76bb55d42e6121d48396503a4df823b259f7d5793ea8066b3d"
+    },
+    {
+      "relative": "part_03/p3_ch06/transformer_seq2seq.pdf",
+      "sha256": "4502078931bf68d08f2139a9d69af8c37fb2a14000dbeda1bdce20dde4f7e105"
+    },
+    {
+      "relative": "part_03/p3_ch07/masked_attention.pdf",
+      "sha256": "7508cd9211311ef0df8904d155bab4e287fdec1e58ea128cc65ea136a5a4bbf7"
+    }
+  ]
+}

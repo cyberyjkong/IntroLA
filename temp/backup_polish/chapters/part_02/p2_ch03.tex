@@ -1,0 +1,252 @@
+% !TEX root = ../../main.tex
+
+\chapter{坐标变换与线性映射的矩阵表示}
+
+第6章的\cref{fig:two_bases}画了同一个向量在两组基下的坐标：标准基下是$(2.8,1.8)$，另一组基下是$(1.2,0.8)$。向量本身没变，坐标变了。这个现象值得追问：两组坐标之间是否有一个固定的换算关系？如果有，它能不能写成一个矩阵？
+
+这个问题不只关系到坐标。第4章说过，矩阵是线性变换的"配方"，$A\vv{x}$给出变换后的向量。可是配方是相对于基写出来的：在标准基下$T$对应矩阵$A$，换一组基之后，同一个$T$会对应另一个矩阵。如果能找到这两个矩阵之间的关系，就能通过挑选基让矩阵变得尽可能简单——这正是第10章对角化的出发点。
+
+本章先把坐标换算讲清楚，再把第4章的线性变换推广到一般向量空间，最后给出同一个算子在两组基下矩阵的关系。
+
+\section{过渡矩阵}
+
+设$V$是$n$维向量空间，$\mathcal{B}=\{\vv{b}_1,\ldots,\vv{b}_n\}$与$\mathcal{C}=\{\vv{c}_1,\ldots,\vv{c}_n\}$是它的两组基。同一个向量$\vv{x}$在两族基下各有一组坐标：
+$$
+\vv{x}=\sum_{j=1}^{n}x_j\vv{b}_j=\sum_{i=1}^{n}y_i\vv{c}_i,
+$$
+其中$(x_1,\ldots,x_n)^{\mathsf{T}}=[\vv{x}]_{\mathcal{B}}$，$(y_1,\ldots,y_n)^{\mathsf{T}}=[\vv{x}]_{\mathcal{C}}$。两组坐标描述同一个对象，因而必定有确定的联系。
+
+把每个$\vv{b}_j$用$\mathcal{C}$表示。由于$\mathcal{C}$是基，这样的表示存在且唯一：
+$$
+\vv{b}_j=\sum_{i=1}^{n}p_{ij}\vv{c}_i,\qquad j=1,\ldots,n .
+$$
+把这$n$列系数并起来，得到矩阵
+$$
+P_{\mathcal{C}\leftarrow\mathcal{B}}=\Big(\,[\vv{b}_1]_{\mathcal{C}}\ \ [\vv{b}_2]_{\mathcal{C}}\ \cdots\ [\vv{b}_n]_{\mathcal{C}}\,\Big),
+$$
+称为从$\mathcal{B}$到$\mathcal{C}$的\textbf{过渡矩阵}。它的第$j$列就是$\vv{b}_j$在$\mathcal{C}$下的坐标。
+
+现在把$\vv{x}$的两种表示对接起来：
+$$
+\vv{x}=\sum_{j=1}^{n}x_j\vv{b}_j
+=\sum_{j=1}^{n}x_j\sum_{i=1}^{n}p_{ij}\vv{c}_i
+=\sum_{i=1}^{n}\Big(\sum_{j=1}^{n}p_{ij}x_j\Big)\vv{c}_i .
+$$
+右端括号中的量正是$P_{\mathcal{C}\leftarrow\mathcal{B}}[\vv{x}]_{\mathcal{B}}$的第$i$个分量。而左端$\vv{x}$在$\mathcal{C}$下的坐标唯一，故
+$$
+[\vv{x}]_{\mathcal{C}}=P_{\mathcal{C}\leftarrow\mathcal{B}}\,[\vv{x}]_{\mathcal{B}} .
+$$
+这就是坐标换算公式：新坐标等于过渡矩阵乘旧坐标。
+
+用第6章的例子验证。取$\mathcal{B}=\{\vv{b}_1,\vv{b}_2\}$，其中
+$$
+\vv{b}_1=\begin{pmatrix}2\\0.5\end{pmatrix},\qquad
+\vv{b}_2=\begin{pmatrix}0.5\\1.5\end{pmatrix},
+$$
+$\mathcal{C}$取标准基$\mathcal{E}$。此时$[\vv{b}_j]_{\mathcal{E}}$就是$\vv{b}_j$自身，所以
+$$
+P_{\mathcal{E}\leftarrow\mathcal{B}}=\begin{pmatrix}2&0.5\\0.5&1.5\end{pmatrix}.
+$$
+上一章算过$[\vv{w}]_{\mathcal{B}}=(1.2,0.8)^{\mathsf{T}}$，代入公式得
+$$
+[\vv{w}]_{\mathcal{E}}=\begin{pmatrix}2&0.5\\0.5&1.5\end{pmatrix}\begin{pmatrix}1.2\\0.8\end{pmatrix}
+=\begin{pmatrix}2.4+0.4\\0.6+1.2\end{pmatrix}=\begin{pmatrix}2.8\\1.8\end{pmatrix},
+$$
+与分量一致。反方向的计算也不难：解$P[\vv{x}]_{\mathcal{B}}=[\vv{w}]_{\mathcal{E}}$即可，也就是第6章解过的那个方程组。
+
+\section{过渡矩阵可逆}
+
+过渡矩阵把一组坐标变成另一组坐标，这个操作应当可以撤销，所以它应当可逆。
+
+\begin{purpleBox}{过渡矩阵的性质}
+设$\mathcal{B},\mathcal{C}$都是$n$维空间$V$的基，则$P_{\mathcal{C}\leftarrow\mathcal{B}}$可逆，且
+$$
+(P_{\mathcal{C}\leftarrow\mathcal{B}})^{-1}=P_{\mathcal{B}\leftarrow\mathcal{C}} .
+$$
+\end{purpleBox}
+
+证明。$\mathcal{B}$与$\mathcal{C}$都是基，将其中一个用另一个表示，两个方向的过渡矩阵都存在。把两个换算公式串联：
+$$
+[\vv{x}]_{\mathcal{B}}=P_{\mathcal{B}\leftarrow\mathcal{C}}[\vv{x}]_{\mathcal{C}}
+=P_{\mathcal{B}\leftarrow\mathcal{C}}P_{\mathcal{C}\leftarrow\mathcal{B}}[\vv{x}]_{\mathcal{B}} .
+$$
+这个等式对每个$\vv{x}$成立，特别地取$\vv{x}=\vv{b}_j$，得
+$$
+P_{\mathcal{B}\leftarrow\mathcal{C}}P_{\mathcal{C}\leftarrow\mathcal{B}}\vv{e}_j=\vv{e}_j,
+\qquad j=1,\ldots,n .
+$$
+也就是说，两个过渡矩阵的乘积把每个标准向量都映到自身，因此乘积是单位矩阵。同理另一侧的乘积也是单位矩阵。故两者互为逆矩阵。
+
+这条性质说明"换基"是双向的、可逆的，也说明不同基之间没有优劣之分，只是描述方式不同。第6章强调过基不唯一，现在可以看到这种不唯一是"自由"的：任取一组可逆矩阵$P$，都可以用它造出一组新基（把标准基的坐标按$P$的列重新组合）。
+
+\section{线性映射}
+
+第4章讨论的线性变换都是$\R^n\to\R^m$的映射，形如$T(\vv{x})=A\vv{x}$。现在把定义域与目标域都换成一般的向量空间。
+
+\begin{purpleBox}{线性映射}
+设$V,W$是向量空间。映射$T:V\to W$若对任意$\vv{u},\vv{v}\in V$及任意标量$c$满足
+$$
+T(\vv{u}+\vv{v})=T(\vv{u})+T(\vv{v}),\qquad T(c\vv{u})=cT(\vv{u}),
+$$
+则称$T$为\textbf{线性映射}。当$W=V$时，也称$T$为$V$上的\textbf{线性算子}。
+\end{purpleBox}
+
+这两条正是第4章"保持加法与数乘"的原文，只是把$\R^n$换成了$V$。它们合起来等价于一条更紧凑的式子：
+$$
+T(c\vv{u}+d\vv{v})=cT(\vv{u})+dT(\vv{v}).
+$$
+由它可以立即推出$T(\vv{0})=\vv{0}$：取$c=0$即可。
+
+线性映射的例子远比矩阵乘法丰富。
+
+\textbf{求导。}在$P_2$上定义$D(f)=f'$，即把多项式映成它的导数。则$D(a_0+a_1t+a_2t^2)=a_1+2a_2t$。由求导的线性性质，$D$是线性映射。注意$D$把三次以下的多项式变成二次以下的，把二次的变成一次的：它降低了"次数"，也把常数多项式全部映成零。
+
+\textbf{积分。}在$P_2$上定义$I(f)=\int_0^t f(s)\,ds$。则$I(a_0+a_1t+a_2t^2)=a_0t+\frac{a_1}{2}t^2+\frac{a_2}{3}t^3$。这也是线性的，但它把$P_2$映到$P_3$中，定义域与目标域不同。
+
+\textbf{转置。}$T(A)=A^{\mathsf{T}}$把$M_{2\times3}$映到$M_{3\times2}$。由$(A+B)^{\mathsf{T}}=A^{\mathsf{T}}+B^{\mathsf{T}}$与$(cA)^{\mathsf{T}}=cA^{\mathsf{T}}$知它是线性的。
+
+\textbf{不是线性映射的例子。}$T(\vv{x})=\vv{x}+\vv{1}$（把所有分量加$1$）不是线性的，因为$T(\vv{0})=\vv{1}\neq\vv{0}$。这一点用一条公理就能否掉，不必再检查加法与数乘。另一个例子是$T(x_1,x_2)=(x_1^2,x_2)$，它满足齐次性却不满足可加性：$T((1,0)+(1,0))=T(2,0)=(4,0)$，而$T(1,0)+T(1,0)=(2,0)$。
+
+\section{核与像}
+
+线性映射把整个定义域送到目标域中，值得关注的是两块特殊的部分：被压成零的那些向量，以及所有可能被取到的值。
+
+\begin{purpleBox}{核与像}
+设$T:V\to W$是线性映射。称
+$$
+\ker T=\{\vv{x}\in V: T(\vv{x})=\vv{0}\},\qquad
+\operatorname{im}T=\{T(\vv{x}): \vv{x}\in V\}
+$$
+分别为$T$的\textbf{核}与\textbf{像}。核是$V$的子空间，像是$W$的子空间。
+\end{purpleBox}
+
+子空间的验证与第6章的零空间完全一样：若$\vv{u},\vv{v}\in\ker T$，则$T(\vv{u}+\vv{v})=T(\vv{u})+T(\vv{v})=\vv{0}$；若$\vv{y}_1=T(\vv{x}_1)$、$\vv{y}_2=T(\vv{x}_2)$都在像中，则$\vv{y}_1+\vv{y}_2=T(\vv{x}_1+\vv{x}_2)$也在像中。
+
+对矩阵给出的映射$T(\vv{x})=A\vv{x}$，核与像有现成的名字：
+$$
+\ker T=\Nul A,\qquad \operatorname{im}T=\Col A .
+$$
+第7章的秩—零度定理因此可以改写成
+$$
+\dim\ker T+\dim\operatorname{im}T=\dim V .
+$$
+这个形式比矩阵版本更一般，因为它不依赖坐标。证明的思路是把核的基扩充成整个$V$的基：设$\{\vv{u}_1,\ldots,\vv{u}_k\}$是$\ker T$的基，把它扩充为$V$的基
+$$
+\{\vv{u}_1,\ldots,\vv{u}_k,\vv{v}_1,\ldots,\vv{v}_m\},
+$$
+则$\dim V=k+m$。可以证明$\{T\vv{v}_1,\ldots,T\vv{v}_m\}$是$\operatorname{im}T$的基：它们张成像（任一$T\vv{x}$写成基的组合，其中核部分的像为零），并且线性无关（若有零组合，则$\sum c_j\vv{v}_j\in\ker T$，从而可由$\vv{u}_i$表示，但基的表示唯一，故所有$c_j=0$）。于是$\dim\operatorname{im}T=m$，等式成立。
+
+求导算子提供了一个直观的例子。在$P_3$上，$\ker D$由所有常数多项式组成，维数为$1$；$\operatorname{im}D=P_2$，维数为$3$；而$\dim P_3=4$，恰好是$1+3$。核的维数度量"信息损失了多少"，像的维数度量"还剩下多少"。
+
+\section{线性映射的矩阵}
+
+定义域与目标域都抽象之后，"矩阵"这个具体工具还能不能用？答案是能，只要各自选定一组基。原因在于第6章的一条性质：选定基之后，向量运算与数组运算完全对应。
+
+设$T:V\to W$线性，$\mathcal{B}=\{\vv{b}_1,\ldots,\vv{b}_n\}$是$V$的基，$\mathcal{C}=\{\vv{c}_1,\ldots,\vv{c}_m\}$是$W$的基。把每个基向量的像用$\mathcal{C}$表示：
+$$
+T(\vv{b}_j)=a_{1j}\vv{c}_1+a_{2j}\vv{c}_2+\cdots+a_{mj}\vv{c}_m,
+\qquad j=1,\ldots,n .
+$$
+以这些坐标为列，得到$m\times n$矩阵
+$$
+M_{\mathcal{C}\leftarrow\mathcal{B}}=\Big(\,[T(\vv{b}_1)]_{\mathcal{C}}\ \cdots\ [T(\vv{b}_n)]_{\mathcal{C}}\,\Big),
+$$
+称为$T$相对于这两组基的\textbf{矩阵表示}。
+
+\begin{purpleBox}{矩阵表示的作用}
+对任意$\vv{x}\in V$，
+$$
+[T(\vv{x})]_{\mathcal{C}}=M_{\mathcal{C}\leftarrow\mathcal{B}}[\vv{x}]_{\mathcal{B}} .
+$$
+\end{purpleBox}
+
+证明只需把$\vv{x}$按基展开，再用线性性：
+$$
+T(\vv{x})=T\Big(\sum_j x_j\vv{b}_j\Big)=\sum_j x_jT(\vv{b}_j)
+=\sum_j x_j\sum_i a_{ij}\vv{c}_i
+=\sum_i\Big(\sum_j a_{ij}x_j\Big)\vv{c}_i .
+$$
+最后一个括号正是矩阵乘向量的第$i$个分量。由于$\mathcal{C}$下的坐标唯一，等式成立。
+
+这个结论说明第4章的现象不是$\R^n$的特例，而是普遍规律：任何线性映射在选定基之后都等价于一个矩阵，而矩阵的列就是基向量像的坐标。第4章用标准基得到的矩阵$A$，只是这件事在$\mathcal{B}=\mathcal{C}=\{\vv{e}_1,\ldots,\vv{e}_n\}$时的特例。
+
+矩阵表示还是唯一的：若两个矩阵对所有$\vv{x}$都给出相同的$[T\vv{x}]_{\mathcal{C}}$，取$\vv{x}=\vv{b}_j$即知它们的第$j$列相同，故两矩阵相等。
+
+\section{同一个算子的不同矩阵}
+
+设$T:V\to V$是线性算子，$\mathcal{B}$与$\mathcal{B}'$是$V$的两组基。$T$相对于$\mathcal{B}$的矩阵记作$M$，相对于$\mathcal{B}'$的矩阵记作$M'$。同一个$T$竟然有两个矩阵，它们之间有什么关系？
+
+答案是$M'=P^{-1}MP$，其中$P=P_{\mathcal{B}\leftarrow\mathcal{B}'}$是从$\mathcal{B}'$到$\mathcal{B}$的过渡矩阵。这个结论可以直接从\cref{fig:operator_diagram}读出：从左上角的$V$出发，沿上边先做$T$再取$\mathcal{B}$坐标，与沿下边先取$\mathcal{B}'$坐标、再做$M'$、最后换回$\mathcal{B}$坐标，两条路径给出同一个结果。
+
+\begin{figure}[H]
+    \boxedimage[width=0.84\textwidth]{figures/part_02/p2_ch03/operator_diagram.pdf}
+    \caption{同一个线性算子的两种描述。上边是算子$T$本身，下边是它在基$\mathcal{B}$下的矩阵$M$。左右两条竖直箭头是坐标映射，它们把抽象的算子翻译成数组运算。}
+    \label{fig:operator_diagram}
+\end{figure}
+
+把推导写清楚。对任意$\vv{x}\in V$，
+$$
+[T\vv{x}]_{\mathcal{B}}=M[\vv{x}]_{\mathcal{B}},
+\qquad
+[T\vv{x}]_{\mathcal{B}'}=M'[\vv{x}]_{\mathcal{B}'}.
+$$
+而坐标换算给出$[\vv{x}]_{\mathcal{B}}=P[\vv{x}]_{\mathcal{B}'}$与$[T\vv{x}]_{\mathcal{B}}=P[T\vv{x}]_{\mathcal{B}'}$。把后一式代入第一式：
+$$
+P[T\vv{x}]_{\mathcal{B}'}=MP[\vv{x}]_{\mathcal{B}'}
+\ \Longrightarrow\
+[T\vv{x}]_{\mathcal{B}'}=P^{-1}MP[\vv{x}]_{\mathcal{B}'}.
+$$
+与第二式比较，由于对每个$\vv{x}$都成立，得
+$$
+M'=P^{-1}MP .
+$$
+
+\begin{purpleBox}{相似}
+若存在可逆矩阵$P$使$B=P^{-1}AP$，则称$A$与$B$\textbf{相似}，记作$A\sim B$。
+\end{purpleBox}
+
+于是上面的话可以说成：同一个线性算子在两组基下的矩阵相似。反过来，若$A\sim B$，则$B$可以看作$A$在另一组基下的矩阵——取$P$的列为新基在旧基下的坐标即可。
+
+相似是一种等价关系：$A\sim A$（取$P=I$）；若$A\sim B$则$B\sim A$（用$P^{-1}$）；若$A\sim B$、$B\sim C$，则$A\sim C$（用两个过渡矩阵的乘积）。因此矩阵可以按相似分类，同一类矩阵描述同一个算子的不同坐标版本。
+
+相似矩阵共享哪些性质？秩是最基本的一个。由$B=P^{-1}AP$与"乘以可逆矩阵不改变秩"，得$\rank B=\rank A$。可逆性也随之保持：$B^{-1}=P^{-1}A^{-1}P$，所以$A$可逆当且仅当$B$可逆。迹也保持不变，这需要一个小的计算：对任意两个$n$阶矩阵，
+$$
+\tr(XY)=\sum_{i=1}^{n}\sum_{k=1}^{n}x_{ik}y_{ki}
+=\sum_{k=1}^{n}\sum_{i=1}^{n}y_{ki}x_{ik}=\tr(YX),
+$$
+于是$\tr(P^{-1}AP)=\tr(P^{-1}(AP))=\tr((AP)P^{-1})=\tr(A)$。行列式同样不变，但它的定义要到下一章才给出，届时再补上这一条。
+
+看一个具体的例子。取
+$$
+A=\begin{pmatrix}3&1\\0&2\end{pmatrix},
+$$
+它表示$\R^2$上的一个线性算子$T(\vv{x})=A\vv{x}$。现在换一组基
+$$
+\vv{b}_1=\begin{pmatrix}1\\1\end{pmatrix},\qquad \vv{b}_2=\begin{pmatrix}1\\0\end{pmatrix},
+$$
+过渡矩阵（从$\mathcal{B}$到标准基）为$P=\begin{pmatrix}1&1\\1&0\end{pmatrix}$。直接算$T$在$\mathcal{B}$下的矩阵更直观：先算两个基向量的像
+$$
+A\vv{b}_1=\begin{pmatrix}4\\2\end{pmatrix}=2\vv{b}_1+2\vv{b}_2,
+\qquad
+A\vv{b}_2=\begin{pmatrix}3\\0\end{pmatrix}=0\cdot\vv{b}_1+3\vv{b}_2 .
+$$
+所以
+$$
+M'=\begin{pmatrix}2&0\\2&3\end{pmatrix}.
+$$
+用相似公式核对：$P^{-1}=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$，
+$$
+P^{-1}AP=\begin{pmatrix}0&1\\1&-1\end{pmatrix}\begin{pmatrix}4&3\\2&0\end{pmatrix}
+=\begin{pmatrix}2&0\\2&3\end{pmatrix},
+$$
+一致。两个矩阵的迹都是$5$，秩都是$2$，说明它们确实是同一个算子的两种写法。
+
+这个例子还露出一点线索：$M'$比$A$更接近对角形——右上角已经是$0$。如果基选得更好，能不能让非对角元素全部消失？这正是第10章要回答的问题。而在此之前，需要先有一种判断"矩阵是否把空间压扁"的简单办法，也就是下一章的行列式。
+
+\section{尚未解决的问题}
+
+本章把坐标与矩阵的关系理顺了：坐标随基变，矩阵随基变，变化的方式由一个可逆矩阵$P$控制，具体形式是$M'=P^{-1}MP$。这就把"选基"变成了一件可以计算的事。
+
+由此产生两个问题。一个是如何选。既然同一个算子的矩阵可以相似地变化，就应当存在某种"最简"的矩阵形式，使得算子的作用一目了然。上一节算出的$M'$已经是上三角矩阵，非零元素集中在一条对角线与一个下三角位置上，比原矩阵$A$容易读懂；若能把那个多余的$2$也消掉，算子就退化成了沿两个方向的独立伸缩。第10章会证明，只要特征向量足够多，就能把矩阵化成对角形，而对角线上的数恰好是算子在各特征方向上的伸缩倍数。
+
+另一个是如何判断。相似变换不改变秩，但秩只是一个很粗的信息。两个秩相同的矩阵未必相似，所以需要更细的不变量。下一章的行列式会提供第一个这样的不变量：它不仅说明矩阵是否可逆，还给出变换对"体积"的缩放比例，而这个比例在相似变换下保持不变。行列式还有一层意义：它把第5章"可逆"的六个等价条件中的最后一个缺口补上，使可逆性可以由元素直接算出。

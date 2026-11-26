@@ -1,0 +1,23 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% P=[[1, 1], [0, 1]], A=[[2, 0], [0, 1]], basis matrix of operator [[2.0, 1.0], [0.0, 1.0]].
+\node[panel,fill=blue!8,draw=blue!65] at (0,0) {斜基输入\\$(2,1)$};
+\node[panel,fill=blue!8,draw=blue!65] at (4.8,0) {斜基输出\\$(5,1)$};
+\node[panel,fill=purple!8,draw=purple!65] at (0,-2) {标准输入\\$(3,1)$};
+\node[panel,fill=purple!8,draw=purple!65] at (4.8,-2) {标准输出\\$(6,1)$};
+\draw[->,blue] (0.85,0) -- (3.94,0);
+\draw[->,purple] (0.88,-2) -- (3.92,-2);
+\draw[->,orange!80!black] (0,-0.55) -- (0,-1.45);
+\draw[->,orange!80!black] (4.8,-1.45) -- (4.8,-0.55);
+\node[] at (2.4,0.3) {$P^{-1}AP$};
+\node[] at (2.4,-1.68) {$A$};
+\node[] at (0.37,-1) {$P$};
+\node[] at (5.3,-1) {$P^{-1}$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,261 @@
+% !TEX root = ../../main.tex
+
+\chapter{线性变换与矩阵运算}
+
+到目前为止，矩阵在本书中一直扮演着记账工具的角色：它把方程组的系数整理成表格，把向量的线性组合压缩成一个记号。这种用法确实方便，但它没有回答一个更基本的问题：矩阵本身是什么？
+
+有一种回答是：矩阵是一张数表，乘法按照"行乘列"的规则进行。这种回答能让人算出结果，却无法解释为什么规则要这样定，也无法解释为什么$AB$与$BA$一般不相等。另一种回答把矩阵看作一个动作：它作用在向量上，把向量搬到另一个位置。按这种看法，矩阵就是线性变换的"配方"，而矩阵乘法正是两个动作先后执行的记录。本章要说明第二种看法为什么更根本，并由此把矩阵运算的全部规则推导出来。
+
+先看几个具体的动作。把一个点绕原点旋转$90^\circ$，这是一个动作；把平面沿水平方向推一下，使竖直的线变斜，这也是一个动作；把每个点垂直压到$x$轴上，这还是一个动作。三个动作的规则都很简单，写出来却是三张不同的矩阵。\cref{fig:lin_trans}画出了它们对单位正方形的作用。
+
+\begin{figure}[H]
+    \boxedimage[width=0.98\textwidth]{figures/part_01/p1_ch04/lin_trans.pdf}
+    \caption{三种线性变换对单位正方形（虚线）的作用。(a)绕原点逆时针旋转$90^\circ$，正方形被搬到第二象限；(b)剪切变换，水平方向被推动而竖直方向不变，正方形变成平行四边形；(c)投影到$x_1$轴，整个正方形被压成一条线段。}
+    \label{fig:lin_trans}
+\end{figure}
+
+三个动作有一个共同点：它们都把原点固定不动，把直线映射成直线，把平行四边形映射成平行四边形。这正是"线性"一词的几何内容。下面把这个共同点写成代数条件。
+
+\section{线性变换}
+
+\begin{purpleBox}{线性变换}
+设$T$是定义在$\R^n$上、取值于$\R^m$的映射。若对任意$\vv{u},\vv{v}\in\R^n$与任意实数$c$，都有
+$$
+T(\vv{u}+\vv{v})=T(\vv{u})+T(\vv{v}),\qquad T(c\vv{u})=cT(\vv{u}),
+$$
+则称$T$为\textbf{线性变换}。
+\end{purpleBox}
+
+两条性质分别称为保持加法与保持数乘。它们合起来等价于一条更紧凑的式子：$T(c\vv{u}+d\vv{v})=cT(\vv{u})+dT(\vv{v})$，用它可以处理任意线性组合。
+
+这两条性质并不像看上去那么宽松。由它们可以立刻推出$T(\vv{0})=\vv{0}$：取$c=0$，则$T(\vv{0})=T(0\cdot\vv{0})=0\cdot T(\vv{0})=\vv{0}$。这个简单的推论提供了一个方便的筛子，任何把原点搬走的映射都不是线性变换。
+
+例如，把平面上每一点向右平移一个单位，即$T(x_1,x_2)=(x_1+1,x_2)$。这个动作把直线映成直线，把正方形映成正方形，看起来十分"规矩"，但它不是线性的：$T(\vv{0})=(1,0)\neq\vv{0}$。再如$T(x)=x^2$，它连保持加法都不满足：$T(1+1)=4$，而$T(1)+T(1)=2$。
+
+反过来，如果已知一个线性变换在标准基向量$\vv{e}_1,\ldots,\vv{e}_n$上的像，那么它在任意向量上的像就完全确定了。理由是任何向量都能写成标准基的组合，
+$$
+\vv{x}=x_1\vv{e}_1+x_2\vv{e}_2+\cdots+x_n\vv{e}_n,
+$$
+对两边作用$T$，用保持线性组合的性质，
+$$
+T(\vv{x})=x_1T(\vv{e}_1)+x_2T(\vv{e}_2)+\cdots+x_nT(\vv{e}_n).
+$$
+右端只用到$n$个向量$T(\vv{e}_1),\ldots,T(\vv{e}_n)$与$\vv{x}$的分量。也就是说，一个线性变换虽然作用在无穷多个向量上，它的全部信息却压缩在$n$个像里。这一点是整章的关键。
+
+\section{线性变换的矩阵}
+
+把上面那$n$个像按列排成一个$m\times n$矩阵
+$$
+A=\big(T(\vv{e}_1)\ \ T(\vv{e}_2)\ \ \cdots\ \ T(\vv{e}_n)\big),
+$$
+称为线性变换$T$的\textbf{标准矩阵}。于是
+$$
+T(\vv{x})=x_1T(\vv{e}_1)+\cdots+x_nT(\vv{e}_n)=A\vv{x},
+$$
+最后一步正是第2章矩阵乘向量的定义。这就得到一条基本结论：\textbf{每一个线性变换都可以写成矩阵乘法的形式，而矩阵的列就是标准基向量的像}。
+
+反过来，给定任意$m\times n$矩阵$A$，映射$\vv{x}\mapsto A\vv{x}$一定是线性的，这正是第2章末证明过的两条性质。所以"$m\times n$矩阵"与"$\R^n$到$\R^m$的线性变换"是一一对应的：给出矩阵就给出变换，给出变换就唯一确定矩阵。这个对应关系使得我们可以自由地在两种语言之间切换，哪一种说法更清楚就用哪一种。
+
+用这个办法可以推出几个常用变换的矩阵。
+
+\textbf{旋转。}设$T$把平面上的点绕原点逆时针旋转角$\theta$。先看$\vv{e}_1=(1,0)^{\mathsf{T}}$，它转到单位圆上角度为$\theta$的位置，即$(\cos\theta,\sin\theta)^{\mathsf{T}}$；再看$\vv{e}_2=(0,1)^{\mathsf{T}}$，它本来在角度$90^\circ$处，旋转后到$\theta+90^\circ$处，坐标为$(\cos(\theta+90^\circ),\sin(\theta+90^\circ))^{\mathsf{T}}=(-\sin\theta,\cos\theta)^{\mathsf{T}}$。于是旋转矩阵为
+$$
+R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}.
+$$
+取$\theta=90^\circ$，得$\begin{pmatrix}0&-1\\1&0\end{pmatrix}$，正是\cref{fig:lin_trans}(a)所画的变换。
+
+\textbf{剪切。}保持$x_2$不变，把每一点沿水平方向推一个与$x_2$成正比的距离，即$T(x_1,x_2)=(x_1+kx_2,x_2)$。此时$T(\vv{e}_1)=(1,0)^{\mathsf{T}}$，$T(\vv{e}_2)=(k,1)^{\mathsf{T}}$，矩阵为
+$$
+\begin{pmatrix}1&k\\0&1\end{pmatrix}.
+$$
+取$k=1$即得\cref{fig:lin_trans}(b)。
+
+\textbf{投影。}把每一点垂直压到$x_1$轴上，即$T(x_1,x_2)=(x_1,0)$。此时$T(\vv{e}_1)=(1,0)^{\mathsf{T}}$，$T(\vv{e}_2)=(0,0)^{\mathsf{T}}$，矩阵为
+$$
+\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+$$
+这个矩阵的第二列是零向量，说明整个$x_2$方向被"压扁"了。
+
+常见的平面线性变换及其矩阵汇总在\cref{tab:transforms}中，读者可以对照图形自行核对每一列的含义：第一列是$\vv{e}_1$被送到哪里，第二列是$\vv{e}_2$被送到哪里。
+
+\begin{table}[H]
+    \centering
+    \caption{常见的平面线性变换及其标准矩阵（$k\neq0$，$\theta$为旋转角）}
+    \label{tab:transforms}
+    \begin{tabular}{cccc}
+        \toprule
+        \thead{变换} & \thead{作用效果} & \thead{标准矩阵} & \thead{是否可撤销} \\
+        \midrule
+        旋转 & 绕原点转动$\theta$ & $\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ & 可以 \\
+        关于$x_1$轴反射 & $(x_1,x_2)\mapsto(x_1,-x_2)$ & $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & 可以 \\
+        剪切 & 沿水平方向错动 & $\begin{pmatrix}1&k\\0&1\end{pmatrix}$ & 可以 \\
+        均匀缩放 & $(x_1,x_2)\mapsto(kx_1,kx_2)$ & $\begin{pmatrix}k&0\\0&k\end{pmatrix}$ & $k\neq0$时可以 \\
+        投影 & 压到$x_1$轴上 & $\begin{pmatrix}1&0\\0&0\end{pmatrix}$ & 不可以 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+表中最后一列暂时只是一个观察：投影把不同的点压到同一个点上，丢失了信息，因此无法从像反推原像。这个观察在第5章会变成"不可逆"的正式判据。
+
+\section{复合与矩阵乘法}
+
+一个变换可以接着另一个变换使用。设$T_1$的矩阵是$A$，$T_2$的矩阵是$B$，先对$\vv{x}$作用$T_1$，再对结果作用$T_2$，得到
+$$
+\vv{x}\ \longmapsto\ A\vv{x}\ \longmapsto\ B(A\vv{x}).
+$$
+这个"先$A$后$B$"的复合本身也是一个变换，记作$T_2\circ T_1$，见\cref{fig:compose}。它是线性的（因为$A$与$B$都保持线性组合），所以必有一个矩阵，记作$BA$。矩阵乘法就这样被定义出来，而不是被规定出来。
+
+\begin{figure}[H]
+    \boxedimage[width=0.80\textwidth]{figures/part_01/p1_ch04/compose.pdf}
+    \caption{两个线性变换的复合。先作用$T_1$（矩阵$A$），再作用$T_2$（矩阵$B$），整体的效果由直达箭头$BA$给出。乘法的顺序与作用的顺序一致，先作用的写在右边。}
+    \label{fig:compose}
+\end{figure}
+
+\begin{purpleBox}{矩阵乘法}
+设$B$是$m\times n$矩阵，$A$是$n\times p$矩阵。乘积$BA$定义为复合变换$\vv{x}\mapsto B(A\vv{x})$的矩阵，它是一个$m\times p$矩阵。
+\end{purpleBox}
+
+这个定义没有告诉我们怎样逐元素计算$BA$，为此需要把复合作用在标准基向量上。设$A$的列是$\vv{a}_1,\ldots,\vv{a}_p$，则对第$j$个标准基向量$\vv{e}_j$，
+$$
+(BA)\vv{e}_j=B(A\vv{e}_j)=B\vv{a}_j .
+$$
+左边$(BA)\vv{e}_j$恰好是$BA$的第$j$列（这是矩阵乘向量的定义：乘以$\vv{e}_j$就取出第$j$列）。于是得到一条极简的规则：
+$$
+\boxed{\ BA\text{的第}j\text{列}=B\cdot(A\text{的第}j\text{列})\ }
+$$
+也就是说，要算$BA$，只需把$B$分别乘到$A$的每一列上。这条规则把矩阵乘法完全归结为已经熟悉的"矩阵乘向量"，不需要任何新技巧。
+
+把它逐分量写开，就得到通常所说的行乘列公式。设$A=(a_{ij})$是$n\times p$矩阵，$B=(b_{ij})$是$m\times n$矩阵，则$BA$的第$j$列是$B\vv{a}_j$，其第$i$个分量是$\sum_{k=1}^{n}b_{ik}a_{kj}$。所以
+$$
+(BA)_{ij}=\sum_{k=1}^{n}b_{ik}a_{kj},\qquad i=1,\ldots,m,\quad j=1,\ldots,p .
+$$
+这个公式里$k$的取值范围是$1$到$n$，正是$A$的行数、也是$B$的列数。维度条件由此变得清楚：$B$的列数必须等于$A$的行数，否则求和没有意义。
+
+用一个具体例子核对两种算法。取
+$$
+B=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad
+A=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+$$
+按列计算：$A$的第一列是$(1,1)^{\mathsf{T}}$，$B$乘它是$(1\cdot1+2\cdot1,\ 0\cdot1+1\cdot1)^{\mathsf{T}}=(3,1)^{\mathsf{T}}$；$A$的第二列是$(0,1)^{\mathsf{T}}$，$B$乘它是$(2,1)^{\mathsf{T}}$。所以$BA=\begin{pmatrix}3&2\\1&1\end{pmatrix}$。按行乘列公式核对：$(BA)_{11}=1\cdot1+2\cdot1=3$，$(BA)_{12}=1\cdot0+2\cdot1=2$，$(BA)_{21}=0\cdot1+1\cdot1=1$，$(BA)_{22}=0\cdot0+1\cdot1=1$，一致。
+
+矩阵乘法一般不满足交换律，这一点从变换的复合立即可以理解：先旋转再剪切，与先剪切再旋转，得到的结果通常不同。用具体的矩阵验证，取
+$$
+R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad S=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+$$
+则
+$$
+RS=\begin{pmatrix}0&-1\\1&1\end{pmatrix},\qquad SR=\begin{pmatrix}1&-1\\1&0\end{pmatrix},
+$$
+两者不相等。$RS$的含义是"先剪切再旋转"，$SR$的含义是"先旋转再剪切"，它们当然是两件不同的事。
+
+结合律则是成立的：$(CB)A=C(BA)$。从变换的角度看这几乎是显然的，因为两边都表示"先$A$、再$B$、再$C$"这同一个复合过程，只是括号的位置不同。这种"用意义来证明"的办法在这里完全可靠，因为矩阵乘法本来就是由复合定义的。
+
+分配律同样来自变换：$B(A+C)=BA+BC$，$(B+C)A=BA+CA$，因为对每个$\vv{x}$都有$B((A+C)\vv{x})=B(A\vv{x}+C\vv{x})=BA\vv{x}+BC\vv{x}$。两条式子对所有$\vv{x}$成立，作为变换就相等。
+
+\section{矩阵运算的完整规则}
+
+有了乘法，矩阵就成为一种可以参与代数运算的对象。本节把常用运算与规则集中列出，并说明哪些性质成立、哪些不成立。
+
+\textbf{加法与数乘}按元素定义：两个同型矩阵相加是把对应元素相加；数$c$乘矩阵是把每个元素乘以$c$。这两种运算与向量情形完全平行，满足交换律、结合律与分配律。
+
+\textbf{转置}把矩阵的行与列互换，记作$A^{\mathsf{T}}$，即$(A^{\mathsf{T}})_{ij}=a_{ji}$。转置与乘法的关系是
+$$
+(BA)^{\mathsf{T}}=A^{\mathsf{T}}B^{\mathsf{T}},
+$$
+注意顺序反了过来。证明只需比较元素：
+$$
+\big((BA)^{\mathsf{T}}\big)_{ij}=(BA)_{ji}=\sum_k b_{jk}a_{ki}=\sum_k a_{ki}b_{jk}=\sum_k (A^{\mathsf{T}})_{ik}(B^{\mathsf{T}})_{kj}=\big(A^{\mathsf{T}}B^{\mathsf{T}}\big)_{ij}.
+$$
+第一个等号是转置的定义，第二个是乘法公式，第三个只是把两个实数相乘的顺序换了一下，最后两步再按定义收回。由于对每个$i,j$都成立，两个矩阵相等。
+
+\textbf{方阵的幂}只对行数与列数相等的矩阵有意义：$A^2=AA$，$A^3=A^2A$，依此类推。对非方阵，$A^2$根本无法定义。由结合律可知$A^{m}A^{n}=A^{m+n}$。需要注意$(AB)^2=ABAB$一般不等于$A^2B^2$，除非$A$与$B$可交换。
+
+\textbf{没有消去律}是矩阵运算与实数运算最重要的差别。在实数中，若$ab=0$则$a=0$或$b=0$；矩阵没有这个性质。取
+$$
+A=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+B=\begin{pmatrix}0&0\\1&0\end{pmatrix},
+$$
+则$AB$的四个元素全为$0$，而$A,B$都不是零矩阵。从变换的角度看这不奇怪：$B$把整个平面压到$x_1$轴上，$A$再把它压到原点，两次压缩之后什么都不剩。
+
+同样的道理，$AC=AD$不能推出$C=D$。仍取上面的$A$，令
+$$
+C=\begin{pmatrix}1&5\\3&4\end{pmatrix},\qquad
+D=\begin{pmatrix}1&5\\7&9\end{pmatrix},
+$$
+则$AC=AD=\begin{pmatrix}1&5\\0&0\end{pmatrix}$，但$C\neq D$。原因还是$A$压掉了第二行方向的信息，$C$与$D$的差别恰好落在被压掉的部分。
+
+\begin{orangeBox}{两条必须记住的限制}
+第一，$AB$与$BA$可能一个有意义、另一个没有意义。若$A$是$2\times3$矩阵、$B$是$3\times2$矩阵，则$AB$是$2\times2$矩阵，$BA$是$3\times3$矩阵，两者都存在但形状不同；若$A$是$2\times3$、$B$是$2\times2$，则$AB$无定义。第二，即使两个乘积都有意义且同型，也未必相等。计算之前先检查维度，计算之后不要随意交换顺序。
+\end{orangeBox}
+
+\textbf{特殊矩阵}值得单独熟悉。对角矩阵$\diag(d_1,\ldots,d_n)$除主对角线外全为零。它与任意同阶矩阵相乘时效果很简单：左乘$D$把$A$的第$i$行乘以$d_i$，右乘$D$把$A$的第$j$列乘以$d_j$。以$2\times2$为例，
+$$
+\begin{pmatrix}d_1&0\\0&d_2\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}
+=\begin{pmatrix}d_1a&d_1b\\d_2c&d_2d\end{pmatrix},
+$$
+可以看出每一行被独立缩放。这个性质在第10章讨论对角化时会反复用到。
+
+上三角矩阵（主对角线以下全为零）与下三角矩阵的乘积仍是同类的三角矩阵，这一性质同样由乘法公式直接看出：两个上三角矩阵相乘时，位于第$i$行第$j$列（$i>j$）的元素求和项中，$b_{ik}$与$a_{kj}$必有一个为零。
+
+对称矩阵满足$A^{\mathsf{T}}=A$，即$a_{ij}=a_{ji}$。由转置的乘积公式可知，若$A$对称，则对任意矩阵$C$，乘积$C^{\mathsf{T}}AC$总是对称的：
+$$
+(C^{\mathsf{T}}AC)^{\mathsf{T}}=C^{\mathsf{T}}A^{\mathsf{T}}C=C^{\mathsf{T}}AC .
+$$
+这个式子在第13章与第14章会以"合同变换"的名字再次出现。
+
+\section{分块矩阵}
+
+当矩阵规模较大时，把它切分成若干小块分别处理，往往比逐元素计算更清楚。例如把一个$3\times3$矩阵按$2+1$的方式切开，
+$$
+A=\left(\begin{array}{cc|c}
+2&1&0\\ 1&3&1\\ \hline
+0&1&2
+\end{array}\right)
+=\begin{pmatrix}A_{11}&A_{12}\\ A_{21}&A_{22}\end{pmatrix},
+$$
+其中$A_{11}$是左上角的$2\times2$块，$A_{12}$是右上角的$2\times1$块，$A_{21}$是左下角的$1\times2$块，$A_{22}$是右下角的$1\times1$块。
+
+分块矩阵的加法与数乘按块进行，这没有新内容。分块乘法需要一条额外条件：\textbf{左矩阵的列分法与右矩阵的行分法必须一致}。若$A$被竖切成宽度为$n_1,n_2,\ldots$的块，$B$就必须被横切成高度为$n_1,n_2,\ldots$的块，否则对应块无法相乘。满足这个条件时，分块乘法与普通乘法形式上完全相同：
+$$
+\begin{pmatrix}A_{11}&A_{12}\\ A_{21}&A_{22}\end{pmatrix}
+\begin{pmatrix}B_{11}&B_{12}\\ B_{21}&B_{22}\end{pmatrix}
+=
+\begin{pmatrix}
+A_{11}B_{11}+A_{12}B_{21} & A_{11}B_{12}+A_{12}B_{22}\\
+A_{21}B_{11}+A_{22}B_{21} & A_{21}B_{12}+A_{22}B_{22}
+\end{pmatrix}.
+$$
+
+用具体数字验证一次。取
+$$
+A=\left(\begin{array}{cc|c}2&1&0\\1&3&1\\ \hline 0&1&2\end{array}\right),
+\qquad
+B=\left(\begin{array}{cc|c}1&0&1\\0&1&0\\ \hline 1&1&3\end{array}\right),
+$$
+按上面的分法，$B_{11}=\begin{pmatrix}1&0\\0&1\end{pmatrix}$，$B_{12}=(1,0)^{\mathsf{T}}$，$B_{21}=(1,1)$，$B_{22}=(3)$。计算左上块：
+$$
+A_{11}B_{11}+A_{12}B_{21}
+=\begin{pmatrix}2&1\\1&3\end{pmatrix}
++\begin{pmatrix}0\\1\end{pmatrix}(1\ \ 1)
+=\begin{pmatrix}2&1\\1&3\end{pmatrix}+\begin{pmatrix}0&0\\1&1\end{pmatrix}
+=\begin{pmatrix}2&1\\2&4\end{pmatrix}.
+$$
+直接按元素计算$AB$，左上$2\times2$部分确实为$\begin{pmatrix}2&1\\2&4\end{pmatrix}$，两者一致。其余各块也可同样核对。
+
+分块的价值在于它能把大问题化成小块问题。最典型的情形是分块对角矩阵
+$$
+M=\begin{pmatrix}A&0\\0&D\end{pmatrix},
+$$
+其中$A$与$D$是方阵。此时
+$$
+M^k=\begin{pmatrix}A^k&0\\0&D^k\end{pmatrix},
+$$
+因为乘法时分块之间的交叉项都含零块。这个性质使得一个高维问题可以拆成几个低维问题分别处理，第13章讨论对称矩阵的正交对角化时，正是用这个思路把重特征值的情形分解开来。
+
+\section{尚未解决的问题}
+
+本章从"变换"出发重建了矩阵的语言：矩阵的列是标准基向量的像，矩阵乘法是变换的复合，乘法不交换是复合顺序不可交换的直接结果。这套解释使得矩阵运算的每一条规则都有了来源，而不必死记。
+
+\cref{tab:transforms}的最后一列留下了一个问题：有些变换可以撤销，有些不能。旋转之后可以转回来，剪切之后可以反向推回去，但投影之后无法恢复原来的高度，因为不同的点被压到了同一个位置。这个差别在代数上对应什么？
+
+第5章将给出回答：可撤销的变换对应\textbf{可逆矩阵}，而判断一个矩阵是否可逆，等价于判断它所对应的方程组对每个右端项是否有唯一解。届时还会看到，求逆的过程其实就是对增广矩阵做行变换，与第1章的消元法是同一套操作。此外，消元过程本身也可以被组织成一种分解，使同一个矩阵在应对多个右端项时只需付一次代价。

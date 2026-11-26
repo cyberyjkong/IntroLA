@@ -1,0 +1,276 @@
+% !TEX root = ../../main.tex
+
+\chapter{奇异值分解与低秩近似}
+
+第13章与第14章的结论都建立在"矩阵是方阵"这个前提上。特征值只对方阵有定义，二次型只对方阵有意义，正交对角化自然也不例外。可是实际遇到的矩阵大多是长方形的：一批样本有$m$行、$n$个特征，$m$与$n$一般不相等；一张灰度图是几百乘几百的矩阵；用户与商品的评分表更是稀疏的长方形。
+
+长方形矩阵没有特征值，但它并非没有结构。第12章已经露出一点线索：$A^{\mathsf{T}}A$总是对称半正定的，可以对它做正交对角化。这个观察可以走得很远——它给出的分解不仅适用于长方形矩阵，也适用于那些"特征向量不够多"的不可对角化方阵。
+
+本章要建立的奇异值分解，是线性代数中对任意矩阵都成立的最强结论。它在理论上统一了秩、列空间、零空间与最小二乘，在应用上是数据压缩、降维与推荐系统的基本工具。
+
+\section{从$A^{\mathsf{T}}A$出发}
+
+设$A$是$m\times n$矩阵。不论$m$与$n$是否相等，$A^{\mathsf{T}}A$总是$n$阶方阵，而且是对称的：
+$$
+(A^{\mathsf{T}}A)^{\mathsf{T}}=A^{\mathsf{T}}A .
+$$
+它还是半正定的：对任意$\vv{x}\in\R^n$，
+$$
+\vv{x}^{\mathsf{T}}(A^{\mathsf{T}}A)\vv{x}=(A\vv{x})^{\mathsf{T}}(A\vv{x})=\|A\vv{x}\|^2\ge0 .
+$$
+于是第13章的谱定理适用：$A^{\mathsf{T}}A$有$n$个非负实特征值，可以正交对角化。
+
+把特征值按从大到小排成
+$$
+\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_r>\lambda_{r+1}=\cdots=\lambda_n=0,
+$$
+其中$r$是非零特征值的个数。取
+$$
+\sigma_i=\sqrt{\lambda_i},\qquad i=1,\ldots,n,
+$$
+称为$A$的\textbf{奇异值}。对应的单位特征向量记作$\vv{v}_1,\ldots,\vv{v}_n$，它们构成$\R^n$的标准正交基，即
+$$
+A^{\mathsf{T}}A\vv{v}_i=\sigma_i^2\vv{v}_i .
+$$
+
+这个等式是整个构造的起点。它说的是：$A$作用在$\vv{v}_i$上之后，长度变成了$\sigma_i$倍（在$A^{\mathsf{T}}A$的意义下），因为
+$$
+\|A\vv{v}_i\|^2=\vv{v}_i^{\mathsf{T}}A^{\mathsf{T}}A\vv{v}_i=\sigma_i^2 .
+$$
+
+对$\sigma_i>0$的那些下标，定义
+$$
+\vv{u}_i=\frac{1}{\sigma_i}A\vv{v}_i\in\R^m .
+$$
+这$r$个向量在$\R^m$中标准正交：
+$$
+\vv{u}_i\cdot\vv{u}_j=\frac{1}{\sigma_i\sigma_j}(A\vv{v}_i)\cdot(A\vv{v}_j)
+=\frac{1}{\sigma_i\sigma_j}\vv{v}_i^{\mathsf{T}}A^{\mathsf{T}}A\vv{v}_j
+=\frac{\sigma_j}{\sigma_i}\vv{v}_i\cdot\vv{v}_j
+=\begin{cases}1,&i=j,\\0,&i\neq j.\end{cases}
+$$
+中间用到$A^{\mathsf{T}}A\vv{v}_j=\sigma_j^2\vv{v}_j$，所以$\vv{v}_i^{\mathsf{T}}A^{\mathsf{T}}A\vv{v}_j=\sigma_j^2(\vv{v}_i\cdot\vv{v}_j)$，再除以前面的系数就得$\frac{\sigma_j}{\sigma_i}(\vv{v}_i\cdot\vv{v}_j)$；由于$\vv{v}_i$正交且$\sigma_i=\sigma_j$时结论直接成立，这个式子对$i\neq j$给出零、对$i=j$给出$1$。
+
+\section{分解定理}
+
+现在把$\vv{u}_1,\ldots,\vv{u}_r$扩充为$\R^m$的标准正交基（若$r<m$，用Gram–Schmidt补上$m-r$个与它们正交的单位向量）。把这些向量按列排成矩阵
+$$
+U=(\vv{u}_1\ \cdots\ \vv{u}_r\ \vv{u}_{r+1}\ \cdots\ \vv{u}_m),
+\qquad
+V=(\vv{v}_1\ \cdots\ \vv{v}_n),
+$$
+并令$\Sigma$为$m\times n$矩阵，其对角线上依次是$\sigma_1,\ldots,\sigma_r$，其余位置为零。
+
+\begin{purpleBox}{奇异值分解}
+任意$m\times n$矩阵$A$都可以写成
+$$
+A=U\Sigma V^{\mathsf{T}},
+$$
+其中$U$是$m$阶正交矩阵，$V$是$n$阶正交矩阵，$\Sigma$是$m\times n$的"对角"矩阵，对角元为非负的奇异值。
+\end{purpleBox}
+
+证明只需验证两边作用在每个$\vv{v}_j$上相同。由于$V$的列是$\R^n$的基，这足以断定两个矩阵相等。
+
+对$j\le r$：$U\Sigma V^{\mathsf{T}}\vv{v}_j=U\Sigma\vv{e}_j=U(\sigma_j\vv{e}_j)=\sigma_j\vv{u}_j=A\vv{v}_j$。
+
+对$j>r$：$\sigma_j=0$，故$\lambda_j=0$，即$A^{\mathsf{T}}A\vv{v}_j=\vv{0}$，于是$\|A\vv{v}_j\|^2=\vv{v}_j^{\mathsf{T}}A^{\mathsf{T}}A\vv{v}_j=0$，得$A\vv{v}_j=\vv{0}$。而右端$U\Sigma V^{\mathsf{T}}\vv{v}_j=U(\sigma_j\vv{e}_j)=\vv{0}$，两边也相同。
+
+于是$A=U\Sigma V^{\mathsf{T}}$。
+
+注意这个分解对$m>n$、$m<n$、$m=n$都成立，对可对角化与不可对角化的方阵也都成立。这是它比特征分解更强的地方：特征分解要求方阵，还要求特征向量足够多；奇异值分解没有任何附加条件。
+
+根据用途，常把分解写成两种形式。\textbf{完整形式}如上，$U$与$V$都是方阵。\textbf{紧致形式}只保留前$r$个奇异值：
+$$
+A=\sum_{i=1}^{r}\sigma_i\vv{u}_i\vv{v}_i^{\mathsf{T}},
+$$
+其中$\vv{u}_i$是$m$维、$\vv{v}_i$是$n$维，每一项都是秩$1$矩阵。紧致形式的项数正好是$\rank A$，这一点马上就用到。
+
+\section{一个具体的分解}
+
+取
+$$
+A=\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix},
+$$
+这是$2\times3$矩阵，秩为$2$。先算
+$$
+A^{\mathsf{T}}A=\begin{pmatrix}1&0\\1&1\\0&1\end{pmatrix}\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}
+=\begin{pmatrix}1&1&0\\1&2&1\\0&1&1\end{pmatrix}.
+$$
+它的特征多项式计算可得特征值$3,1,0$，故奇异值为$\sigma_1=\sqrt3$、$\sigma_2=1$、$\sigma_3=0$。
+
+求特征向量。对$\lambda_1=3$，解$(A^{\mathsf{T}}A-3I)\vv{x}=\vv{0}$：
+$$
+\begin{pmatrix}-2&1&0\\1&-1&1\\0&1&-2\end{pmatrix}\vv{x}=\vv{0}
+\ \Longrightarrow\
+x_2=2x_1,\ x_3=x_1,
+$$
+取$\vv{v}_1=\frac{1}{\sqrt6}(1,2,1)^{\mathsf{T}}$。
+
+对$\lambda_2=1$，解$(A^{\mathsf{T}}A-I)\vv{x}=\vv{0}$，第一行给出$x_2=0$，第二行给出$x_1+x_3=0$，取$\vv{v}_2=\frac{1}{\sqrt2}(1,0,-1)^{\mathsf{T}}$。
+
+对$\lambda_3=0$，特征空间就是$\Nul A$。直接解$A\vv{x}=\vv{0}$，即$x_1+x_2=0$、$x_2+x_3=0$，得$\vv{v}_3=\frac{1}{\sqrt3}(1,-1,1)^{\mathsf{T}}$。可以核对它与前两个向量都正交。
+
+现在算$\vv{u}_i=A\vv{v}_i/\sigma_i$：
+$$
+\vv{u}_1=\frac{1}{\sqrt3}\cdot\frac{1}{\sqrt6}A\begin{pmatrix}1\\2\\1\end{pmatrix}
+=\frac{1}{\sqrt{18}}\begin{pmatrix}3\\3\end{pmatrix}=\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix},
+$$
+$$
+\vv{u}_2=\frac{1}{1}\cdot\frac{1}{\sqrt2}A\begin{pmatrix}1\\0\\-1\end{pmatrix}
+=\frac{1}{\sqrt2}\begin{pmatrix}1\\-1\end{pmatrix}.
+$$
+这两个向量正交且长度为$1$，已经是$\R^2$的标准正交基，不需要再补充。于是
+$$
+U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad
+\Sigma=\begin{pmatrix}\sqrt3&0&0\\0&1&0\end{pmatrix},
+\qquad
+V=\begin{pmatrix}1/\sqrt6&1/\sqrt2&1/\sqrt3\\2/\sqrt6&0&-1/\sqrt3\\1/\sqrt6&-1/\sqrt2&1/\sqrt3\end{pmatrix}.
+$$
+验证$U\Sigma V^{\mathsf{T}}$的第一行：$U\Sigma$的第一行是$(\sqrt{3/2},\ 1/\sqrt2,\ 0)$，与$V^{\mathsf{T}}$（行是$\vv{v}_1^{\mathsf{T}},\vv{v}_2^{\mathsf{T}},\vv{v}_3^{\mathsf{T}}$）相乘得
+$$
+\sqrt{\tfrac32}\cdot\frac{1}{\sqrt6}(1,2,1)+\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}(1,0,-1)
+=\frac12(1,2,1)+\frac12(1,0,-1)=(1,1,0),
+$$
+正是$A$的第一行。第二行只需把上式的第二项变号，得$\tfrac12(1,2,1)-\tfrac12(1,0,-1)=(0,1,1)$。
+
+这个例子说明了几件事。矩阵是长方形，特征值无从谈起，但奇异值照常存在。零奇异值的个数是$1$，等于$n-\rank A=3-2$，对应$\Nul A$的维数。而$\vv{v}_3$恰好是零空间的标准正交基，$\vv{v}_1,\vv{v}_2$张成行空间——这正是下一节要整理的一般结论。
+
+\section{奇异值与四个基本子空间}
+
+奇异值分解把$A$的结构完全暴露出来。第7章讨论的四个子空间，在这里都有清楚的位置。
+
+\textbf{秩。}$\rank A$等于非零奇异值的个数$r$。这是因为紧致形式把$A$写成了$r$个秩$1$矩阵之和，而$r$项之间不可能再化简（$\vv{u}_i\vv{v}_i^{\mathsf{T}}$彼此正交，逐个贡献一个独立方向）。
+
+\textbf{列空间。}$\Col A=\Span\{\vv{u}_1,\ldots,\vv{u}_r\}$。因为$A\vv{x}=U\Sigma V^{\mathsf{T}}\vv{x}$，而$V^{\mathsf{T}}\vv{x}$的任意取值经$\Sigma$后只剩前$r$个分量，再经$U$映成$\vv{u}_1,\ldots,\vv{u}_r$的组合。
+
+\textbf{零空间。}$\Nul A=\Span\{\vv{v}_{r+1},\ldots,\vv{v}_n\}$。上一节已经算出$A\vv{v}_j=\vv{0}$对$j>r$成立，而这些向量的个数$n-r$正好等于$\nul A$，故它们构成零空间的标准正交基。
+
+\textbf{左零空间。}$\Nul(A^{\mathsf{T}})=\Span\{\vv{u}_{r+1},\ldots,\vv{u}_m\}$。同理，$A^{\mathsf{T}}\vv{u}_i=\vv{0}$对$i>r$成立。
+
+四个子空间的维数依次是$r$、$r$、$n-r$、$m-r$，两张维数关系$r+(n-r)=n$与$r+(m-r)=m$就是秩—零度定理。第7章用消元证明的结论，在这里变成了对分解的直接观察。
+
+还有一组关系值得记住：
+$$
+A\vv{v}_i=\sigma_i\vv{u}_i,\qquad A^{\mathsf{T}}\vv{u}_i=\sigma_i\vv{v}_i .
+$$
+第二式可以由第一式推出：$A^{\mathsf{T}}A\vv{v}_i=\sigma_iA^{\mathsf{T}}\vv{u}_i$，而左端等于$\sigma_i^2\vv{v}_i$，两边除以$\sigma_i$即得。这两式说明$A$与$A^{\mathsf{T}}$在同一组奇异向量上作用对称：$A$把$\vv{v}$送到$\vv{u}$，$A^{\mathsf{T}}$把$\vv{u}$送回$\vv{v}$。
+
+\section{几何意义}
+
+奇异值分解有非常直观的几何解释：任何矩阵的作用都可以拆成三步。
+$$
+\vv{x}\ \xrightarrow{\ V^{\mathsf{T}}\ }\ \text{旋转（或反射）}
+\ \xrightarrow{\ \Sigma\ }\ \text{沿坐标轴伸缩}
+\ \xrightarrow{\ U\ }\ \text{再旋转（或反射）}.
+$$
+\cref{fig:svd_geometry}把这三步画了出来：单位圆先被旋转，再被拉成椭圆，最后转到另一个角度。椭圆的半轴长就是奇异值，半轴方向由$U$的列给出。
+
+\begin{figure}[H]
+    \boxedimage[width=0.98\textwidth]{figures/part_03/p3_ch05/svd_geometry.pdf}
+    \caption{奇异值分解的几何过程。$V^{\mathsf{T}}$是旋转，$\Sigma$沿坐标轴把圆拉成椭圆，$U$再旋转一次。椭圆的半轴长就是奇异值，这是"矩阵把球拉成椭球"的精确说法。}
+    \label{fig:svd_geometry}
+\end{figure}
+
+对长方形矩阵，"球"与"椭球"住在不同的空间里：$V^{\mathsf{T}}$把$\R^n$中的单位球转一下，$\Sigma$把它压进$\R^m$的坐标平面（$\R^n$到$\R^m$的映射），$U$再在$\R^m$中旋转。若$m>n$，像是一个$n$维椭球嵌在$\R^m$中；若$m<n$，则会被压扁。
+
+伸缩倍数$\sigma_1\ge\sigma_2\ge\cdots$刻画了$A$在各个方向上的"放大能力"。最大的奇异值给出
+$$
+\max_{\|\vv{x}\|=1}\|A\vv{x}\|=\sigma_1,
+$$
+因为$\|A\vv{x}\|^2=\sum\sigma_i^2(\vv{v}_i\cdot\vv{x})^2$，在$\|\vv{x}\|=1$时被$\sigma_1^2$控制，取$\vv{x}=\vv{v}_1$即可达到。这个量在数值分析中称为矩阵的谱范数。
+
+\section{低秩近似}
+
+紧致形式$A=\sum_{i=1}^{r}\sigma_i\vv{u}_i\vv{v}_i^{\mathsf{T}}$把$A$写成了$r$个秩$1$矩阵之和，而且按$\sigma_i$从大到小排列。如果只保留前$k$项，
+$$
+A_k=\sum_{i=1}^{k}\sigma_i\vv{u}_i\vv{v}_i^{\mathsf{T}},
+$$
+就得到一个秩不超过$k$的矩阵。它是不是$A$的最好的秩$k$近似？
+
+\begin{purpleBox}{最佳低秩近似}
+设$A$的奇异值为$\sigma_1\ge\cdots\ge\sigma_r>0$。对任意秩不超过$k$的矩阵$B$，
+$$
+\|A-B\|_F^2\ge\sum_{i=k+1}^{r}\sigma_i^2,
+$$
+等号在$B=A_k$时成立。
+\end{purpleBox}
+
+这里的$\|\cdot\|_F$是\textbf{Frobenius范数}，即把所有元素平方求和再开方，$\|A\|_F^2=\sum_{ij}a_{ij}^2$。它与奇异值的关系很干净：由$A=U\Sigma V^{\mathsf{T}}$与正交矩阵保持Frobenius范数（因为$\|Q X\|_F=\|X\|_F$），得
+$$
+\|A\|_F^2=\sum_{i=1}^{r}\sigma_i^2 .
+$$
+定理的完整证明需要一些技巧，但结论的含义很清楚：截断奇异值分解给出的$A_k$，在秩$k$矩阵中是Frobenius范数意义下最好的一个，误差的平方正好是被丢掉的那些奇异值的平方和。
+
+用上面的例子体会。$A=\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}$的奇异值是$\sqrt3,1,0$，取$k=1$：
+$$
+A_1=\sqrt3\cdot\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\cdot\frac{1}{\sqrt6}\begin{pmatrix}1&2&1\end{pmatrix}
+=\frac12\begin{pmatrix}1&2&1\\1&2&1\end{pmatrix}.
+$$
+误差为
+$$
+A-A_1=\begin{pmatrix}1/2&0&-1/2\\-1/2&0&1/2\end{pmatrix},
+$$
+其Frobenius范数的平方是$4\times\frac14=1=\sigma_2^2$，与定理的预测一致（这里$\sigma_3=0$，没有额外贡献）。
+
+这个性质解释了为什么截断奇异值分解能做压缩。一张$1000\times1000$的图像有$10^6$个像素，但它的奇异值往往衰减很快，前$50$个就占了绝大部分"能量"。存储$U$和$V$的前$50$列以及$\Sigma$的前$50$个对角元只需$50\times(1000+1000+1)\approx10^5$个数，压缩比接近$10$倍，而视觉上的差别可能很小。
+
+取一个$8\times6$、秩为$3$的矩阵，其非零奇异值为$8$、$3.5$和$1.25$。\cref{fig:singular_spectrum}左图标出全部六个奇异值，右图把被舍弃的奇异值平方求和再开方，给出Frobenius误差。当$k$由$2$增至$3$时，最后一个非零奇异值被保留，误差随即降为零。
+
+\begin{figure}[H]
+    \boxedimage[width=.95\textwidth]{figures/part_03/p3_ch05/singular_spectrum.pdf}
+    \caption{奇异值谱的尾部决定各截断秩下的Frobenius误差}
+    \label{fig:singular_spectrum}
+\end{figure}
+
+\section{伪逆与最小范数解}
+
+第12章处理了$A\vv{x}=\vv{b}$的最小二乘解，但当时要求$A$列满秩，否则解不唯一。有了奇异值分解，可以给出一个统一的答案。
+
+对$A=U\Sigma V^{\mathsf{T}}$，定义
+$$
+A^{+}=V\Sigma^{+}U^{\mathsf{T}},
+$$
+其中$\Sigma^{+}$是$n\times m$矩阵，把$\Sigma$的非零对角元取倒数、再转置得到。这个$A^{+}$称为$A$的\textbf{伪逆}（Moore–Penrose广义逆）。
+
+\noindent\textbf{最小范数最小二乘解。}对任意$m\times n$矩阵$A$与任意$\vv{b}\in\R^m$，向量
+$$
+\hat{\vv{x}}=A^{+}\vv{b}
+$$
+是所有最小二乘解中长度最小的一个。
+
+验证的思路是分三步。第一，$A^{+}\vv{b}$确实是最小二乘解：把$\vv{b}$按$\vv{u}_i$分解，$\Sigma^{+}$把每个$\vv{u}_i$分量除以$\sigma_i$再送到$\vv{v}_i$方向，剩下的部分落在$\vv{u}_{r+1},\ldots,\vv{u}_m$上（即$\Col A$的正交补），对残差没有贡献。第二，残差$\vv{b}-A\vv{x}$在最优时等于$\vv{b}$在$\Col A$的正交补上的投影，与$\vv{x}$的选取无关，所以所有最小二乘解的残差相同。第三，所有最小二乘解形如$\hat{\vv{x}}+\vv{z}$，其中$\vv{z}\in\Nul A=\Span\{\vv{v}_{r+1},\ldots,\vv{v}_n\}$，而$\hat{\vv{x}}$只含$\vv{v}_1,\ldots,\vv{v}_r$方向的分量，两者正交，故
+$$
+\|\hat{\vv{x}}+\vv{z}\|^2=\|\hat{\vv{x}}\|^2+\|\vv{z}\|^2\ge\|\hat{\vv{x}}\|^2,
+$$
+等号只在$\vv{z}=\vv{0}$时成立。
+
+伪逆把前面几章的结果统一了起来。当$A$可逆时它退化为逆矩阵。列满秩时，$A^{+}=(A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}$，正是第12章的公式；秩亏时它给出最小范数解，补上了第12章留下的缺口。
+
+用前面的例子算一次。$A=\begin{pmatrix}1&1&0\\0&1&1\end{pmatrix}$，$\Sigma^{+}$是$3\times2$的
+$$
+\Sigma^{+}=\begin{pmatrix}1/\sqrt3&0\\0&1\\0&0\end{pmatrix}.
+$$
+若$\vv{b}=(1,0)^{\mathsf{T}}$，最小范数最小二乘解是
+$$
+\hat{\vv{x}}=V\Sigma^{+}U^{\mathsf{T}}\vv{b}.
+$$
+先算$U^{\mathsf{T}}\vv{b}=\frac{1}{\sqrt2}(1,1)^{\mathsf{T}}$，再乘$\Sigma^{+}$得$(\frac{1}{\sqrt6},\frac{1}{\sqrt2},0)^{\mathsf{T}}$，最后乘$V$：
+$$
+\hat{\vv{x}}=\frac{1}{\sqrt6}\vv{v}_1+\frac{1}{\sqrt2}\vv{v}_2
+=\frac16(1,2,1)+\frac12(1,0,-1)
+=\Big(\frac23,\ \frac13,\ -\frac13\Big).
+$$
+核对：$A\hat{\vv{x}}=\big(\frac23+\frac13,\ \frac13-\frac13\big)=(1,0)=\vv{b}$，残差为零，说明$\vv{b}$本来就在$\Col A$里，最小二乘解就是精确解。而零空间中还有$\vv{v}_3$这个方向可以自由添加，最小范数解选了不加的那个。
+
+\section{本章与前面各章的关系}
+
+奇异值分解几乎把全书的主要概念都串了一遍。它用到了正交性（第11章）、投影（第12章）、对称矩阵的谱定理（第13章）、半正定性（第14章），并且给出了秩（第7章）与最小二乘（第12章）的统一处理。从计算的角度看，它也是数值线性代数中最可靠的分解之一：正交变换不放大误差，奇异值的计算有稳定的算法。
+
+对初学者来说，最值得记住的是三句话。任意矩阵都能分解成"旋转—伸缩—旋转"。伸缩的倍数（奇异值）从大到小排列，前几个决定主要结构。丢掉小的奇异值，得到的矩阵在所有同秩矩阵中误差最小。
+
+\section{尚未解决的问题}
+
+到这里，线性代数的核心工具已经齐备：解方程、空间与基、秩、行列式、特征值、正交性、投影、二次型、奇异值分解。剩下的问题是如何把这些工具用到真实的数据上。
+
+一个数据集可以写成矩阵：每一行是一个样本，每一列是一个特征。这个矩阵的奇异值分解告诉了我们什么？它和主成分分析是什么关系？最小二乘如何变成线性回归与岭回归？神经网络中的一层为什么就是一次矩阵乘法？这些是第16章的内容，也是全书最后一次把数学与应用对接起来。

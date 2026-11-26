@@ -1,0 +1,47 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=0.8pt,font=\small]
+
+% ---------- 面板 1：原像 ----------
+\begin{scope}
+  \draw[->] (-0.4,0) -- (2.4,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,2.4) node[below right,font=\scriptsize] {$x_2$};
+  \fill[gray!12] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[line width=1.0pt] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \node[below,font=\scriptsize] at (1,-0.85) {原像};
+\end{scope}
+
+% ---------- 箭头 A ----------
+\draw[->,line width=1.2pt,purple] (3.0,1.0) -- (4.6,1.0);
+\node[purple,above,font=\scriptsize] at (3.8,1.05) {$A$};
+
+% ---------- 面板 2：像 ----------
+\begin{scope}[shift={(5.6,0)}]
+  \draw[->] (-0.4,0) -- (2.9,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,2.4) node[below right,font=\scriptsize] {$x_2$};
+  \draw[densely dashed,gray] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \fill[blue!12] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \draw[blue,line width=1.0pt] (0,0) -- (1,0) -- (2,1) -- (1,1) -- cycle;
+  \node[below,font=\scriptsize] at (1.2,-0.85) {像（剪切）};
+\end{scope}
+
+% ---------- 箭头 A^{-1} ----------
+\draw[->,line width=1.2pt,purple] (9.2,1.0) -- (10.8,1.0);
+\node[purple,above,font=\scriptsize] at (10.0,1.05) {$A^{-1}$};
+
+% ---------- 面板 3：还原 ----------
+\begin{scope}[shift={(11.8,0)}]
+  \draw[->] (-0.4,0) -- (2.4,0) node[below left,font=\scriptsize] {$x_1$};
+  \draw[->] (0,-0.4) -- (0,2.4) node[below right,font=\scriptsize] {$x_2$};
+  \fill[gray!12] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \draw[line width=1.0pt] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+  \node[below,font=\scriptsize] at (1,-0.85) {还原};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

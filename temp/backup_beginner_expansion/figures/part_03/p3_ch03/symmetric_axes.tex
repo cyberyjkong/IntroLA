@@ -1,0 +1,40 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,x=1cm,y=1cm]
+
+% 单位圆
+\draw[blue!60,densely dashed] (0,0) circle (1);
+\node[blue!70,font=\scriptsize] at (-1.35,1.15) {单位圆};
+
+% 椭圆：沿 (1,1)/√2 半轴 3，沿 (1,-1)/√2 半轴 1
+\begin{scope}[rotate=45,xscale=3,yscale=1]
+  \draw[red!70,line width=1.0pt] (0,0) circle (1);
+\end{scope}
+
+% 坐标轴
+\draw[->] (-3.9,0) -- (3.9,0) node[below left,font=\scriptsize] {$x_1$};
+\draw[->] (0,-3.1) -- (0,3.1) node[below right,font=\scriptsize] {$x_2$};
+
+% 两条主轴
+\draw[->,red,line width=1.1pt] (0,0) -- ({3*0.7071},{3*0.7071})
+  node[above right,font=\scriptsize] {$3\vv{q}_1$};
+\draw[->,red,line width=1.1pt] (0,0) -- ({0.7071},{-0.7071})
+  node[below right,font=\scriptsize] {$\vv{q}_2$};
+
+% 原像
+\draw[->,blue,line width=1.1pt] (0,0) -- ({0.7071},{0.7071})
+  node[font=\scriptsize,fill=white,inner sep=1pt] at (0.45,0.95) {$\vv{q}_1$};
+
+% 直角标记
+\draw[gray] (0.12,0.12) -- ++(0.1,-0.1) -- ++(0.1,0.1);
+
+\node[font=\scriptsize,align=center] at (0,-3.62)
+  {$A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$：正交方向$\vv{q}_1,\vv{q}_2$被映到互相垂直的伸缩方向};
+
+\end{tikzpicture}
+\end{document}

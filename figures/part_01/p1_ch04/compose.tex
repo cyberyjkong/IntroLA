@@ -1,0 +1,27 @@
+\documentclass[border=4pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,
+  state/.style={draw,rounded corners=2pt,minimum width=1.5cm,minimum height=0.8cm,fill=blue!8}]
+
+  \node[state] (s1) at (0,0) {$\vv{x}$};
+  \node[state] (s2) at (3.6,0) {$A\vv{x}$};
+  \node[state] (s3) at (7.2,0) {$B(A\vv{x})$};
+
+  \draw[->] (s1) -- node[above] {$A$} (s2);
+  \draw[->] (s2) -- node[above] {$B$} (s3);
+
+  % 下方直达箭头
+  \draw[->,thick,purple] (s1.south) .. controls (2.2,-1.9) and (5.2,-1.9) .. (s3.south);
+  \node[purple,font=\small] at (3.6,-1.75) {$BA$};
+
+  % 标注
+  \node[font=\scriptsize,darkgray] at (1.8,0.95) {先作用$T_1$};
+  \node[font=\scriptsize,darkgray] at (5.4,0.95) {再作用$T_2$};
+
+\end{tikzpicture}
+\end{document}

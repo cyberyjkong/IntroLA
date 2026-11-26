@@ -1,0 +1,22 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1.5pt},
+  panel/.style={rounded corners=2pt,align=center,inner sep=6pt}]
+% Feasible c in [0,1]; endpoints (1,2,0) and (0,1,1).
+\draw[->,gray!65] (-2.8,0) -- (3.1,0);
+\draw[blue,line width=2pt] (-0.9,0) -- (1.2,0);
+\fill[blue] (-0.9,0) circle (1.7pt);
+\node[] at (-0.9,-0.28) {$0$};
+\node[] at (-0.9,0.34) {$(1,2,0)$};
+\fill[blue] (1.2,0) circle (1.7pt);
+\node[] at (1.2,-0.28) {$1$};
+\node[] at (1.2,0.34) {$(0,1,1)$};
+\node[text=blue!65!black] at (0.15,-0.74) {三种用量均非负};
+\node[] at (2.65,0.85) {$c>1$时$x_1<0$};
+\node[] at (-2.3,0.85) {$c<0$时$x_3<0$};
+
+\end{tikzpicture}
+\end{document}

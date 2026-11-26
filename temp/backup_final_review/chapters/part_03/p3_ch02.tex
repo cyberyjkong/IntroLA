@@ -1,0 +1,249 @@
+% !TEX root = ../../main.tex
+
+\chapter{正交投影、最小二乘与QR分解}
+
+第7章完整地讨论了方程$A\vv{x}=\vv{b}$的解。可解性由$\vv{b}$是否落在$\Col A$中决定，无解时就没有任何补救的办法。但在实际应用中，无解是常态而非例外：测量有误差，模型只是近似，条件给得太多而未知数太少。
+
+这时"无解"并不等于"无事可做"。既然找不到精确解，就退一步找一个"最接近"的解，使残差尽可能小。这个想法可以精确化，而精确化的工具正是上一章的正交性：最好的近似，就是让残差与整个列空间垂直。
+
+本章先把"投影到子空间"讲清楚，再推出最小二乘的正规方程，最后用Gram–Schmidt过程得到QR分解，给出一个数值上更稳定的算法。
+
+\section{不相容方程组}
+
+看一组观测数据：某地区四个年份的某种作物产量（为便于说明，数值经过简化）。
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{ccccc}
+\toprule
+\thead{年份$t$} & $0$ & $1$ & $2$ & $3$\\
+\midrule
+\thead{产量$y$} & $1$ & $2$ & $2$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+如果产量随时间线性增长，那么$y=a+bt$，四个观测给出四个方程
+$$
+a+0\cdot b=1,\quad a+b=2,\quad a+2b=2,\quad a+3b=4 .
+$$
+写成矩阵形式是$A\vv{x}=\vv{y}$，其中
+$$
+A=\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix},
+\qquad
+\vv{x}=\begin{pmatrix}a\\b\end{pmatrix},
+\qquad
+\vv{y}=\begin{pmatrix}1\\2\\2\\4\end{pmatrix}.
+$$
+四个方程、两个未知数，通常无解。用第7章的判据核对：$\rank A=2$，而$\rank[A\mid\vv{y}]$是否为$2$要看$\vv{y}$是否在$\Col A$中。不妨直接算一下：前两个方程给出$a=1$、$b=1$，于是第三个方程要求$1+2=2$，矛盾。所以确实无解。
+
+矛盾来自数据的"不完美"：四个点不可能严格落在一条直线上。既然如此，就换一个目标：找一条直线，使它在四个年份上的预测值与观测值的偏差总体上最小。
+
+\section{投影到子空间}
+
+把问题抽象出来。设$W$是$\R^m$的子空间，$\vv{b}\in\R^m$。若$\vv{b}\notin W$，则不存在"精确表示"，但我们希望$W$中存在一个向量离$\vv{b}$最近。
+
+沿用第11章的正交分解，把$\vv{b}\in\R^m$写成$\hat{\vv{b}}+\vv{e}$，其中$\hat{\vv{b}}\in W$、$\vv{e}\in W^\perp$，并记投影为$\proj_W\vv{b}=\hat{\vv{b}}$。
+
+这个分解要求残差与整个子空间垂直，不只是与某一个向量垂直。\cref{fig:least_squares}画出了这个几何关系：$\hat{\vv{b}}$落在平面$W$内，$\vv{e}=\vv{b}-\hat{\vv{b}}$垂直地"竖"在平面上。
+
+\begin{figure}[H]
+    \boxedimage[width=0.64\textwidth]{figures/part_03/p3_ch02/least_squares.pdf}
+    \caption{向量$\vv{b}$在子空间$W$上的正交投影。投影$\hat{\vv{b}}$是$W$中离$\vv{b}$最近的点，残差$\vv{e}=\vv{b}-\hat{\vv{b}}$与$W$中每个向量都正交。}
+    \label{fig:least_squares}
+\end{figure}
+
+为什么"残差垂直"就等价于"距离最近"？这一点可以用勾股定理说明。设$\vv{w}$是$W$中任一向量，则$\vv{b}-\vv{w}=(\vv{b}-\hat{\vv{b}})+(\hat{\vv{b}}-\vv{w})$。第一个加项属于$W^{\perp}$，第二个属于$W$，两者正交，所以
+$$
+\|\vv{b}-\vv{w}\|^2=\|\vv{b}-\hat{\vv{b}}\|^2+\|\hat{\vv{b}}-\vv{w}\|^2\ge\|\vv{b}-\hat{\vv{b}}\|^2 .
+$$
+等号只在$\vv{w}=\hat{\vv{b}}$时成立。因此$\hat{\vv{b}}$确实是$W$中唯一离$\vv{b}$最近的向量。
+
+\noindent\textbf{最佳逼近定理。}设$W$是$\R^m$的子空间，$\vv{b}\in\R^m$。则$\proj_W\vv{b}$是$W$中唯一使$\|\vv{b}-\vv{w}\|$取最小的向量。
+
+投影如何计算？如果$W$有一组标准正交基$\{\vv{q}_1,\ldots,\vv{q}_p\}$，那么
+$$
+\hat{\vv{b}}=(\vv{b}\cdot\vv{q}_1)\vv{q}_1+(\vv{b}\cdot\vv{q}_2)\vv{q}_2+\cdots+(\vv{b}\cdot\vv{q}_p)\vv{q}_p .
+$$
+验证只需两条：右端是$W$的基向量的线性组合，属于$W$；而$\vv{b}$减去它之后，与每个$\vv{q}_j$的内积为零（因为$\vv{q}_j$与其他$\vv{q}_i$正交且自身长度为$1$），从而与$W$中所有向量正交。按定义，它就是投影。
+
+把标准正交基排成矩阵$Q$（$m\times p$，列标准正交），上式可以写成
+$$
+\hat{\vv{b}}=QQ^{\mathsf{T}}\vv{b}.
+$$
+矩阵$P=QQ^{\mathsf{T}}$称为到$W$的\textbf{投影矩阵}。它有两个特征性质：
+$$
+P^2=P,\qquad P^{\mathsf{T}}=P .
+$$
+第一式说明"投两次等于投一次"（投影结果已经在$W$中，再投一次不动），第二式由$(QQ^{\mathsf{T}})^{\mathsf{T}}=QQ^{\mathsf{T}}$得到。这两个条件刻画了所有正交投影矩阵。
+
+\section{最小二乘}
+
+回到方程$A\vv{x}=\vv{b}$。$A$的列空间是$\Col A$，而$A\vv{x}$恰好遍历$\Col A$中的所有向量。要求$\|A\vv{x}-\vv{b}\|$最小，等价于在$\Col A$中找离$\vv{b}$最近的点，也就是求$\vv{b}$在$\Col A$上的投影。
+
+设这个投影是$\hat{\vv{b}}$。满足$A\hat{\vv{x}}=\hat{\vv{b}}$的系数向量$\hat{\vv{x}}$称为\textbf{最小二乘解}。原方程相容时$\hat{\vv{b}}=\vv{b}$，此时$\hat{\vv{x}}$就是原方程的解。
+
+按投影的定义，残差$\vv{b}-A\hat{\vv{x}}$必须与$\Col A$正交，即与$A$的每一列正交：
+$$
+A^{\mathsf{T}}(\vv{b}-A\hat{\vv{x}})=\vv{0}.
+$$
+展开得
+$$
+A^{\mathsf{T}}A\hat{\vv{x}}=A^{\mathsf{T}}\vv{b}.
+$$
+这个方程称为\textbf{正规方程}。
+
+\begin{purpleBox}{正规方程}
+$\hat{\vv{x}}$是最小二乘解，当且仅当它满足
+$$
+A^{\mathsf{T}}A\hat{\vv{x}}=A^{\mathsf{T}}\vv{b}.
+$$
+若$A$的列线性无关，则$A^{\mathsf{T}}A$可逆，最小二乘解唯一：
+$$
+\hat{\vv{x}}=(A^{\mathsf{T}}A)^{-1}A^{\mathsf{T}}\vv{b}.
+$$
+\end{purpleBox}
+
+唯一性的证明分两步。先证$A^{\mathsf{T}}A$可逆：若$A^{\mathsf{T}}A\vv{x}=\vv{0}$，两边左乘$\vv{x}^{\mathsf{T}}$得$\vv{x}^{\mathsf{T}}A^{\mathsf{T}}A\vv{x}=\|A\vv{x}\|^2=0$，故$A\vv{x}=\vv{0}$；而$A$的列线性无关，齐次方程只有零解，所以$\vv{x}=\vv{0}$。这说明$A^{\mathsf{T}}A$的零空间只有零向量，按第7章它是可逆的。再证唯一性：正规方程是线性方程组，系数矩阵可逆，解自然唯一。
+
+注意正规方程的系数矩阵$A^{\mathsf{T}}A$是$n\times n$的，其中$n$是未知数个数。原方程$A\vv{x}=\vv{b}$有$m$个方程，$m$可能远大于$n$；正规方程把它压缩成一个方阵方程，这正是最小二乘的计算方式。
+
+\section{一个完整的计算}
+
+用开头的数据算一遍。此时
+$$
+A^{\mathsf{T}}A=\begin{pmatrix}1&1&1&1\\0&1&2&3\end{pmatrix}
+\begin{pmatrix}1&0\\1&1\\1&2\\1&3\end{pmatrix}
+=\begin{pmatrix}4&6\\6&14\end{pmatrix},
+$$
+$$
+A^{\mathsf{T}}\vv{y}=\begin{pmatrix}1&1&1&1\\0&1&2&3\end{pmatrix}
+\begin{pmatrix}1\\2\\2\\4\end{pmatrix}
+=\begin{pmatrix}9\\18\end{pmatrix}.
+$$
+正规方程是
+$$
+4a+6b=9,\qquad 6a+14b=18 .
+$$
+第一式乘以$3$得$12a+18b=27$，第二式乘以$2$得$12a+28b=36$，相减得$10b=9$，即$b=0.9$；代回得$4a=9-5.4=3.6$，$a=0.9$。
+
+于是拟合直线为
+$$
+\hat{y}=0.9+0.9t .
+$$
+四个年份的预测值依次是$0.9,1.8,2.7,3.6$，残差是
+$$
+0.1,\quad 0.2,\quad -0.7,\quad 0.4 .
+$$
+残差平方和为$0.01+0.04+0.49+0.16=0.70$。\cref{fig:line_fit}把数据点、拟合直线与各点残差画在了一起。
+
+\begin{figure}[H]
+    \boxedimage[width=0.62\textwidth]{figures/part_03/p3_ch02/line_fit.pdf}
+    \caption{最小二乘直线拟合。四个观测点并不共线，拟合直线$\hat{y}=0.9+0.9t$使残差平方和最小。竖直虚线表示各点的残差，正负相消，只有平方和才是合适的度量。}
+    \label{fig:line_fit}
+\end{figure}
+
+核对正规方程：$A^{\mathsf{T}}\vv{e}$的两个分量应当是零。第一个分量是残差之和$0.1+0.2-0.7+0.4=0$；第二个分量是$\sum t_ie_i=0\cdot0.1+1\cdot0.2+2\cdot(-0.7)+3\cdot0.4=0.2-1.4+1.2=0$。两个都是零，说明残差确实与$A$的两列都正交。
+
+这两个等式还有统计上的解释。"残差之和为零"意味着拟合直线穿过数据的重心：把$t$的均值$1.5$与$y$的均值$2.25$代入，得$0.9+0.9\times1.5=2.25$，确实通过。"残差与$t$的加权和为零"意味着残差与自变量不相关。这两条是最小二乘拟合的典型特征。
+
+为什么用平方和而不用绝对值和？平方和在数学上便于求导（或在这里，便于用内积表达），并且对较大的偏差惩罚更重。绝对值之和也能定义"最优"，但它的解不唯一、不便于用线性代数处理。这不是说平方和总是更好，只是在本书的工具箱内，平方和是自然的选择。
+
+\section{QR分解}
+
+正规方程在理论上很干净，实际计算却有一个隐患：它把条件数平方了。若$A$的列接近线性相关，$A^{\mathsf{T}}A$会比$A$更加病态，求解时误差被放大。QR分解提供了一条绕开这个问题的路径。
+
+思路来自Gram–Schmidt。设$A$的列$\vv{a}_1,\ldots,\vv{a}_n$线性无关，对它们做正交化，得到标准正交组$\vv{q}_1,\ldots,\vv{q}_n$。由于正交化过程中每个$\vv{q}_k$都是$\vv{a}_1,\ldots,\vv{a}_k$的组合，反过来每个$\vv{a}_j$也可以写成$\vv{q}_1,\ldots,\vv{q}_j$的组合：
+$$
+\vv{a}_j=r_{1j}\vv{q}_1+r_{2j}\vv{q}_2+\cdots+r_{jj}\vv{q}_j .
+$$
+系数由内积给出：$r_{ij}=\vv{a}_j\cdot\vv{q}_i$（$i<j$），而$r_{jj}=\|\vv{a}_j-\sum_{i<j}r_{ij}\vv{q}_i\|>0$。把这些式子按列排成矩阵，得
+$$
+A=QR,
+$$
+其中$Q$的列是标准正交的$\vv{q}_j$，$R$是上三角矩阵，对角元为正。这就是\textbf{QR分解}。
+
+\begin{purpleBox}{QR分解}
+若$m\times n$矩阵$A$的列线性无关，则存在$m\times n$矩阵$Q$（列标准正交）与$n\times n$上三角矩阵$R$（对角元为正），使
+$$
+A=QR .
+$$
+\end{purpleBox}
+
+用一个具体例子走一遍。取
+$$
+A=\begin{pmatrix}1&1\\0&1\\1&0\end{pmatrix},
+$$
+两列分别是$\vv{a}_1=(1,0,1)^{\mathsf{T}}$与$\vv{a}_2=(1,1,0)^{\mathsf{T}}$。
+
+先算$\vv{q}_1$：$\|\vv{a}_1\|=\sqrt2$，故$\vv{q}_1=\frac{1}{\sqrt2}(1,0,1)^{\mathsf{T}}$，且$r_{11}=\sqrt2$。
+
+再算$\vv{a}_2$在$\vv{q}_1$上的分量：$\vv{a}_2\cdot\vv{q}_1=\frac{1}{\sqrt2}$，故$r_{12}=\frac{1}{\sqrt2}$。残差为
+$$
+\vv{a}_2-r_{12}\vv{q}_1=\begin{pmatrix}1\\1\\0\end{pmatrix}-\frac12\begin{pmatrix}1\\0\\1\end{pmatrix}
+=\begin{pmatrix}1/2\\1\\-1/2\end{pmatrix},
+$$
+它的长度是$\sqrt{\frac14+1+\frac14}=\sqrt{\frac32}=\frac{\sqrt6}{2}$，故
+$$
+\vv{q}_2=\frac{1}{\sqrt6}\begin{pmatrix}1\\2\\-1\end{pmatrix},
+\qquad r_{22}=\frac{\sqrt6}{2}.
+$$
+于是
+$$
+Q=\begin{pmatrix}1/\sqrt2&1/\sqrt6\\0&2/\sqrt6\\1/\sqrt2&-1/\sqrt6\end{pmatrix},
+\qquad
+R=\begin{pmatrix}\sqrt2&1/\sqrt2\\0&\sqrt6/2\end{pmatrix}.
+$$
+校验第一列：$Q$的第一列乘$\sqrt2$得$(1,0,1)^{\mathsf{T}}=\vv{a}_1$；第二列用两列组合：$\frac{1}{\sqrt2}\vv{q}_1+\frac{\sqrt6}{2}\vv{q}_2=\frac12(1,0,1)^{\mathsf{T}}+\frac12(1,2,-1)^{\mathsf{T}}=(1,1,0)^{\mathsf{T}}=\vv{a}_2$。
+
+QR分解如何用最小二乘？把$A=QR$代入正规方程：
+$$
+(QR)^{\mathsf{T}}(QR)\hat{\vv{x}}=(QR)^{\mathsf{T}}\vv{b}
+\ \Longrightarrow\
+R^{\mathsf{T}}Q^{\mathsf{T}}QR\hat{\vv{x}}=R^{\mathsf{T}}Q^{\mathsf{T}}\vv{b}.
+$$
+由$Q^{\mathsf{T}}Q=I$与$R$可逆，$R^{\mathsf{T}}$也可逆，两边左乘$(R^{\mathsf{T}})^{-1}$得
+$$
+R\hat{\vv{x}}=Q^{\mathsf{T}}\vv{b}.
+$$
+这是一个上三角方程组，回代即可解出，而且不需要计算$A^{\mathsf{T}}A$。
+
+对上面的$A$，若$\vv{b}=(1,2,3)^{\mathsf{T}}$，则
+$$
+Q^{\mathsf{T}}\vv{b}=\begin{pmatrix}(1+0+3)/\sqrt2\\ (1+4-3)/\sqrt6\end{pmatrix}
+=\begin{pmatrix}4/\sqrt2\\ 2/\sqrt6\end{pmatrix}
+=\begin{pmatrix}2\sqrt2\\ \sqrt6/3\end{pmatrix}.
+$$
+解$R\hat{\vv{x}}=Q^{\mathsf{T}}\vv{b}$：由第二行$\frac{\sqrt6}{2}\hat{x}_2=\frac{2}{\sqrt6}$得$\hat{x}_2=\frac{4}{6}=\frac23$；由第一行$\sqrt2\hat{x}_1+\frac{1}{\sqrt2}\cdot\frac23=2\sqrt2$，即$2\hat{x}_1+\frac23=4$，得$\hat{x}_1=\frac53$。
+
+用正规方程核对：
+$$
+A^{\mathsf{T}}A=\begin{pmatrix}2&1\\1&2\end{pmatrix},
+\qquad
+A^{\mathsf{T}}\vv{b}=\begin{pmatrix}4\\3\end{pmatrix}.
+$$
+解$2x_1+x_2=4$、$x_1+2x_2=3$得$x_1=\frac53$、$x_2=\frac23$，与QR的结果一致。
+
+两条路径结果相同，代价不同。正规方程先做$A^{\mathsf{T}}A$（$O(mn^2)$次运算），再解一个$n$阶方程组；QR分解做正交化（约$2mn^2$次），再回代。前者稍快，但把条件数平方，遇到病态矩阵时误差显著；后者慢一些，却稳定得多。这也是实际软件中解最小二乘问题普遍采用QR（或更稳定的变体）的原因。
+
+\section{列不满秩的情形}
+
+上面的推导用了"$A$的列线性无关"这一条件。若列相关，$A^{\mathsf{T}}A$不可逆，正规方程有无穷多解。这时投影$\hat{\vv{b}}$仍然唯一（它是$\vv{b}$在$\Col A$上的投影，与系数无关），但系数$\hat{\vv{x}}$不唯一：不同的系数可以给出同一个投影向量。
+
+举个例子。若$A$恰有两列且它们等于同一个非零向量，则$\Col A$只是一条直线，那么$\vv{b}$在这条直线上的投影唯一，但用两列的组合表示它有无穷多种方式。这与第7章"无穷多解"的结构一致：解的差落在零空间中。
+
+在无穷多个最小二乘解中，通常挑出长度最小的那个，称为\textbf{最小范数解}。要在不依赖列满秩的情况下直接求这个解，需要第15章的工具。下面先从一个三阶矩阵看这条解直线是怎样出现的。
+
+例如，取$A=\begin{pmatrix}1&0&1\\0&1&0\\0&0&0\end{pmatrix}$与$\vv{b}=(2,1,2)^{\mathsf T}$。列空间是第三分量为零的平面，故$\vv{b}$的唯一投影是$\vv{p}=(2,1,0)^{\mathsf T}$。\cref{fig:rank_deficient_ls}右侧画的是另一个空间中的系数：满足$A\vv{x}=\vv{p}$的向量构成直线$\vv{x}=(1,1,1)^{\mathsf T}+t(1,0,-1)^{\mathsf T}$，其中$t\in\R$。由于$\|\vv{x}\|^2=3+2t^2$，离原点最近的解是$\vv{x}^+=(1,1,1)^{\mathsf T}$。图中两侧的角度关系是二维示意，高维情形同理。
+
+\begin{figure}[H]
+    \boxedimage[width=.95\textwidth]{figures/part_03/p3_ch02/rank_deficient_ls.pdf}
+    \caption{唯一的投影对应一条系数解直线及其最小范数解}
+    \label{fig:rank_deficient_ls}
+\end{figure}
+
+\section{尚未解决的问题}
+
+本章把投影限制在"已知一组标准正交基"的前提下。Gram–Schmidt可以造出这样的基，但如果$W$是由方程$A\vv{x}=\vv{0}$或若干约束条件给出的，直接求基仍要解方程组。有没有办法只从约束本身写出投影矩阵？这个问题在约束优化中出现得很多，本书不展开。
+
+更值得注意的是另一件事。第10章的对角化要求特征向量足够多，但不保证它们正交；本章的投影要求基标准正交，而Gram–Schmidt能从任意基造出这样的基。两件事放在一起，自然的问题是：哪些矩阵的特征向量本身就能取成正交的？如果存在这样一类矩阵，它们的对角化就会特别干净——$P$可以是正交矩阵，$P^{-1}=P^{\mathsf{T}}$，连求逆都省了。第13章会证明，这类矩阵正是实对称矩阵。

@@ -1,0 +1,25 @@
+\documentclass[border=5pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,tikz}
+\begin{document}
+% Third observation (2,2), mean (1.5,2.25), centered (0.5,-0.25).
+% q1=(0.716856704,0.697220529), score=0.184123220.
+% score*q1=(0.131989964,0.128374489), reconstruction=(1.631989964,2.378374489).
+\begin{tikzpicture}[x=1cm,y=1cm,>=stealth,line width=.8pt,font=\small,
+  stepbox/.style={rounded corners=2pt,align=center,minimum width=2.65cm,
+                  minimum height=1.03cm,inner sep=4pt},
+  vectorbox/.style={stepbox,draw=blue!65,fill=blue!5},
+  resultbox/.style={stepbox,draw=purple!72,fill=purple!6},
+  action/.style={font=\scriptsize,text=purple!75!black}]
+\node[vectorbox] (raw) at (0,0) {原观测\\$(2,2)$};
+\node[vectorbox] (centered) at (4.05,0) {中心化坐标\\$(0.50,-0.25)$};
+\node[resultbox] (score) at (8.1,0) {一维得分\\$0.18412$};
+\node[vectorbox] (projected) at (8.1,-2.15) {中心化投影\\$(0.13199,0.12837)$};
+\node[vectorbox] (restored) at (4.05,-2.15) {原坐标重构点\\$(1.63199,2.37837)$};
+\draw[->,purple!72] (raw.east) -- node[action,above]{减均值} (centered.west);
+\draw[->,purple!72] (centered.east) -- node[action,above]{取内积} (score.west);
+\draw[->,purple!72] (score.south) -- node[action,right]{乘单位方向} (projected.north);
+\draw[->,purple!72] (projected.west) -- node[action,above]{加均值} (restored.east);
+\end{tikzpicture}
+\end{document}
+

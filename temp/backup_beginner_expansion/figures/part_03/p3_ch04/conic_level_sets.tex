@@ -1,0 +1,41 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+\newcommand{\vv}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\small,x=1cm,y=1cm]
+
+% ================= (a) 正定：椭圆 =================
+\begin{scope}
+  \draw[->] (-2.1,0) -- (2.1,0) node[below left,font=\scriptsize] {$y_1$};
+  \draw[->] (0,-2.4) -- (0,2.4) node[below right,font=\scriptsize] {$y_2$};
+  \draw[blue,line width=1.0pt] (0,0) ellipse (1 and 2);
+  \node[font=\scriptsize] at (0,-2.85) {(a) 正定：椭圆，$4y_1^2+y_2^2=4$};
+\end{scope}
+
+% ================= (b) 不定：双曲线 =================
+\begin{scope}[shift={(5.6,0)}]
+  \draw[->] (-2.1,0) -- (2.3,0) node[below left,font=\scriptsize] {$y_1$};
+  \draw[->] (0,-2.4) -- (0,2.4) node[below right,font=\scriptsize] {$y_2$};
+  \draw[red!80,line width=1.0pt,domain=-1.95:-1,samples=40] plot (\x,{sqrt((\x)*(\x)-1)});
+  \draw[red!80,line width=1.0pt,domain=-1.95:-1,samples=40] plot (\x,{-sqrt((\x)*(\x)-1)});
+  \draw[red!80,line width=1.0pt,domain=1:1.95,samples=40] plot (\x,{sqrt((\x)*(\x)-1)});
+  \draw[red!80,line width=1.0pt,domain=1:1.95,samples=40] plot (\x,{-sqrt((\x)*(\x)-1)});
+  \draw[gray,densely dashed] (-1.9,-1.7) -- (2.0,1.8);
+  \draw[gray,densely dashed] (1.9,-1.7) -- (-2.0,1.8);
+  \node[font=\scriptsize] at (0,-2.85) {(b) 不定：双曲线，$y_1^2-y_2^2=1$};
+\end{scope}
+
+% ================= (c) 半正定：两条平行线 =================
+\begin{scope}[shift={(10.6,0)}]
+  \draw[->] (-2.1,0) -- (2.1,0) node[below left,font=\scriptsize] {$y_1$};
+  \draw[->] (0,-2.4) -- (0,2.4) node[below right,font=\scriptsize] {$y_2$};
+  \draw[orange!85,line width=1.1pt] (1,-2.2) -- (1,2.2);
+  \draw[orange!85,line width=1.1pt] (-1,-2.2) -- (-1,2.2);
+  \node[font=\scriptsize] at (0,-2.85) {(c) 半正定：两条直线，$y_1^2=1$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,83 @@
+\documentclass[fontset=fandol]{template}
+
+% ============================================================
+% 文档信息定义
+% ============================================================
+\title{线性代数入门教程}
+\author{偷书的孔乙己}
+\date{\today}
+
+% 自定义变量（供封面读取）
+\newcommand{\mySubtitle}{Introduction to Linear Algebra}
+\newcommand{\myVersion}{v1.0}
+
+% 页眉链接设置
+\setlink{https://github.com/cyberyjkong/IntroLA}{https://github.com/cyberyjkong/IntroLA}
+
+% ============================================================
+% 本书统一符号约定（补充宏，不修改 template.cls）
+% ============================================================
+\newcommand{\R}{\mathbb{R}}                       % 实数域
+\newcommand{\C}{\mathbb{C}}                       % 复数域
+\newcommand{\vv}[1]{\boldsymbol{#1}}              % 向量
+\newcommand{\rank}{\operatorname{rank}}           % 秩
+\newcommand{\Span}{\operatorname{span}}           % 张成
+\newcommand{\Nul}{\operatorname{Nul}}             % 零空间
+\newcommand{\Col}{\operatorname{Col}}             % 列空间
+\newcommand{\Row}{\operatorname{Row}}             % 行空间
+\newcommand{\tr}{\operatorname{tr}}               % 迹
+\newcommand{\diag}{\operatorname{diag}}           % 对角矩阵
+\newcommand{\proj}{\operatorname{proj}}           % 投影
+\newcommand{\nul}{\operatorname{null}}            % 零度
+\newcommand{\rankA}{\operatorname{rank}}          % 备用
+
+% ============================================================
+% 文档开始
+% ============================================================
+\begin{document}
+
+% 封面
+\input{./chapters/front_cover}
+
+% 前导部分
+\frontmatter
+
+% 前言
+\input{chapters/preface}
+
+% 目录
+\tableofcontents
+
+% 正文
+\mainmatter
+
+% 第一部分
+\part{从线性方程组到向量与矩阵}
+\include{./chapters/part_01/p1_ch01}
+\include{./chapters/part_01/p1_ch02}
+\include{./chapters/part_01/p1_ch03}
+\include{./chapters/part_01/p1_ch04}
+\include{./chapters/part_01/p1_ch05}
+
+% 第二部分
+\part{从向量集合到空间结构与特征方向}
+\include{./chapters/part_02/p2_ch01}
+\include{./chapters/part_02/p2_ch02}
+\include{./chapters/part_02/p2_ch03}
+\include{./chapters/part_02/p2_ch04}
+\include{./chapters/part_02/p2_ch05}
+
+% 第三部分
+\part{从正交几何到最佳逼近与数据应用}
+\include{./chapters/part_03/p3_ch01}
+\include{./chapters/part_03/p3_ch02}
+\include{./chapters/part_03/p3_ch03}
+\include{./chapters/part_03/p3_ch04}
+\include{./chapters/part_03/p3_ch05}
+\include{./chapters/part_03/p3_ch06}
+
+% 后记部分
+\backmatter
+\input{./chapters/back_cover.tex}
+
+\end{document}

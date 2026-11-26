@@ -1,0 +1,24 @@
+PDF页面数 150
+章首 {1: 13, 2: 22, 3: 33, 4: 42, 5: 50, 6: 61, 7: 72, 8: 79, 9: 86, 10: 95, 11: 105, 12: 112, 13: 119, 14: 127, 15: 134, 16: 142}
+图 {'fig:three_cases': 14, 'fig:elim_geometry': 16, 'fig:vector_add': 24, 'fig:span_cases': 27, 'fig:two_readings': 30, 'fig:dep_geometry': 34, 'fig:solution_structure': 38, 'fig:lin_trans': 42, 'fig:grid_mapping': 44, 'fig:compose': 45, 'fig:inverse_action': 51, 'fig:lu_structure': 56, 'fig:subspace': 62, 'fig:intersection_sum': 65, 'fig:two_bases': 67, 'fig:subspace_lattice': 68, 'fig:rank_nullity': 76, 'fig:operator_diagram': 83, 'fig:same_operator_two_bases': 84, 'fig:det_area': 87, 'fig:det_three_ops': 89, 'fig:eigen_directions': 96, 'fig:phase_portraits': 102, 'fig:ortho_projection': 109, 'fig:gram_schmidt': 110, 'fig:least_squares': 113, 'fig:line_fit': 115, 'fig:rank_deficient_ls': 118, 'fig:symmetric_axes': 120, 'fig:spectral_decomposition': 123, 'fig:contract_vs_similar': 128, 'fig:conic': 129, 'fig:svd_geometry': 138, 'fig:singular_spectrum': 139, 'fig:pca': 145, 'fig:fully_connected': 146}
+12.4 114
+抽样 1 线性代数入门教程 Introduction to Linear Algebra
+短页 10 2 目录 viii
+短页 11 3 第 I 部分 从线性方程组到向量与矩阵 1
+短页 12 1 2
+抽样 49 https://github.com/cyberyjkong/IntroLA 式上完全相同：
+抽样 50 第5章      可逆矩阵、初等矩阵与矩阵方程 表 4.1的最后一列让读者注意到一件事：旋转、反射、剪切、缩放都可以” 反向执行”，投
+短页 58 2 第 5 章：可逆矩阵、初等矩阵与矩阵方程 48
+短页 59 3 第 II 部分 从向量集合到空间结构与特征方向 49
+短页 60 1 50
+抽样 83 https://github.com/cyberyjkong/IntroLA 线性算子 T
+抽样 102 第 10 章：特征值、特征向量与矩阵对角化 对照首尾两个矩阵：前者的两个特征值各给出一条不变直线，后者的 A + I 只留下 x2 = 0 这
+短页 103 3 第 III 部分 从正交几何到最佳逼近与数据应用 93
+抽样 103 第 III 部分 从正交几何到最佳逼近与数据应用
+短页 104 1 94
+抽样 104 94
+抽样 114 第 12 章：正交投影、最小二乘与 QR 分解 矩阵 P = QQT 称为到 W 的投影矩阵。它有两个特征性质：
+抽样 115 https://github.com/cyberyjkong/IntroLA 12.4    一个完整的计算
+抽样 144 第 16 章：线性代数在数据分析与机器学习中的基础应用 Xc 的第 i 行第 j 列元素。中心化后的第 j 个特征的样本方差是
+抽样 145 https://github.com/cyberyjkong/IntroLA 轴斜率约为 0.97261；第 12 章的拟合线斜率为 0.9。拟合固定年份 t，比较产量 y 的纵向残差；
+短页 150 5 线性代数入门教程 Keep Exploring, Keep Learning. 偷书的孔乙己 著 Introduction to Linear Algebra 2026 年 11 月 5 日

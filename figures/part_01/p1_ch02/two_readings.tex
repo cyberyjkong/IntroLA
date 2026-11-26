@@ -1,0 +1,39 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% A=[[1, 1], [2, -1]], b=[3, 0], solve(A,b)=[1.0, 2.0], component endpoints [1.0, 2.0], [2.0, -2.0].
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\begin{scope}[shift={(0,0)}]
+\draw[->,gray!65] (-0.38,0) -- (3.75,0);
+\draw[->,gray!65] (0,-0.4) -- (0,4.15);
+\draw[blue] (-0.13,3.13) -- (3.34,-0.34);
+\draw[red!80] (-0.16,-0.32) -- (1.98,3.96);
+\node[tag,text=blue,rotate=-34] at (2.65,0.63) {$x_1+x_2=3$};
+\node[tag,text=red!80!black,rotate=57] at (1.22,3.04) {$2x_1-x_2=0$};
+\fill (1,2) circle (1.8pt);
+\node[tag,below left] at (0.88,1.88) {$(1,2)$};
+\node at (3.65,-0.21) {$x_1$};
+\node at (0.16,4.06) {$x_2$};
+\node at (1.55,-2.65) {(a) 两条直线的交点};
+\end{scope}
+\begin{scope}[shift={(5.9,0)}]
+\draw[->,gray!65] (-0.38,0) -- (3.75,0);
+\draw[->,gray!65] (0,-2.2) -- (0,4.15);
+\draw[gray!75,dashed] (1,2) -- (3,0) -- (2,-2);
+\draw[->,blue] (0,0) -- (1,2);
+\draw[->,red!80!black] (0,0) -- (2,-2);
+\draw[->,purple!85] (0,0) -- (3,0);
+\draw[->,red!80!black,densely dotted] (0,0) -- (1,-1);
+\node[tag,above] at (0.87,2.17) {$1\boldsymbol a_1$};
+\node[tag,left] at (0.85,-1.08) {$\boldsymbol a_2$};
+\node[tag,below] at (2.03,-2.11) {$2\boldsymbol a_2$};
+\node[tag,text=purple!80!black] at (3.18,0.37) {$\boldsymbol b=(3,0)^{\mathsf T}$};
+\node at (1.55,-2.65) {(b) 两列的线性组合};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb}
+
+% Base columns (2,0.5),(0.5,2), det=3.75.
+% 0: columns [2.75, 3.5], [0.5, 2.0], determinant 3.75, far vertex [3.25, 5.5]
+% Perpendicular feet [0.23529411764705882, 0.9411764705882353], [0.9852941176470589, 3.9411764705882355]; height 1.8190172.
+% 1: columns [2.0, 0.5], [0.9, 3.6], determinant 6.75, far vertex [2.9, 4.1]
+% 2: columns [0.5, 2.0], [2.0, 0.5], determinant -3.75, far vertex [2.5, 2.5]
+\begin{document}
+\begin{tikzpicture}[>=stealth,line width=0.8pt,font=\scriptsize,
+  tag/.style={fill=white,inner sep=1pt}]
+\begin{scope}[shift={(0,0)},x=.84cm,y=.84cm]
+\draw[->,gray!65] (-0.35,0) -- (3.65,0);
+\draw[->,gray!65] (0,-0.25) -- (0,5.95);
+\fill[purple!10] (0,0) -- (2.75,3.5) -- (3.25,5.5) -- (0.5,2) -- (0,0);
+\draw[gray!75,dashed] (0,0) -- (2,0.5) -- (2.5,2.5) -- (0.5,2) -- (0,0);
+\draw[purple!75] (2.75,3.5) -- (3.25,5.5) -- (0.5,2);
+\draw[->,blue] (0,0) -- (2.75,3.5);
+\draw[->,red!80!black] (0,0) -- (0.5,2);
+\draw[orange!85!black,dotted] (0.23529,0.94118) -- (2,0.5);
+\draw[orange!85!black,dotted] (0.98529,3.94118) -- (2.75,3.5);
+\draw[gray!65,dashed] (0.5,2) -- (0.98529,3.94118);
+\node at (1.66,-0.69) {(a) 倍加：$3.75\to3.75$};
+\end{scope}
+\begin{scope}[shift={(3.95,0)},x=.84cm,y=.84cm]
+\draw[->,gray!65] (-0.35,0) -- (3.65,0);
+\draw[->,gray!65] (0,-0.25) -- (0,5.95);
+\fill[purple!10] (0,0) -- (2,0.5) -- (2.9,4.1) -- (0.9,3.6) -- (0,0);
+\draw[gray!75,dashed] (0,0) -- (2,0.5) -- (2.5,2.5) -- (0.5,2) -- (0,0);
+\draw[purple!75] (2,0.5) -- (2.9,4.1) -- (0.9,3.6);
+\draw[->,blue] (0,0) -- (2,0.5);
+\draw[->,red!80!black] (0,0) -- (0.9,3.6);
+\node at (1.66,-0.69) {(b) 倍乘：$3.75\to6.75$};
+\end{scope}
+\begin{scope}[shift={(7.9,0)},x=.84cm,y=.84cm]
+\draw[->,gray!65] (-0.35,0) -- (3.65,0);
+\draw[->,gray!65] (0,-0.25) -- (0,5.95);
+\fill[purple!10] (0,0) -- (0.5,2) -- (2.5,2.5) -- (2,0.5) -- (0,0);
+\draw[gray!75,dashed] (0,0) -- (2,0.5) -- (2.5,2.5) -- (0.5,2) -- (0,0);
+\draw[purple!75] (0.5,2) -- (2.5,2.5) -- (2,0.5);
+\draw[->,blue] (0,0) -- (0.5,2);
+\draw[->,red!80!black] (0,0) -- (2,0.5);
+\draw[->,gray!75] (14.03624:1.55) arc[start angle=14.03624,end angle=75.96376,radius=1.302cm];
+\node[tag,text=gray!75] at (2.42,1.52) {原：逆时针};
+\draw[->,purple!90] (75.96376:0.91) arc[start angle=75.96376,end angle=14.03624,radius=0.7644cm];
+\node[tag,text=purple!90] at (2.42,0.87) {后：顺时针};
+\node at (1.66,-0.69) {(c) 交换：$3.75\to-3.75$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}
